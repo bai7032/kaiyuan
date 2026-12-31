@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="l1mATp7EelF8kW5UE9MjtO">
+<head data-page-node-id="RxvP695UMaEB1QVxHuw8C7">
+<meta charset="UTF-8" data-page-node-id="x6xBEoMookuFcaorb30CnZ" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f2f4f8" />
+<title>开元 · AI 工具箱（手机 App 版）</title>
+<!-- 开元  完整版 · 单文件可运行 · 2026-12-17
+     5 个版块：AI Hub 资源索引 / 发布资源·一键宣传 / AI 社区 / 我的资源IP
+     一键宣传修复：一键生成全部三份物料 + 四问编辑真实生效 + 提交即跳。
+     零依赖、双击离线可用；入库/发帖/图片存储改为浏览器 localStorage 本地模拟。 -->
+<style>
+:root{--jade:#2f8f73;--jade-d:#17463a;--jade-l:#57c2a3;--water:#8fd8c8;--gold:#c99a3f;--cream:#f7f5ef;--paper:#fbfaf6;--ink:#22332d;--ink-d:#122b26;--muted:#7c8a82;--line:#e3e6df;--shadow:0 10px 34px rgba(18,43,38,.08);--shadow-sm:0 3px 14px rgba(18,43,38,.06);--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-size:13px;border:1px solid transparent;cursor:pointer;transition:.15s}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--jade);color:#fff}.btn-gold:hover{background:#277a62}
+.btn-ghost{background:transparent;border-color:#cfd8d1;color:var(--ink)}
+.btn-dark{background:var(--ink-d);color:#fff}
+.btn-line{background:#fff;border-color:var(--jade);color:var(--jade)}
+.chip{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:12px;border:1px solid #d8e0d9;background:#fff;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--jade)}.chip.on{background:var(--jade);color:#fff;border-color:var(--jade)}
+.inp{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:#fff;font-size:12.5px;color:var(--ink);outline:none;width:100%;font-family:inherit}
+.inp:focus{border-color:var(--jade)}
+.muted{color:var(--muted)}.tiny{font-size:10.5px}.b{font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+/* 顶部导航（忠实截图） */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:58px;padding:0 22px;background:#fbfaf6;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink-d);font-size:15px;white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#17463a,#2f8f73);color:#fff;font-family:var(--serif);font-size:15px}
+.brand .dot{color:var(--muted);font-weight:400;font-size:12px}
+.tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-left:6px}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;font-size:12.5px;color:#52645c;cursor:pointer;transition:.15s;white-space:nowrap}
+.tab:hover{color:var(--jade)}
+.tab.on{background:var(--jade);color:#fff;box-shadow:0 4px 14px rgba(47,143,115,.28)}
+.tag{font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;line-height:1;color:#fff}
+.tag.GIT{background:#17463a;color:#8fd8c8}.tab.on .tag.GIT{background:rgba(255,255,255,.2);color:#fff}
+.tag.SQ{background:#f7eaea;color:#b45c54}.top-right{margin-left:auto;font-size:11px;color:#6b7c73;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.view{display:none}.view.on{display:block}
+/* 通用 hero */
+.hero{background:var(--jade-d);color:#fff;padding:24px 26px;border:0}
+.hero .eyebrow{font-size:10.5px;letter-spacing:2.4px;color:var(--water);font-weight:700}
+.hero h1{font-size:23px;margin:6px 0 8px;font-weight:700}
+.hero p{color:#cfe3da;font-size:12.5px;max-width:720px;line-height:1.8;margin:0}
+.hero .meta{margin-top:16px;display:flex;gap:14px;font-size:12px;color:var(--water);flex-wrap:wrap}
+/* 资源卡片 */
+.rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rc{padding:15px;transition:.18s;cursor:pointer}
+.rc:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.rc-top{display:flex;gap:9px;align-items:flex-start;justify-content:space-between}
+.rc-id{display:flex;gap:9px;align-items:center;min-width:0}
+.rc-ic{width:32px;height:32px;border-radius:9px;color:#fff;display:grid;place-items:center;font-size:12px;flex:0 0 auto;font-weight:700}
+.rc-nm{font-size:14px;font-weight:600;color:var(--jade-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-sub{font-size:10.5px;color:var(--muted)}
+.lic{font-size:10px;border-radius:999px;padding:3px 8px;flex:0 0 auto}
+.lic.free{background:#e6f4ed;color:var(--jade)}.lic.flex{background:#fdf3e0;color:#a3762a}.lic.paid{background:#faeaea;color:#b45c54}
+.rc-desc{margin:11px 0;font-size:12.5px;color:#52645c;line-height:1.7;min-height:42px}
+.topic{display:inline-block;font-size:10px;color:#6b7c73;background:#f0f3ef;border-radius:4px;padding:2px 6px;margin:0 4px 4px 0}
+.rc-foot{display:flex;gap:12px;align-items:center;border-top:1px solid #eef1ec;padding-top:9px;margin-top:9px;font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+/* 发布三步 */
+.steps{display:flex;align-items:center;gap:7px;padding:12px 17px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;background:#f2f4f0;color:#9aa79f}
+.step.on{background:var(--jade);color:#fff}.step.done{background:#e7f3ee;color:var(--jade)}
+.step i{font-style:normal}
+.pub-grid{display:grid;grid-template-columns:1fr 300px;gap:14px}
+@media(max-width:900px){.pub-grid{grid-template-columns:1fr}}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.col2{grid-column:1/-1}
+.fld{font-size:12px;color:#52645c;display:block}
+.fld textarea{margin-top:5px;width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--paper);font-size:12px;line-height:1.7;resize:vertical;outline:none;font-family:inherit}
+.fld textarea:focus{border-color:var(--jade);background:#fff}
+.sec-title{font-size:15px;font-weight:600;color:var(--jade-d);margin:0}
+.note{font-size:10.5px;color:var(--muted)}
+.drop{border:2px dashed #cfd8d1;background:var(--paper);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer}
+.drop:hover{border-color:var(--jade)}
+.frow{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin-top:7px;font-size:11.5px}
+.frow button{border:0;background:none;color:#b45c54;cursor:pointer;font-size:11px}
+.tip{border-radius:9px;padding:9px 13px;font-size:11.5px;margin-bottom:13px}
+.tip.warn{border:1px solid #e8cf9a;background:#fdf8ec;color:#9a6b1f}
+.tip.ok{border:1px solid #bfe3d4;background:#eef8f3;color:var(--jade)}
+/* 一键宣传物料 */
+.pm4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.pm4{grid-template-columns:1fr}}
+.pm-forms{display:flex;gap:7px;flex-wrap:wrap}
+.pm-forms button{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;color:#52645c;cursor:pointer}
+.pm-forms button.on{background:var(--jade);color:#fff;border-color:var(--jade)}
+.pm-all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px;align-items:start}
+@media(max-width:1000px){.pm-all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pm-all{grid-template-columns:1fr}}
+.pm-card{padding:14px;min-width:0}
+.pm-h{font-size:12px;font-weight:600;color:var(--jade-d);margin-bottom:8px}
+.pm-art{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:13px}
+.pm-art h4{font-family:var(--serif);font-size:16px;margin:0 0 4px;color:var(--ink-d)}
+.pm-art .meta{font-size:10px;color:var(--muted);margin-bottom:8px}
+.pm-art p{font-size:11.5px;color:#52645c;line-height:1.85;margin:3px 0}
+.pm-art .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.pm-art .tags span{font-size:10px;color:var(--jade);background:rgba(47,143,115,.09);padding:2px 6px;border-radius:5px}
+.pm-poster{background:#0d2722;border-radius:10px;padding:10px;display:flex;justify-content:center}
+.pm-poster svg{width:100%;max-width:340px;border-radius:8px;display:block}
+.pm-frames{display:flex;flex-direction:column;gap:7px}
+.pm-frame{position:relative;border-radius:9px;padding:10px 12px;color:#eaf4ef;background:linear-gradient(125deg,#0d2722,#256b56)}
+.pm-frame:nth-child(even){background:linear-gradient(125deg,#17463a,#2f8f73)}
+.pm-frame b{font-size:9.5px;letter-spacing:1.3px;color:var(--water)}
+.pm-frame .h{font-size:12px;font-weight:600;margin:4px 0 3px}
+.pm-frame .p{font-size:10.5px;opacity:.85;line-height:1.7}
+.pm-frame .dur{position:absolute;right:11px;top:10px;font-size:9px;color:var(--water)}
+.pm-act{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+/* 社区 */
+.sq-head{margin:4px 0 16px}
+.sq-head .eyebrow{font-size:10.5px;letter-spacing:2.4px;color:var(--jade);font-weight:700;margin-bottom:6px}
+.sq-head h2{font-family:var(--serif);font-size:25px;color:var(--ink-d);margin:0 0 7px}
+.sq-head .sub{color:var(--muted);font-size:12.5px;line-height:1.85}
+.sq-bar{padding:11px 15px;margin-bottom:11px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.b-lbl{font-size:10px;letter-spacing:1.2px;color:var(--muted);font-weight:700;white-space:nowrap}
+.form-chips{display:flex;gap:5px;flex-wrap:wrap}
+.form-chips button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11px;color:#52645c;cursor:pointer}
+.form-chips button.on{background:var(--ink-d);border-color:var(--ink-d);color:#fff}
+.sq-search{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff;min-width:126px;-webkit-tap-highlight-color:transparent}
+.sq-search:focus-within{border-color:var(--jade)}
+.sq-search svg{width:13px;height:13px;stroke:#8a9a92;fill:none;stroke-width:2;flex:none}
+.sq-search input{border:0;outline:none;font-size:11px;width:96px;color:#33443c;background:transparent;padding:0}
+.sq-search input::placeholder{color:#a9b5ae}
+.sq-feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start;margin-bottom:16px}
+@media(max-width:1100px){.sq-feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sq-feed{grid-template-columns:1fr}}
+.sq-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow-sm);cursor:pointer;transition:.22s;position:relative}
+.sq-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sq-card.on{grid-column:1/-1;border-color:var(--jade);box-shadow:0 0 0 2px rgba(47,143,115,.14),var(--shadow);cursor:default}
+.cv-text{padding:16px 14px;background:linear-gradient(140deg,#17463a,#2f8f73);color:#eaf4ef;min-height:140px;display:flex;flex-direction:column;justify-content:center}
+.cv-text .q{font-family:var(--serif);font-size:32px;color:rgba(143,216,200,.5);line-height:1;height:28px}
+.cv-text h4{font-family:var(--serif);font-size:14px;line-height:1.6;color:#fff;margin:6px 0 8px}
+.cv-text .cv-tag{font-size:9.5px;color:var(--water);letter-spacing:1px}
+.cv-image{background:#0d2722;height:210px;overflow:hidden}
+.cv-image svg{width:100%;height:auto;display:block}
+.cv-video{padding:16px 14px;min-height:158px;background:linear-gradient(140deg,#0d2722,#1c443b);color:#eaf4ef;display:flex;flex-direction:column;justify-content:center}
+.cv-video .play{width:38px;height:38px;border-radius:50%;border:1px solid rgba(143,216,200,.6);display:grid;place-items:center;color:var(--water);font-size:13px;margin-bottom:10px}
+.cv-video h4{font-family:var(--serif);font-size:14px;line-height:1.55;margin-bottom:6px}
+.cv-video .dur{font-size:9.5px;color:rgba(143,216,200,.75);letter-spacing:1.2px}
+.cv-discuss{padding:14px;min-height:145px;background:#f5f4ee;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.cv-discuss .bub{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:10.5px;color:#52645c;line-height:1.6}
+.cv-kind{position:absolute;top:8px;left:8px;font-size:9px;font-weight:700;padding:4px 7px;border-radius:6px;color:#fff;z-index:3}
+.sq-card.on .cv-kind{top:34px}
+.cv-badge{position:absolute;top:8px;right:8px;background:rgba(13,39,34,.74);color:#eaf4ef;font-size:9px;padding:4px 7px;border-radius:6px;z-index:3}
+.sq-body{padding:10px 12px}
+.sq-body h4{font-size:11.5px;font-weight:600;line-height:1.6;margin-bottom:5px;color:var(--ink-d)}
+.sq-body .ex{font-size:10px;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px}
+.sq-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}
+.sq-tags span{font-size:9px;color:var(--jade);background:rgba(47,143,115,.09);padding:2px 6px;border-radius:5px}
+.sq-foot{display:flex;justify-content:space-between;align-items:center;padding-top:7px;border-top:1px solid var(--line);gap:5px}
+.sq-who{display:flex;align-items:center;gap:5px;min-width:0}
+.sq-who span:not(.av){font-size:9.5px;color:#6a7a72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:24px;height:24px;border-radius:8px;display:inline-grid;place-items:center;flex:0 0 auto;font-size:10px;color:#fff}
+.sq-stats{display:flex;gap:6px;flex:0 0 auto}
+.sq-stats button{font-size:9.5px;color:#8a968f;background:none;border:0;cursor:pointer}
+.pd{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.pd-sec{margin-bottom:14px}.pd-lbl{font-size:10.5px;font-weight:700;color:var(--jade);margin-bottom:7px}
+.pd-article{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px}
+.pd-article h4{font-family:var(--serif);font-size:16px;color:var(--ink-d);margin:0 0 4px}
+.pd-article .meta{font-size:9.5px;color:var(--muted);margin-bottom:8px}
+.pd-article p{font-size:11.5px;color:#52645c;line-height:1.9;margin:3px 0}
+.frames{height:230px;border-radius:10px;overflow:hidden;background:var(--ink-d);position:relative}
+.frames .frame{position:absolute;inset:0;padding:20px;color:#eaf4ef;display:flex;flex-direction:column;justify-content:center;opacity:0;background:linear-gradient(125deg,#0d2722,#256b56)}
+.frames .frame.on{opacity:1}.frames .frame .fno{font-size:9.5px;letter-spacing:2px;color:var(--water);margin-bottom:8px}
+.frames .frame h4{font-family:var(--serif);font-size:18px;margin-bottom:7px}.frames .frame p{font-size:11px;opacity:.85;line-height:1.8}
+/* 正文操作栏 */
+.pd-acts{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 2px}
+.pd-act{font-size:9.5px;font-weight:600;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-d);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pd-act.dark{background:var(--jade-d);border-color:var(--jade-d);color:#fff}
+.pd-act:hover{border-color:var(--jade)}
+/* 挂载资源包 · 双层卡片 + 双按钮 */
+.rp-wrap{border:1px solid #dce9df;border-radius:12px;background:#f8faf6;padding:9px}
+.rp-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px}
+.rp-top{display:flex;gap:10px;align-items:flex-start}.rp-ic{width:40px;height:40px;border-radius:10px;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700;flex:0 0 auto}
+.rp-info b{display:block;font-size:11.5px;color:var(--ink-d);font-weight:700;line-height:1.4}
+.rp-info small{display:block;font-size:9.5px;color:var(--muted);line-height:1.6;margin-top:3px}
+.rp-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:9px;color:var(--muted);margin:10px 0 10px}
+.rp-cat{display:inline-flex;align-items:center;gap:5px}.rp-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.rp-btns{display:flex;gap:9px}
+.rp-btn{flex:1;text-align:center;font-size:10.5px;font-weight:700;padding:8px 0;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-d);-webkit-tap-highlight-color:transparent}
+.rp-btn.detail{background:rgba(87,194,163,.12);border-color:rgba(47,143,115,.45);color:var(--jade)}
+.cm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;flex-wrap:wrap;gap:7px}
+.cm-head h3{font-family:var(--serif);font-size:13px;color:var(--ink-d);margin:0}
+.cm-sort{display:flex;gap:4px}.cm-sort button{font-size:10px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:#fff;color:#52645c;cursor:pointer}
+.cm-sort button.on{background:var(--ink-d);border-color:var(--ink-d);color:#fff}
+.cm-post{display:flex;gap:9px;margin-bottom:11px;align-items:flex-start}.cm-post textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--paper);outline:none;resize:vertical;min-height:52px;font-size:11px;line-height:1.7;font-family:inherit}
+.cp-main{flex:1;min-width:0}.cp-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;gap:7px;flex-wrap:wrap}
+.cm-stars button{font-size:14px;color:#d9d6c9;line-height:1;padding:0 1px;border:0;background:none;cursor:pointer}.cm-stars button.on{color:var(--gold)}
+.cm-list{display:flex;flex-direction:column}.cm{display:flex;gap:9px;padding:9px 0;border-top:1px solid var(--line)}
+.c-top{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin-bottom:3px}.c-top b{font-size:11px;color:var(--ink-d)}.c-top span{font-size:9px;color:var(--muted)}
+.c-text{font-size:11px;color:#52645c;line-height:1.8;word-break:break-word}
+/* 我要发一条 */
+.sq-head-wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.btn-post{background:var(--gold);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(201,154,63,.28)}
+.btn-post:hover{background:#b8872f}
+.composer{margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px 14px;display:none}
+.composer.on{display:block}
+.comp-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px;align-items:center}
+.comp-tab{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:6px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);cursor:pointer;color:#52645c}
+.comp-tab:hover{border-color:var(--gold);color:var(--jade)}
+.comp-tab.on{border-color:var(--gold);color:#8a641f;background:#fbf4e4;font-weight:700}
+.comp-body{display:flex;gap:11px;flex-wrap:wrap}
+.comp-main{flex:1;min-width:220px}
+.comp-main textarea{width:100%;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12px;line-height:1.7;font-family:inherit;color:var(--ink-d);background:#fdfcf8;outline:none}
+.comp-main textarea:focus{border-color:var(--jade)}
+.comp-media{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.comp-thumb{position:relative;width:76px;height:76px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#0d2722}
+.comp-thumb img,.comp-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.comp-thumb .x{position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font-size:11px;line-height:17px;text-align:center;cursor:pointer;border:0}
+.comp-side{width:112px;display:flex;flex-direction:column;gap:6px}
+.comp-side button{font-size:10.5px;padding:7px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;color:#52645c}
+.comp-side button:hover{border-color:var(--gold);color:var(--jade)}
+.comp-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.comp-tip{font-size:9.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.cv-real{position:relative;height:210px;background:#0d2722;overflow:hidden}
+.cv-real img,.cv-real video{width:100%;height:100%;object-fit:cover;display:block}
+.cv-real .vbadge{position:absolute;left:10px;bottom:10px;background:rgba(13,39,34,.72);color:#eaf4ef;font-size:10px;padding:4px 8px;border-radius:6px}
+.pd-real{text-align:center}
+.pd-real img,.pd-real video{max-width:100%;max-height:460px;border-radius:9px;display:block;margin:0 auto 8px}
+/* 喊AI干活（原 @AI 干活：文字@ + 语音喊） */
+.cm-ai-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:5px}
+.cm-ai-trigger{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--jade);border:1px solid rgba(47,143,115,.42);background:rgba(87,194,163,.09);padding:4px 6px 4px 9px;border-radius:7px;font-weight:700;cursor:pointer}
+.cm-ai-trigger.on{background:var(--jade);color:#fff}
+.cm-ai-mic{width:20px;height:20px;flex:none;display:grid;place-items:center;border-radius:5px;color:var(--jade);background:rgba(255,255,255,.7);border:1px solid rgba(47,143,115,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cm-ai-mic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cm-ai-trigger.on .cm-ai-mic{color:var(--jade);border-color:rgba(255,255,255,.5)}
+.cm-ai-mic.rec{background:#ef4444;border-color:#ef4444;color:#fff;animation:micPulse 1s ease infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.45)}50%{box-shadow:0 0 0 5px rgba(239,68,68,0)}}
+.cm-ai-hint{font-size:9px;color:var(--muted)}
+.cm-ai-picker{margin-top:7px;border:1px solid rgba(47,143,115,.35);border-radius:10px;background:#fff;padding:10px 11px}
+.ai-h{font-size:9.5px;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.ai-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.ai-row>i{font-style:normal;font-size:9px;color:var(--muted);width:44px;flex:0 0 auto}
+.ai-chip{font-size:9.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:#52645c;cursor:pointer}
+.ai-chip.on{border-color:var(--jade);background:var(--jade);color:#fff}
+.ai-chip.ai-who-custom{border-style:dashed;color:var(--jade-d)}
+.ai-custom-box{display:flex;gap:6px;align-items:center;margin:-2px 0 8px 44px}
+.ai-custom-box input{flex:1;min-width:0;font-size:10px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink-d)}
+.ai-custom-box button{font-size:9.5px;color:#fff;font-weight:700;border:0;border-radius:6px;background:var(--jade);padding:5px 10px;cursor:pointer}
+.ai-preview{border-top:1px dashed var(--line);padding-top:8px;margin-top:3px;font-size:10px;color:#52645c;line-height:1.7}
+.ai-preview b{color:var(--jade)}.ai-preview button{margin-left:7px;font-size:9.5px;color:var(--jade);font-weight:700;border:1px solid rgba(47,143,115,.4);padding:3px 8px;border-radius:6px;background:rgba(87,194,163,.08);cursor:pointer}
+.cm-flash{margin-top:5px;font-size:9.5px;color:var(--jade)}
+.ai-cmd{border-left:3px solid var(--jade);background:rgba(87,194,163,.06);border-radius:0 9px 9px 0;padding:9px 11px}
+.ai-cmd-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.ai-who{font-size:9.5px;color:var(--jade);font-weight:700}.ai-method{font-size:9px;color:#52645c;border:1px solid var(--line);padding:2px 6px;border-radius:5px}
+.ai-status{font-size:8.5px;padding:2px 6px;border-radius:5px;background:var(--jade);color:#fff}
+.ai-cmd-text{font-size:11px;color:#3f4e46;line-height:1.75;word-break:break-word}
+/* 我的 IP */
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+@media(max-width:640px){.certs{grid-template-columns:1fr}}
+.cert{border:1px solid var(--line);border-radius:9px;padding:11px}.cert b{color:var(--jade)}.cert p{font-size:11.5px;color:#52645c;margin:4px 0 0}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11.5px;color:#52645c}
+.path span.p{border-radius:8px;background:#f0f5f1;padding:6px 11px}
+.spacer{height:5px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink-d);color:#fff;padding:10px 17px;border-radius:10px;font-size:12px;z-index:100;box-shadow:var(--shadow);opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;bottom:36px}
+.hidden{display:none!important}
+.pub-badge{font-size:10px;color:var(--gold);border:1px solid #e8cf9a;background:#fdf8ec;border-radius:6px;padding:2px 7px;margin-left:7px}
+
+/* ===== 上传即建仓 + 宣传发布（两步流程，移植自 v5 简化版） ===== */
+.sec-head{margin:5px 0 18px}.sec-head .eyebrow{font-size:10.5px;letter-spacing:2.4px;color:var(--jade);font-weight:700;text-transform:uppercase;margin-bottom:6px}
+.sec-head h2{font-family:var(--serif);font-size:24px;color:var(--ink-d);margin:0 0 7px}
+.sec-head .sub{color:var(--muted);font-size:12.5px;line-height:1.85}
+.pub-steps{display:flex;gap:7px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.pub-step{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;color:#7c8a82;transition:.2s}
+.pub-step i{width:21px;height:21px;border-radius:7px;background:#f0efe8;color:#7c8a82;font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.pub-step.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 5px 14px rgba(18,43,38,.18)}.pub-step.on i{background:var(--gold);color:#1b2a24}
+.pub-step.done{color:var(--jade);border-color:rgba(47,143,115,.35)}.pub-step.done i{background:rgba(47,143,115,.14);color:var(--jade)}
+.pub-sep{color:var(--jade);font-size:14px}
+.pub-layout{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;align-items:start}
+@media(max-width:900px){.pub-layout{grid-template-columns:1fr}}
+.panel{padding:18px 20px}.panel h3{font-size:15px;margin:0}.panel .p-sub{font-size:10.5px;color:var(--muted);line-height:1.8;margin:8px 0 12px}
+.nr-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.nr-vis{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted);background:var(--paper)}
+.nr-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px}
+.nr-row{margin-bottom:11px}.nr-row label{display:block;font-size:10px;font-weight:700;color:var(--jade);margin-bottom:3px;letter-spacing:.4px}
+.nr-input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fbfaf6;outline:none;font-size:11.5px;line-height:1.7;resize:vertical;font-family:inherit;transition:.18s}
+textarea.nr-input{min-height:62px}.nr-input:focus{border-color:var(--jade);background:#fff;box-shadow:0 0 0 3px rgba(47,143,115,.1)}
+.upload-zone{border:2px dashed rgba(47,143,115,.32);border-radius:13px;padding:22px 16px;text-align:center;background:rgba(87,194,163,.04);cursor:pointer;font-size:11.5px;color:#52645c;transition:.18s}
+.upload-zone:hover{border-color:var(--jade);background:rgba(87,194,163,.08)}
+.upload-zone b{display:block;color:var(--jade);font-size:13px;margin-bottom:3px}
+.upl-list{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.upl-item{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:10.8px}
+.upl-item span{color:#52645c}.upl-item em{font-style:normal;color:var(--jade)}.upl-item.empty{color:var(--muted);justify-content:flex-start}
+.promo4{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:640px){.promo4{grid-template-columns:1fr}}
+.promo4 label{display:block;font-size:10px;font-weight:700;color:var(--jade);margin-bottom:3px;letter-spacing:.4px}
+.inline-forms{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.inline-forms button{padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:11.5px;color:#52645c;cursor:pointer;transition:.18s}
+.inline-forms button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.inline-canvas{min-height:95px;border:1px dashed var(--line);border-radius:12px;background:#fbfaf6;padding:15px;font-size:11.5px;line-height:1.85;color:#52645c;display:none;margin-top:12px}
+.inline-canvas.on{display:block}
+.inline-canvas svg.poster{width:100%;max-width:270px;height:auto;display:block;margin:0 auto;border-radius:10px}
+.article{width:100%;background:#fff;border-radius:10px;padding:15px 17px;box-shadow:var(--shadow-sm);font-size:11.5px;line-height:1.9;color:#52645c}
+.article h4{font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:7px;line-height:1.5}
+.article .a-meta{font-size:10px;color:var(--muted);margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.article .a-tags{margin-top:10px;display:flex;gap:5px;flex-wrap:wrap}.article .a-tags span{font-size:10px;background:#f5f4ee;color:#6a7a72;padding:3px 7px;border-radius:6px}
+.repo-preview-box{border:1px solid var(--line);border-radius:11px;padding:13px;background:var(--paper);margin-top:9px}
+.rp-owner{font-size:10.5px;color:var(--muted)}.rp-name{font-size:15px;font-weight:600;color:var(--jade-d);word-break:break-all}
+.rp-desc{font-size:11.5px;color:#52645c;margin:5px 0;line-height:1.7}.rp-files{display:flex;flex-wrap:wrap;gap:4px}
+.flow-line{display:flex;flex-direction:column;gap:0;margin-bottom:14px}
+.fl{display:flex;gap:10px;align-items:flex-start;padding:7px 0;position:relative}
+.fl:not(:last-child)::after{content:"";position:absolute;left:11px;top:30px;bottom:-7px;width:2px;background:var(--line)}
+.fl i{width:22px;height:22px;border-radius:8px;background:rgba(47,143,115,.12);color:var(--jade);font-size:10px;font-weight:700;display:grid;place-items:center;flex:0 0 auto;font-style:normal;z-index:1}
+.fl div strong{font-size:11.5px;display:block;color:var(--jade-d)}.fl div span{font-size:10px;color:var(--muted)}
+.dr-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:12px;color:#52645c;line-height:1.85}
+.step-hint{font-size:10px;color:var(--muted);line-height:1.7;margin-top:7px}
+.card.preview{padding:17px}
+
+/* ===== 资源库（列表页 + 详情页）补全样式 ===== */
+.tag-git{display:inline-flex;align-items:center;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:5px;background:rgba(47,143,115,.12);color:#2f8f73;letter-spacing:.2px}
+.stack-bar{padding:14px 17px;margin-bottom:12px}
+.stack-bar .sb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.stack-bar .sb-head b{font-size:12.5px;font-family:var(--serif)}
+.stack-bar .sb-head span{font-size:11px;color:var(--muted)}
+.stack-chips{display:flex;gap:6px;flex-wrap:wrap}
+.stack-chips button{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:11.5px;color:#52645c;transition:.18s;display:flex;gap:7px;align-items:center;cursor:pointer}
+.stack-chips button:hover{border-color:var(--jade-l);color:var(--jade)}
+.stack-chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.stack-chips button i{font-style:normal;font-size:9.5px;background:rgba(47,143,115,.12);color:var(--jade);padding:2px 6px;border-radius:5px;font-variant-numeric:tabular-nums}
+.stack-chips button.on i{background:var(--gold);color:#1b2a24}
+.searchbar{display:flex;gap:6px;padding:9px;border-radius:16px;margin-bottom:12px;align-items:center}
+.inp-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:0 9px;height:43px;border:1px solid var(--line);border-radius:11px;background:#fbfaf6}
+.inp-wrap svg{width:17px;height:17px;color:var(--jade);flex:none}
+.inp-wrap input{flex:1;border:none;outline:none;background:transparent;font-size:13px;min-width:0}
+.inp-wrap input::placeholder{color:#a3ada7}
+.searchbar select{height:43px;min-width:0;flex:none;padding:0 6px;font-size:11px;border:1px solid var(--line);border-radius:11px;background:#fbfaf6;font-size:12px;outline:none;cursor:pointer}
+.asks{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 15px;align-items:center}
+.asks .lbl{font-size:11.5px;color:var(--muted)}
+.repo-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.repo-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto;flex:1}
+.repo-tabs button{padding:9px 13px;font-size:11.5px;color:#52645c;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.repo-tabs button:hover{color:var(--jade)}
+.repo-tabs button.on{color:var(--ink);border-bottom-color:var(--gold);font-weight:700}
+.repo-tabs button b{font-variant-numeric:tabular-nums}
+.sort-tip{font-size:10.5px;color:var(--jade);background:rgba(87,194,163,.11);padding:5px 9px;border-radius:7px;white-space:nowrap}
+/* 资源库索引：插件市场式轻量分类筛选（手风琴分组） */
+.lib-layout{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.filters{padding:14px;position:sticky;top:84px;max-height:calc(100vh - 105px);overflow-y:auto}
+.filter-toggle{display:none;align-items:center;gap:6px;width:100%;padding:7px 10px;margin-bottom:7px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.filter-toggle .ft-ico{color:var(--jade);font-size:14px}
+.filter-toggle .ft-arrow{margin-left:auto;color:var(--muted);font-size:11px;transition:transform .18s}
+.filter-toggle.on .ft-arrow{transform:rotate(180deg)}
+.filter-toggle .ft-cnt{font-size:10px;color:#fff;background:var(--jade);border-radius:99px;padding:1px 7px;font-weight:700;display:none}
+.filter-toggle .ft-cnt.show{display:inline-block}
+.f-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.f-head b{font-size:10px;color:var(--muted);letter-spacing:.9px;font-weight:700}
+.f-clear{border:0;background:none;color:var(--jade);font-size:10.5px;font-weight:700;cursor:pointer;padding:2px 4px;display:none}
+.f-clear.show{display:inline-block}
+.f-group{border-bottom:1px solid var(--line)}
+.f-group:last-of-type{border-bottom:0}
+.f-gh{width:100%;display:flex;align-items:center;gap:6px;padding:6px 2px;border:0;background:none;color:var(--ink);font-size:10.5px;font-weight:600;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.f-gh .f-gdot{width:6px;height:6px;border-radius:50%;flex:none}
+.f-gh .f-gt{flex:1}
+.f-gh .f-gc{font-size:9.5px;color:#fff;background:var(--jade);border-radius:99px;padding:0 6px;min-width:16px;text-align:center;font-weight:700;display:none}
+.f-gh .f-gc.show{display:inline-block}
+.f-gh .f-ga{color:var(--muted);font-size:10px;transition:transform .18s}
+.f-group.open .f-gh .f-ga{transform:rotate(180deg)}
+.f-gb{display:none;padding:0 2px 7px}
+.f-group.open .f-gb{display:block}
+.f-opts{display:flex;flex-wrap:wrap;gap:4px}
+.f-opts button{padding:3px 7px;border:0;border-radius:6px;font-size:9.5px;background:#f1f3ef;color:#5c6c64;cursor:pointer;transition:.16s;-webkit-tap-highlight-color:transparent}
+.f-opts button:hover{background:rgba(47,143,115,.12)}
+.f-opts button.on{background:var(--jade);color:#fff}
+.topic-cloud{max-height:104px;overflow-y:auto}
+.topic-cloud button{font-family:"SFMono-Regular",Consolas,monospace;font-size:9px;padding:3px 6px;border:0;border-radius:5px;background:#f0efe8;color:#5c6c64}
+.topic-cloud button.on{background:var(--ink);color:#8fd8c8}
+.f-ip{display:flex;flex-wrap:wrap;gap:2px 7px;padding:6px 2px 2px;border-top:1px dashed var(--line)}
+.f-ip-l{font-size:9px;color:var(--muted);width:100%;margin-bottom:1px}
+.f-ip button{border:0;background:none;padding:1px 0;font-size:9.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:3px;-webkit-tap-highlight-color:transparent}
+.f-ip button::before{content:"✦";font-size:9px}
+.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 2px;gap:10px;flex-wrap:wrap}
+.result-head .cnt{font-size:12px;color:var(--muted)}
+.result-head .cnt b{color:var(--jade);font-size:16px;font-variant-numeric:tabular-nums}
+.repo-list{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.repo-row{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:.16s}
+.repo-row:last-child{border-bottom:none}
+.repo-row:hover{background:#fbfaf6}
+.repo-main{flex:1;min-width:0}
+.repo-name{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.repo-vis{font-size:9px;border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--muted);font-weight:400}
+.repo-lic{font-size:9px;border-radius:99px;padding:1px 7px}
+.lic-mit{background:#e7f4ec;color:#2f7d55}
+.lic-apache{background:#e7f0fa;color:#356a9e}
+.lic-gpl{background:#efeafa;color:#6c4aa8}
+.lic-bsd{background:#e4f3f4;color:#2b7a84}
+.lic-ccby{background:#f8f0dc;color:#9a742a}
+.lic-low{background:#fdeee6;color:#b96a3b}
+/* 社区荣誉与认证卡 */
+.honor-card{margin-top:12px;padding:14px 16px;background:linear-gradient(135deg,#f3f9f5,#fbfaf3);border:1px solid rgba(47,143,115,.25);border-radius:14px}
+.honor-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.honor-badge{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#2f8f73,#57b58f);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+.honor-tier{font-size:13px;font-weight:700;color:var(--jade-d)}
+.honor-sub{font-size:10.5px;color:#52645c;margin-top:2px;line-height:1.5}
+.honor-certs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.honor-cert{font-size:10px;border-radius:99px;padding:3px 9px;background:#fff;border:1px solid rgba(47,143,115,.3);color:#2f7d55;font-weight:600}
+.honor-cert.gold{background:#fbf3dd;border-color:#e8cf9a;color:#9a742a}
+.honor-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.honor-m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+.honor-m b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.honor-m span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+.honor-note{font-size:10px;color:#52645c;margin-top:10px;line-height:1.6;background:#fff;border-radius:8px;padding:8px 10px;border:1px dashed rgba(47,143,115,.3)}
+.repo-desc{font-size:11.5px;color:#52645c;line-height:1.7;margin:5px 0 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.repo-meta{display:flex;gap:11px;flex-wrap:wrap;font-size:10px;color:var(--muted);align-items:center}
+.lang-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.repo-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.repo-topics{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.repo-topics span{font-size:9px;background:rgba(47,143,115,.08);color:var(--jade);padding:2px 6px;border-radius:99px}
+.repo-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.repo-side .btn{padding:6px 12px;font-size:11px}
+.repo-stars{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{padding:54px 20px;text-align:center;color:var(--muted);font-size:13px}
+.repo-crumb{display:flex;align-items:center;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.repo-crumb button{font-size:11.5px;color:var(--jade);font-weight:600;cursor:pointer;background:none}
+.repo-crumb span{font-size:11px;color:var(--muted)}
+.repo-head{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 20px;margin-bottom:11px;box-shadow:var(--shadow-sm)}
+.repo-head-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.repo-badge{font-size:9px;border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--muted)}
+.repo-path{font-size:11px;color:var(--jade)}
+.repo-head h1{font-family:var(--serif);font-size:22px;line-height:1.3;margin:8px 0 4px}
+.repo-head-desc{font-size:11.5px;color:#52645c;line-height:1.8}
+.repo-counts{display:flex;gap:13px;font-size:10.5px;color:var(--muted);margin-top:9px;flex-wrap:wrap}
+.repo-counts b{color:var(--ink)}
+.repo-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.repo-actions .btn{padding:7px 13px;font-size:11px}
+.repo-tabs2{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:12px 0;overflow-x:auto}
+.repo-tabs2 button{padding:9px 13px;font-size:11.5px;color:#52645c;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.repo-tabs2 button:hover{color:var(--jade)}
+.repo-tabs2 button.on{color:var(--ink);border-bottom-color:var(--gold);font-weight:700}
+.repo-layout{display:grid;grid-template-columns:1fr 280px;gap:12px;align-items:start}
+.repo-files{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;margin-bottom:11px}
+.file-row{display:flex;gap:10px;padding:8px 13px;border-bottom:1px solid var(--line);font-size:11.5px;align-items:center;color:#52645c}
+.file-row:last-child{border:none}
+.file-row .fmsg{margin-left:auto;font-size:10px;color:var(--muted)}
+.file-row b{color:var(--ink)}
+.readme{background:#fff;border:1px solid var(--line);border-radius:13px;padding:21px 23px;font-size:12.5px;line-height:1.95;color:#3f524b}
+.readme-bar{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.readme h1{font-size:20px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.readme h3{font-size:14px;margin:14px 0 4px;color:var(--jade-d)}
+.readme .rm-desc{color:#52645c}
+.readme .a-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.readme .a-tags span{font-size:9.5px;background:rgba(47,143,115,.08);color:var(--jade);padding:2px 6px;border-radius:99px}
+.about{padding:15px 16px;position:sticky;top:78px}
+.about h3{font-size:13px;margin-bottom:8px}
+.about p{font-size:11px;color:#52645c;line-height:1.8;margin-bottom:8px}
+.about-row{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.about-row b{color:var(--muted);font-weight:400}
+.about-row span{color:var(--ink);text-align:right}
+.topic-list{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.topic-list span{font-family:monospace;font-size:10px;background:rgba(47,143,115,.1);color:var(--jade);padding:3px 7px;border-radius:5px}
+.repo-pane{padding:15px 17px}
+.pane-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.pane-head h3{font-size:14px}
+.pane-head h3 span{font-size:10px;color:var(--muted);font-weight:400}
+.pane-sub{font-size:10px;color:var(--muted)}
+.kv2{display:grid;grid-template-columns:88px 1fr;gap:2px 9px;font-size:10.5px}
+.kv2 dt{color:var(--muted)}.kv2 dd{color:var(--ink)}
+.issue{padding:10px 0;border-bottom:1px dashed var(--line)}
+.issue:last-child{border:none}
+.issue .ih{display:flex;gap:7px;align-items:center;margin-bottom:4px}
+.issue .ih .avatar{width:19px;height:19px;font-size:9px;border-radius:6px;display:grid;place-items:center;color:#fff;flex:none}
+.issue .ih b{font-size:11px}.issue .ih span{font-size:9.5px;color:var(--muted)}
+.issue p{font-size:11px;color:#52645c;line-height:1.8;padding-left:26px}
+.issue.reply p{color:var(--jade)}
+.issue-form{display:flex;gap:7px;margin-top:10px}
+.issue-form input{flex:1;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fbfaf6;outline:none;font-size:11.5px;min-width:0}
+.issue-form input:focus{border-color:var(--jade)}
+.versions{display:flex;flex-direction:column}
+.ver{display:flex;gap:10px;font-size:11px;padding:6px 0 6px 12px;border-left:2px solid var(--line);position:relative}
+.ver::before{content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--jade-l)}
+.ver b{color:var(--ink);min-width:42px}.ver span{color:var(--muted)}
+.about-ip{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px}
+.about-ip span{font-size:10px;color:var(--muted)}
+.lib-layout{grid-template-columns:1fr;gap:10px}.filter-toggle{display:flex;width:66%;max-width:270px;align-self:flex-start}.filters{padding:0;position:static;max-height:none;overflow:visible;background:none;border:0;box-shadow:none}.filters:not(.collapsed){width:66%;max-width:270px;justify-self:start;padding:9px 10px;background:#fff;border:1px solid var(--line);border-radius:11px}.filters.collapsed .f-body{display:none}.repo-layout{grid-template-columns:1fr}.about{position:static}
+
+
+/* ==================== 手机 App 外壳 + launcher（v5 App 版） ==================== */
+:root{--appbg:#f7f8fa;--appcard:#ffffff;--appline:rgba(17,24,39,.06);--appmuted:#8b94a7;--appink:#111827;--apppurple:#6366f1;--appsky:#0ea5e9}
+html,body{background:#e9edf5}
+body{display:flex;justify-content:center;background:#e9edf5}
+.app-phone{overflow-x:hidden;width:100%;max-width:430px;min-height:100dvh;background:var(--appbg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(17,24,39,.05),0 12px 40px rgba(17,24,39,.08)}
+.app-bar{position:sticky;top:0;z-index:40;flex:none;display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;background:rgba(247,248,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--appline)}
+.app-bar .ab-brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--appink);font-size:15px;white-space:nowrap}
+.app-bar .ab-logo{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#7c5cf0;color:#fff;font-family:var(--serif);font-size:14px}
+.app-bar .ab-title{font-size:13px;color:var(--appmuted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-bar .ab-back{margin-left:auto;display:none;align-items:center;gap:3px;padding:6px 10px;border-radius:9px;border:1px solid var(--appline);background:#fff;font-size:12px;color:#52645c;cursor:pointer}
+.app-bar .ab-back.on{display:inline-flex}
+.app-main{flex:1;display:flex;flex-direction:column;gap:12px}
+.app-main>#v-launcher.on{display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));gap:12px}
+.app-main>.wrap{max-width:100%;margin:0;padding:14px 14px 30px;display:block}
+/* ---------- 首页 launcher（淡色风格） ---------- */
+.topbar{flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:2px 2px 0}
+.brand h1{font-size:21px;font-weight:600;letter-spacing:-.4px;color:#111827;margin:0}
+.brand p{font-size:11px;color:var(--appmuted);margin:3px 0 0;letter-spacing:.4px}
+.entry-row{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 10px;background:var(--appcard);border:1px solid var(--appline);border-radius:var(--radius,16px);text-decoration:none;color:inherit;cursor:pointer;text-align:left;transition:transform .16s ease,border-color .16s ease,background .16s ease;-webkit-tap-highlight-color:transparent}
+.tile:active{transform:scale(.97)}
+@media (hover:hover){.tile:hover{border-color:#dfe4ec;background:#fcfcfd}}
+.tile-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--tint,#f2f4f8);color:var(--ink,#4b5563)}
+.tile-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile-text{display:flex;flex-direction:column;min-width:0}
+.tile-title{font-size:13.5px;font-weight:600;color:var(--appink);white-space:nowrap}
+.tile-sub{font-size:10px;color:var(--appmuted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.ask-ai{background:#fffaf4;border-color:#f7e4cf}
+.tile.ask-ai .tile-icon{background:#fdf1e4;color:#e66317}
+.content-grid{flex:1;min-height:270px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.media{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:12px;border-radius:18px;overflow:hidden;background:var(--bgc,#f5f3ff);border:1px solid var(--bdc,#e9e4ff);text-decoration:none;color:var(--appink);cursor:pointer;transition:transform .16s ease,border-color .16s ease;-webkit-tap-highlight-color:transparent}
+.media:active{transform:scale(.97)}
+@media (hover:hover){.media:hover{border-color:#d5dbe6}}
+.media-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:500;background:rgba(255,255,255,.82);color:var(--accent,#6366f1);border:1px solid rgba(255,255,255,.95)}
+.badge .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.media-icon{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.72);color:var(--accent,#6366f1)}
+.media-icon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.media-icon.play svg{fill:currentColor;stroke:none;margin-left:1px}
+.media-deco{position:absolute;right:-6px;bottom:-8px;width:84px;height:84px;opacity:.12;color:var(--accent,#6366f1);z-index:0;pointer-events:none}
+.media-deco svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2}
+.media-body{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px}
+.media-title{font-size:12.5px;font-weight:600;line-height:1.4;color:var(--appink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.media-meta{font-size:10px;color:#7c8597}
+
+/* ---------- 社区淡色宫格卡片（与首页同风格） ---------- */
+.app-main #v-community .sq-feed{grid-template-columns:1fr 1fr}
+.sq-card.sq-media{background:var(--bgc,#f5f3ff);border:1px solid var(--bdc,#e9e4ff);border-radius:18px;padding:12px;min-height:152px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:none;overflow:hidden;transition:transform .16s ease,border-color .16s ease}
+.sq-card.sq-media:hover{transform:translateY(-2px);border-color:var(--accent)}
+.sq-card.sq-media.on{grid-column:1/-1;justify-content:flex-start;cursor:default;border-color:var(--accent)}
+.sq-card.sq-media .media-body{margin-top:20px}
+.sq-card.sq-media .media-title{font-size:12.5px}
+.sq-card.sq-media .pd{margin-top:14px}
+.content-grid{grid-template-rows:repeat(3,minmax(0,1fr));min-height:360px}
+/* 子页面标题条 */
+.sub-head{flex:none;padding:4px 2px 0}
+.sub-head h2{font-size:17px;font-weight:700;letter-spacing:-.3px;color:#111827;margin:0}
+.sub-head p{font-size:11px;color:var(--appmuted);margin:3px 0 0;line-height:1.6}
+.sub-view{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+/* ---------- 插件：已安装插件列表 ---------- */
+.installed-list{display:flex;flex-direction:column;gap:2px}
+.inst-row{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:12px;cursor:pointer;transition:background .15s ease;-webkit-tap-highlight-color:transparent}
+.inst-row:active{background:#e2f5ec}
+.inst-row.hl{background:#eef9f4}
+.inst-ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:#f0fdf7;border:1px solid #d7f2e6}
+.inst-ic svg{width:24px;height:24px;display:block}
+.inst-tx{flex:1;min-width:0}
+.inst-tx b{display:block;font-size:12.5px;font-weight:600;color:#111827;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inst-tx small{display:block;font-size:10px;color:var(--appmuted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---------- 插件页 ---------- */
+.plugin-lead{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(150deg,#0ea5e9,#6366f1);color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(14,165,233,.28)}
+.plugin-lead .pl-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.22)}
+.plugin-lead .pl-ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plugin-lead b{font-size:15px;font-weight:600}.plugin-lead small{display:block;font-size:11px;color:rgba(255,255,255,.82);margin-top:2px}
+.plugin-lead .pl-go{margin-left:auto;font-size:18px;opacity:.85}
+.app-group h4{font-size:11px;color:var(--appmuted);letter-spacing:.5px;margin:6px 2px 8px;font-weight:600}
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.app-tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 6px;background:#fff;border:1px solid var(--appline);border-radius:15px;cursor:pointer;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(17,24,39,.04);transition:transform .16s ease,box-shadow .16s ease;-webkit-tap-highlight-color:transparent}
+.app-tile:active{transform:scale(.95)}
+@media (hover:hover){.app-tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(17,24,39,.09)}}
+.app-logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.5px}
+.app-name{font-size:11.5px;font-weight:600;color:#111827;white-space:nowrap}
+.app-desc{font-size:9.5px;color:var(--appmuted);white-space:nowrap}
+.plugin-note{font-size:10.5px;color:var(--appmuted);line-height:1.7;padding:10px 12px;background:#fff;border:1px dashed var(--appline);border-radius:12px}
+/* ---------- 插件：我的插件 + 添加面板 ---------- */
+.mine-head{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 8px}
+.mine-head h4{font-size:11px;color:var(--appmuted);letter-spacing:.5px;margin:0;font-weight:600}
+.mine-tools{display:flex;gap:6px}
+.mine-manage{font-size:11px;color:var(--apppurple);border:1px solid var(--appline);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mine-manage.on{background:var(--apppurple);color:#fff;border-color:var(--apppurple)}
+.mine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.add-tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 6px;background:#fff;border:1px dashed #c9d2e3;border-radius:15px;cursor:pointer;box-shadow:0 2px 10px rgba(17,24,39,.04);transition:transform .16s ease,border-color .16s ease;-webkit-tap-highlight-color:transparent}
+.add-tile:active{transform:scale(.95)}
+@media (hover:hover){.add-tile:hover{border-color:var(--apppurple)}}
+.add-tile .add-box{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#4b5563,#6b7280);color:#fff}
+.add-tile .add-box svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.add-tile .add-name{font-size:11.5px;font-weight:600;color:#374151}
+.mine-tile{position:relative}
+.mgr-row{display:none;justify-content:center;gap:4px;margin-top:5px}
+.mine-tile.managing .mgr-row{display:flex}
+.mine-tile.managing .app-tile{opacity:.9}
+.mgr-btn{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;line-height:1;cursor:pointer;border:1px solid var(--appline);background:#fff;color:#374151;-webkit-tap-highlight-color:transparent}
+.mgr-btn.del{background:#ef4444;border-color:#ef4444;color:#fff}
+.mgr-btn.dis{opacity:.35;pointer-events:none}
+/* 我的程序 · 本地私人助理：列表展示（在「我」页） */
+.myapp-list{display:flex;flex-direction:column;gap:8px}
+.myapp-row{display:flex;align-items:center;gap:10px;padding:12px 13px;background:#fff;border:1px solid var(--appline);border-radius:13px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;-webkit-tap-highlight-color:transparent}
+.myapp-row:active{transform:scale(.99)}
+.myapp-row .mar-idx{width:21px;height:21px;border-radius:7px;display:grid;place-items:center;flex:none;background:#f2f5fa;color:#64748b;font-size:11px;font-weight:700}
+.myapp-row .mar-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;font-size:13px;font-weight:700}
+.myapp-row .mar-tx{flex:1;min-width:0}
+.myapp-row .mar-tx b{display:block;font-size:12.5px;color:#111827}
+.myapp-row .mar-tx small{display:block;font-size:10px;color:var(--appmuted);margin-top:2px}
+.myapp-row .mar-go{color:#c2cad8;font-size:18px;line-height:1;flex:none}
+.myapp-row.managing .mar-go{display:none}
+.myapp-add{border-style:dashed}
+.myapp-add .mar-ic{font-size:17px}
+.map-mgr{display:flex;gap:4px;flex:none}
+/* 「我」页：大板块折叠 */
+.me-publish{display:flex;align-items:center;gap:11px;padding:14px 15px;margin-bottom:12px;border-radius:14px;background:linear-gradient(135deg,#10a36f,#0b8a5c);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(16,163,111,.22);-webkit-tap-highlight-color:transparent;transition:transform .16s ease}
+.me-publish:active{transform:scale(.99)}
+.me-publish .mp-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.2);font-size:22px;line-height:1}
+.me-publish .mp-tx{flex:1;min-width:0}
+.me-publish .mp-tx b{display:block;font-size:13.5px}
+.me-publish .mp-tx small{display:block;font-size:10.5px;opacity:.86;margin-top:3px}
+.me-publish .mp-go{font-size:20px;opacity:.9;flex:none}
+.me-fold{background:#fff;border:1px solid var(--appline);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.me-fold-hd{display:flex;align-items:center;gap:11px;padding:13px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.me-fold-hd:active{background:#fafbfc}
+.me-fold-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff;font-size:15px;font-weight:700}
+.me-fold-tx{flex:1;min-width:0}
+.me-fold-tx b{display:block;font-size:13.5px;color:#111827}
+.me-fold-tx small{display:block;font-size:10.5px;color:var(--appmuted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-fold-arrow{color:#c2cad8;font-size:19px;line-height:1;transition:transform .2s ease;flex:none}
+.me-fold.on .me-fold-arrow{transform:rotate(90deg)}
+.me-fold-bd{display:none;padding:0 13px 13px}
+.me-fold.on .me-fold-bd{display:block}
+.me-fold-bd .myapp-row{padding:11px 12px}
+/* 添加面板（底部弹层） */
+.plug-mask{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(17,24,39,.42)}
+.plug-mask.on{display:flex}
+.plug-sheet{width:100%;max-width:430px;max-height:84%;display:flex;flex-direction:column;background:#fff;border-radius:20px 20px 0 0;overflow:hidden;animation:sheetUp .22s ease}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.ps-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;border-bottom:1px solid var(--appline)}
+.ps-head h3{font-size:16px;margin:0;color:#111827;font-weight:700}
+.ps-head .ps-count{font-size:12px;color:var(--appmuted)}
+.ps-tabs{flex:none;display:flex;gap:6px;padding:8px 16px 0}
+.ps-tab{flex:1;text-align:center;padding:9px 0;font-size:12.5px;color:var(--appmuted);border-bottom:2px solid transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ps-tab.on{color:var(--apppurple);border-color:var(--apppurple);font-weight:600}
+.ps-body{flex:1;overflow-y:auto;padding:14px 16px;min-height:170px}
+.ps-foot{flex:none;display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--appline)}
+.ps-btn{flex:1;padding:11px 0;border-radius:12px;font-size:13.5px;font-weight:600;text-align:center;cursor:pointer;border:1px solid var(--appline);background:#fff;color:#374151;-webkit-tap-highlight-color:transparent}
+.ps-btn.primary{background:var(--apppurple);border-color:var(--apppurple);color:#fff}
+.url-form{display:flex;flex-direction:column;gap:9px}
+.url-form label{font-size:11px;color:var(--appmuted);margin-top:2px}
+.url-form input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--appline);border-radius:10px;font-size:13px;color:var(--appink);outline:none;background:#fbfcfe}
+.url-form input:focus{border-color:var(--apppurple);background:#fff}
+.url-hint{font-size:10.5px;color:var(--appmuted);line-height:1.6;margin-top:4px}
+.pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
+.pick-item{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.pick-check{position:absolute;top:0;left:calc(50% - 25px);width:16px;height:16px;border-radius:5px;border:1.5px solid #cbd5e1;background:#fff;z-index:2;display:grid;place-items:center;color:#fff;font-size:11px}
+.pick-item.on .pick-check{background:var(--apppurple);border-color:var(--apppurple)}
+.pick-logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;margin-top:2px}
+.pick-name{font-size:10.5px;color:#374151;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pick-badge{position:absolute;top:-2px;right:calc(50% - 28px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;line-height:16px;text-align:center;z-index:3}
+.task-list{display:flex;flex-direction:column;gap:9px}
+.task-item{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--appline);border-radius:12px;background:#fafbff}
+.task-item .ti-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.task-item .ti-ic svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.task-item .ti-tx b{font-size:12.5px;color:#111827;display:block}
+.task-item .ti-tx small{font-size:10px;color:var(--appmuted);display:block;margin-top:2px}
+.task-item .ti-soon{margin-left:auto;font-size:10px;color:#b45309;background:#fef3c7;border-radius:999px;padding:3px 8px;white-space:nowrap}
+/* 分组标题旁的 + 按钮（国产主流AI） */
+.app-group h4{display:flex;align-items:center;justify-content:space-between}
+.grp-add{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1px dashed #c9d2e3;background:#fff;color:var(--apppurple);font-size:15px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.grp-add:active{transform:scale(.9)}
+/* 自建APP mini 面板（通用底部弹层） */
+.mini-sheet{width:100%;max-width:430px;max-height:84%;display:flex;flex-direction:column;background:#fff;border-radius:20px 20px 0 0;overflow:hidden;animation:sheetUp .22s ease}
+.ms-head{flex:none;display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid var(--appline)}
+.ms-logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;flex:none}
+.ms-title b{font-size:15px;color:#111827;display:block}.ms-title small{font-size:10.5px;color:var(--appmuted);display:block;margin-top:2px}
+.ms-close{margin-left:auto;width:28px;height:28px;border-radius:8px;border:1px solid var(--appline);background:#fff;color:var(--appmuted);font-size:16px;cursor:pointer;line-height:1}
+.ms-body{flex:1;overflow-y:auto;padding:12px 16px;min-height:160px}
+.ms-item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--appline)}
+.ms-item .msi-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:14px;background:#f2f5fa}
+.ms-item .msi-tx{flex:1;min-width:0}.ms-item .msi-tx b{font-size:12px;color:#22303f;display:block}.ms-item .msi-tx small{font-size:10px;color:var(--appmuted);display:block;margin-top:2px}
+.ms-item .msi-tag{font-size:9.5px;color:var(--apppurple);background:#f0edff;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.ms-add{display:flex;gap:8px;margin-top:14px}
+.ms-add input{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--appline);border-radius:10px;font-size:12px;outline:none;background:#fbfcfe;color:var(--appink)}
+.ms-add button{padding:9px 14px;border:0;border-radius:10px;background:var(--apppurple);color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ms-hint{font-size:10px;color:var(--appmuted);line-height:1.6;margin-top:10px}
+/* ---------- 问AI 页 ---------- */
+.ask-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid var(--appline);border-radius:18px;overflow:hidden}
+.ask-log{flex:1;min-height:240px;max-height:52vh;overflow-y:auto;padding:16px 13px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#fafbff,#fff)}
+.ask-msg{display:flex;gap:8px;align-items:flex-end;max-width:92%}
+.ask-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.ask-av{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.ask-msg.me .ask-av{background:#7c5cf0}
+.ask-bub{padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.7;background:#eef1f7;color:#22303f;white-space:pre-wrap}
+.ask-msg.me .ask-bub{background:#7c5cf0;color:#fff}
+.ask-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ask-action{padding:6px 10px;border-radius:9px;border:1px solid rgba(99,102,241,.35);background:#eef2ff;color:#4f46e5;font-size:11px;font-weight:600;cursor:pointer}
+.ask-action:active{transform:translateY(1px)}
+.ask-quick{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 2px 0}
+.ask-quick button{flex:none;padding:6px 11px;border-radius:999px;border:1px solid var(--appline);background:#fff;color:#52645c;font-size:11px;cursor:pointer;white-space:nowrap}
+.ask-input{flex:none;display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--appline);background:#fff}
+.ask-input input{flex:1;height:40px;border:1px solid var(--appline);border-radius:12px;padding:0 12px;background:#fafbff;outline:none;font-size:13px;font-family:inherit}
+.ask-input input:focus{border-color:#7c5cf0}
+.ask-mic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid var(--appline);background:#fff;color:#52645c;cursor:pointer}
+.ask-mic.rec{background:#fee2e2;color:#dc2626;border-color:#fecaca;animation:micpulse 1s infinite}
+@keyframes micpulse{50%{opacity:.55}}
+.ask-mic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 统一语音小组件：会说话就会用开元、会说话就会编程 */
+.vmic{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:7px;border:1px solid rgba(47,143,115,.38);background:rgba(87,194,163,.1);color:var(--jade);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:.15s}
+.vmic:hover{background:rgba(87,194,163,.22)}
+.vmic.sm{width:22px;height:22px;border-radius:6px}
+.vmic svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vmic.sm svg{width:12px;height:12px}
+.vmic.rec{background:#ef4444;border-color:#ef4444;color:#fff;animation:micPulse 1s ease infinite}
+.vmic.off{opacity:.4;cursor:not-allowed}
+.vmic-lbl{display:flex!important;align-items:center;justify-content:space-between;gap:6px}
+.ask-send{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;border:none;background:#7c5cf0;color:#fff;cursor:pointer}
+.ask-send svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask-tip{flex:none;font-size:10px;color:var(--appmuted);text-align:center;padding-bottom:2px}
+.ask-cfg{flex:none;font-size:10.5px;color:var(--appmuted)}
+.ask-cfg summary{cursor:pointer;padding:6px 2px;color:#52645c}
+.ask-cfg .cfg-row{display:flex;gap:6px;margin:5px 0}
+.ask-cfg input{flex:1;height:32px;border:1px solid var(--appline);border-radius:8px;padding:0 9px;background:#fafbff;outline:none;font-size:11px;font-family:inherit}
+.ask-cfg button{padding:0 12px;border-radius:8px;border:1px solid #7c5cf0;background:#7c5cf0;color:#fff;font-size:11px;cursor:pointer}
+@media (max-width:360px){.brand h1{font-size:19px}.tile{padding:8px}.tile-icon{width:30px;height:30px;border-radius:9px}.tile-icon svg{width:17px;height:17px}.tile-title{font-size:12.5px}.media{padding:10px;border-radius:15px}.media-title{font-size:11.5px}.app-grid{grid-template-columns:repeat(3,1fr)}}
+
+</style>
+</head>
+<body data-page-node-id="GHsTqLpIQx77s9U7mjKdI6">
+<div class="app-phone">
+<div class="app-bar" id="appBar"><div class="ab-brand"><span class="ab-logo">开</span>开元 <span class="ab-title" id="appTitle"></span></div><button class="ab-back" id="appBack">‹ 返回</button></div>
+<div class="topbar" data-page-node-id="scXCG6SISsblGZBwUn2Bdh" style="display:none">
+  <div class="brand" data-page-node-id="WT5q7Sb8DiYsAVhENh2uc7"><span class="logo" data-page-node-id="BRuvIN5bQxPMdOvg3cAUW5">开</span>开元 <span class="dot" data-page-node-id="c8xKFKBDSVqwaprLMXYMvo">· MVP</span></div>
+  <nav class="tabs" id="tabs" data-page-node-id="B8OPJZHv1CX0bCGcClRcc5"></nav>
+  <span class="top-right" data-page-node-id="FM9WToq1VMiUMd2FXPESmc">AI 资源仓库 + AI 社区</span>
+</div>
+<div class="app-main"><section class="view on" id="v-launcher"></section>
+<div class="wrap" data-page-node-id="yvThVkCQS4Lo7VaSSPJmAx" style="display:contents">
+  <section class="view" id="v-home" data-page-node-id="Aq43zpeQ7LOKq7EMaRIOb7"></section>
+  <section class="view" id="v-publish" data-page-node-id="lVqCsV8F7FbpGPNZsOWjHe"></section>
+  <section class="view" id="v-community" data-page-node-id="L1ChWdzchVYnVJ2HPcbLQf"></section>
+  <section class="view" id="v-me" data-page-node-id="IxD3nSkaZkSyKgli75Jfqy"></section>
+  <section class="view" id="v-plugin"></section>
+  <section class="view" id="v-ask"></section>
+  <section class="view" id="v-repo"><div class="repo-crumb" id="repoCrumb"></div><div id="repoPage"></div></section>
+</div>
+</div>
+<div class="plug-mask" id="plugMask"></div>
+<div class="plug-mask" id="miniMask"></div>
+<div class="toast" id="toast" data-page-node-id="NzNyEfBEA4RGSriVykaS83"></div>
+<script>
+
+/* ================= 常量（对齐 lib/constants.ts） ================= */
+const STACKS=[
+ {k:"infra",t:"基础设施与算力",d:"AI 硬件、GPU、云服务、边缘 AI、去中心化 AI",c:"#6a7fb5"},
+ {k:"model",t:"模型",d:"基础模型、前沿 LLM、SLM、多模态、开源/闭源模型",c:"#8a6bb0"},
+ {k:"framework",t:"框架与编排",d:"PyTorch、LangChain、工作流自动化",c:"#4a7fb5"},
+ {k:"data",t:"数据与记忆",d:"向量库、RAG、数据工程、合成数据、知识图谱、AI 记忆",c:"#3f7c8c"},
+ {k:"agent",t:"智能体与自动化",d:"Agent 框架、多智能体、浏览器 Agent、Computer Use、RPA",c:"#2f8f73"},
+ {k:"embodied",t:"具身智能与物理世界",d:"VLA、机器人技能、ROS、仿真到真机、世界模型、遥操作",c:"#4b8b9e"},
+ {k:"eval",t:"评估与可观测性",d:"评测工具、基准测试、调试、可观测性平台、模型测评",c:"#c47a5a"},
+ {k:"dev",t:"开发与交互",d:"AI 编程助手、AI IDE、API/SDK、提示工程、MCP",c:"#c99a3f"},
+ {k:"ext",t:"扩展与集成",d:"插件、Skill、MCP 连接器、IDE 扩展、自动化扩展、具身技能包",c:"#b45c54"}
+];
+const DOMAINS=["通用","金融","法律","教育","制造与工业","内容与创意","企业与运营","零售电商","机器人与具身"];
+const SCENES=["合同审查","对账","省 Token","省钱选型","代码补全","文件接入","知识检索","客服应答","点检","选品","备课","账单优化","机器人抓取","巡检","仿真评测","示教数据","模型测评","本地部署","量化选型","模型路由"];
+const HOSTS=["通用 / 跨平台","DeepSeek","Claude","ChatGPT","VS Code","浏览器","本地 CLI","ROS2 / 机器人","边缘设备 / Jetson","本地 Ollama"];
+const PTYPES=["框架与库","工具与应用","智能体","模型与权重","数据集","学习资源与 Awesome Lists","插件","Skill","MCP Server","能力包","提示词集","机器人技能包","仿真环境","模型评测集","部署脚手架","推理中间件"];
+const OSP={
+  mit:{t:'MIT License',c:'lic-mit',d:'最宽松的主流开源协议：可自由使用、修改、商用，保留版权声明即可'},
+  apache:{t:'Apache-2.0',c:'lic-apache',d:'宽松开源协议，含明确专利授权条款'},
+  gpl:{t:'GPL-3.0',c:'lic-gpl',d:'强著佐权开源协议：衍生作品须同样开源'},
+  bsd:{t:'BSD-3-Clause',c:'lic-bsd',d:'宽松开源协议，不得用作者名义背书衍生品'},
+  ccby:{t:'CC-BY-4.0',c:'lic-ccby',d:'署名即可共享与改编，适合提示词 / 数据集 / 清单类资源'}
+};
+/* 许可分档：开源协议（完全免费，主推） + 低价（少数定制型，保留轻量分账） */
+const NAV=[{id:"home",label:"AI库",tag:"GIT"},{id:"publish",label:"发布"},{id:"community",label:"社区",tag:"SQ"},{id:"plugin",label:"插件",tag:"APP"},{id:"ask",label:"问AI",tag:"AI"},{id:"me",label:"我"}];
+const KINDS=[{k:"cost",t:"怎么省钱",c:"#c99a3f"},{k:"token",t:"省 Token",c:"#4a7fb5"},{k:"pick",t:"模型选型",c:"#8a6bb0"},{k:"pitfall",t:"避坑",c:"#c47a5a"},{k:"discuss",t:"技术讨论",c:"#b45c54"},{k:"local",t:"本地部署",c:"#5b8c6e"},{k:"review",t:"模型实测",c:"#c47a5a"}];
+const FORM_LABEL={text:"文字",image:"图片",video:"视频",discuss:"讨论"};
+/* ===== 资源库常量（移植自完整版） ===== */
+const EXT_SUBS=['IDE / 编辑器插件','聊天平台 / 浏览器插件','Agent Skills / 能力包','MCP / 工具连接器','自动化扩展','提示词 / Prompt','向量库 / RAG'];
+const TOPICS=['ai-agents','llm','rag','prompt-engineering','mcp','plugin','skill','agent-skill','tool-use','ai-coding','vector-db','token-optimization','cost-saving','evaluation','multimodal','workflow','awesome-list','embodied-ai','model-eval','local-llm','quantization','deepseek','ollama','education'];
+const ACTORS=[
+  {k:'org',t:'组织',short:'组织',c:'#a1708f',pos:'任务沉淀',ipName:'任务技能库 IP'},
+  {k:'vendor',t:'AI 开发厂商',short:'厂商',c:'#4a7fb5',pos:'生态入口',ipName:'模型与生态标准 IP'},
+  {k:'company',t:'公司 · 产品厂商',short:'企业',c:'#c99a3f',pos:'中游 · 封装',ipName:'行业能力库 IP'},
+  {k:'user',t:'普通用户',short:'个人',c:'#2f8f73',pos:'上游 · 活水',ipName:'个人经验合集 IP'}
+];
+const ME={name:'我 · 开元创作者',handle:'开元用户',ipName:'个人经验合集 IP',pos:'上游 · 活水'};
+/* 协议标签：免费档显示具体开源协议名，低价档显示「低价」 */
+function licBadge(r){
+  if(r.lic==='paid')return {t:'低价 · '+OSP[r.osp||'mit'].t.replace(' License',''),c:'lic-low'};
+  const o=OSP[r.osp||'mit']||OSP.mit;
+  return {t:o.t.replace(' License',''),c:o.c};
+}
+function licenseLine(r){
+  const o=OSP[r.osp||'mit']||OSP.mit;
+  return r.lic==='paid'
+    ? '低价 ¥'+r.price.toFixed(2)+'（开源内核 '+o.t+'，仅覆盖定制人工）'
+    : o.t+' · 完全免费开源';
+}
+/* 荣誉等级：由社区认可数据（点赞/收藏/推荐/token 消耗）综合评定 */
+function honorOf(r){
+  const score=(r.stars||0)+(r.forks||0)*3+(r.recs||0)*2+Math.floor((r.calls||0)/40);
+  let tier,icon,certs,next;
+  if(score>=10000){tier='开源标杆 · 行业认证';icon='✦';certs=[['行业认证','gold'],['社区标杆','']];next='已获最高荣誉'}
+  else if(score>=5000){tier='社区优选 · 官方推荐';icon='★';certs=[['社区认证','gold'],['官方推荐','']];next='距「开源标杆」还差 '+(10000-score)+' 荣誉分'}
+  else if(score>=2000){tier='认可贡献者 · 社区认证';icon='◆';certs=[['社区认证','']];next='距「社区优选」还差 '+(5000-score)+' 荣誉分'}
+  else{tier='社区新星 · 成长中';icon='○';certs=[['新锐开源','']];next='距「认可贡献者」还差 '+(2000-score)+' 荣誉分'}
+  return {score,tier,icon,certs,next};
+}
+function honorCard(r){
+  const h=honorOf(r);
+  return '<div class="honor-card"><div class="honor-top">'
+    +'<span class="honor-badge">'+h.icon+'</span>'
+    +'<div><div class="honor-tier">'+esc(h.tier)+'</div><div class="honor-sub">荣誉分 '+fmt(h.score)+' · '+esc(h.next)+'</div></div>'
+    +'<div class="honor-certs">'+h.certs.map(c=>'<span class="honor-cert '+c[1]+'">'+esc(c[0])+'</span>').join('')+'</div></div>'
+    +'<div class="honor-metrics">'
+    +'<div class="honor-m"><b>'+fmt(r.stars)+'</b><span>★ 点赞</span></div>'
+    +'<div class="honor-m"><b>'+fmt(r.forks)+'</b><span>⑂ 收藏 / Fork</span></div>'
+    +'<div class="honor-m"><b>'+fmt(r.recs||0)+'</b><span>👍 推荐</span></div>'
+    +'<div class="honor-m"><b>'+fmt(r.calls)+'</b><span>⚡ Token 消耗</span></div></div>'
+    +'<div class="honor-note">开元以开源为主，鼓励用 <b>'+esc(OSP[r.osp||'mit'].t)+'</b> 完全免费共建。点赞、收藏、推荐与真实 token 消耗都会沉淀为开发者的社区荣誉、行业认可与认证——不靠收费，靠被真实使用。</div></div>';
+}
+const ASKS=[{q:'给 Agent 加个能读微信文件的 MCP',k:'mcp'},{q:'怎么把每月 API 账单砍下来',k:'cost-saving'},
+  {q:'有没有省 token 的提示词模板',k:'token-optimization'},{q:'中文 RAG 起步工程',k:'rag'},
+  {q:'本地小模型能不能替掉大模型',k:'llm'},{q:'找一个能直接用的 Skill',k:'skill'},
+  {q:'混元 HY 和 DeepSeek 中文谁更稳',k:'model-eval'},{q:'手把手教我在笔记本本地部署大模型',k:'local-llm'},
+  {q:'机器人抓取 Skill 换场景怎么改',k:'embodied-ai'},{q:'显存不够该选哪个量化等级',k:'quantization'}];
+let filter={actors:new Set(),stacks:new Set(),ptypes:new Set(),domains:new Set(),topics:new Set(),exts:new Set()};
+let keywords=[],repoTab='all';
+
+/* ================= 内联种子资源（来自 data/seed_resources.json） ================= */
+const RESOURCES = [{"topics":["skill","agent-skill","prompt-engineering","tool-use"],"id":"KY-EXT-001","name":"合同风险条款提取 Skill","stack":"ext","ext":"Agent Skills / 能力包","ptype":"Skill","domain":"法律","scene":"合同审查","host":"DeepSeek / Claude","desc":"上传上百份合同，抽取付款、违约、管辖条款并标注风险等级，输出可核对的结构化表。","ai":"DeepSeek","human":"领域判断与校验标准","lic":"flex","ver":"v3.2","author":"秋分律师 · 商事律师","price":2,"stars":2841,"forks":412,"downloads":12480,"calls":12480,"rate":96.8,"actor":"user","color":"#b45c54","avatar":"#2f8f73","credit":1373,"mode":"flex","purchases":0,"recs":426,"osp":"mit"},{"topics":["plugin","token-optimization","cost-saving","prompt-engineering"],"id":"KY-EXT-002","name":"浏览器划词 · 省 Token 插件","stack":"ext","ext":"聊天平台 / 浏览器插件","ptype":"插件","domain":"通用","scene":"省 Token","host":"浏览器","desc":"划词后自动压缩提示词、去掉寒暄与重复上下文，长对话 token 消耗平均降 40%，可设月度预算提醒。","ai":"ChatGPT","human":"成本与 token 优化经验","lic":"free","ver":"v2.4","author":"K. · 前端工程","price":0,"stars":5620,"forks":803,"downloads":38210,"calls":38210,"rate":97.4,"actor":"user","color":"#b45c54","avatar":"#c99a3f","credit":4203,"mode":"free","purchases":0,"recs":843,"osp":"mit"},{"topics":["mcp","tool-use","plugin","ai-agents"],"id":"KY-EXT-003","name":"聊天文件 MCP Server","stack":"ext","ext":"MCP / 工具连接器","ptype":"MCP Server","domain":"企业与运营","scene":"文件接入","host":"DeepSeek","desc":"让 Agent 按权限读取聊天工具里的文件与附件，统一转结构化输入，避免反复手动上传。","ai":"DeepSeek","human":"行业流程与合规要求","lic":"paid","ver":"v1.8","author":"设备组 · 苏州二厂","price":9,"stars":1932,"forks":276,"downloads":4820,"calls":4820,"rate":95.3,"actor":"company","color":"#b45c54","avatar":"#4a7fb5","credit":530,"mode":"paid","purchases":0,"recs":290,"osp":"mit"},{"topics":["ai-coding","plugin","prompt-engineering"],"id":"KY-EXT-004","name":"VS Code 中文注释补全扩展","stack":"ext","ext":"IDE / 编辑器插件","ptype":"插件","domain":"通用","scene":"代码补全","host":"VS Code","desc":"按项目术语表生成中文注释与 docstring，支持私有词库，减少手写注释与反复解释上下文。","ai":"Claude","human":"结构化模板设计","lic":"free","ver":"v2.0","author":"春分老师 · 智能制造系","price":0,"stars":3477,"forks":519,"downloads":21960,"calls":21960,"rate":96.1,"actor":"user","color":"#b45c54","avatar":"#8a6bb0","credit":2416,"mode":"free","purchases":0,"recs":522,"osp":"mit"},{"topics":["ai-agents","workflow","cost-saving"],"id":"KY-AGENT-005","name":"多平台对账 Agent 工作流","stack":"agent","ext":"","ptype":"智能体","domain":"金融","scene":"对账","host":"DeepSeek","desc":"把 Amazon、Shopee、TikTok Shop 的回款、汇率与退款汇总成一张月结对账表，异常自动挂单。","ai":"DeepSeek","human":"业务数据与样例","lic":"flex","ver":"v2.6","author":"夏至 · 跨境财务","price":1.5,"stars":2104,"forks":338,"downloads":8932,"calls":8932,"rate":94.2,"actor":"user","color":"#2f8f73","avatar":"#c47a5a","credit":983,"mode":"flex","purchases":0,"recs":316,"osp":"apache"},{"topics":["prompt-engineering","token-optimization","cost-saving"],"id":"KY-DEV-006","name":"省 Token 提示词压缩模板集","stack":"dev","ext":"","ptype":"提示词集","domain":"通用","scene":"省 Token","host":"通用 / 跨平台","desc":"12 组可套用的压缩模板：去寒暄、结构化输出、少样本裁剪、缓存命中写法，附前后 token 对照。","ai":"DeepSeek","human":"成本与 token 优化经验","lic":"free","ver":"v4.1","author":"小满","price":0,"stars":4188,"forks":702,"downloads":30120,"calls":30120,"rate":97.9,"actor":"user","color":"#c99a3f","avatar":"#5b8c6e","credit":3313,"mode":"free","purchases":0,"recs":628,"osp":"ccby"},{"topics":["rag","vector-db","llm"],"id":"KY-DATA-007","name":"财报 PDF → 向量库清洗片段","stack":"data","ext":"","ptype":"框架与库","domain":"金融","scene":"知识检索","host":"本地 CLI","desc":"把多家上市公司 PDF 财报表格清洗成标准字段，处理合并单元格与单位换算，可直接灌进 RAG。","ai":"Claude","human":"失败案例与兜底规则","lic":"free","ver":"v5.3","author":"K. · 数据工程","price":0,"stars":6720,"forks":1140,"downloads":34910,"calls":34910,"rate":98.2,"actor":"user","color":"#3f7c8c","avatar":"#3f7c8c","credit":3840,"mode":"free","purchases":0,"recs":1008,"osp":"apache"},{"topics":["awesome-list","cost-saving","llm","token-optimization"],"id":"KY-DEV-008","name":"Awesome 省钱用 AI 清单","stack":"dev","ext":"","ptype":"学习资源与 Awesome Lists","domain":"通用","scene":"省钱选型","host":"通用 / 跨平台","desc":"社区维护的导航页：免费额度、本地小模型、缓存策略、按任务选模型的对照表，每月更新。","ai":"DeepSeek","human":"成本与 token 优化经验","lic":"free","ver":"v6.0","author":"开源共建小组","price":0,"stars":8934,"forks":1602,"downloads":52180,"calls":52180,"rate":98.6,"actor":"company","color":"#c99a3f","avatar":"#2f8f73","credit":5740,"mode":"free","purchases":0,"recs":1340,"osp":"ccby"},{"topics":["evaluation","ai-agents","cost-saving","token-optimization"],"id":"KY-EVAL-009","name":"Agent 调用成功率评测板","stack":"eval","ext":"","ptype":"工具与应用","domain":"通用","scene":"账单优化","host":"通用 / 跨平台","desc":"记录每次 Agent 调用的成功率、重试次数与 token 花费，按任务维度找出最烧钱的那一步。","ai":"DeepSeek","human":"失败案例与兜底规则","lic":"paid","ver":"v1.9","author":"许工 · 平台组","price":9.9,"stars":1288,"forks":184,"downloads":3480,"calls":3480,"rate":95.1,"actor":"vendor","color":"#c47a5a","avatar":"#c99a3f","credit":383,"mode":"paid","purchases":0,"recs":193,"osp":"apache"},{"topics":["agent-skill","skill","tool-use","ai-agents"],"id":"KY-EXT-010","name":"车间点检语音转写 Skill","stack":"ext","ext":"Agent Skills / 能力包","ptype":"Skill","domain":"制造与工业","scene":"点检","host":"DeepSeek","desc":"巡检口述自动转写成标准点检记录，异常项挂工单，把老师傅的经验沉淀成 Agent 可调用能力包。","ai":"DeepSeek","human":"行业流程与合规要求","lic":"paid","ver":"v3.0","author":"设备组 · 苏州二厂","price":1,"stars":1674,"forks":231,"downloads":9418,"calls":9418,"rate":95.7,"actor":"company","color":"#b45c54","avatar":"#4a7fb5","credit":1036,"mode":"paid","purchases":0,"recs":251,"osp":"mit"},{"topics":["llm","cost-saving","evaluation","awesome-list"],"id":"KY-MODEL-011","name":"本地小模型选型对照表","stack":"model","ext":"","ptype":"模型与权重","domain":"通用","scene":"省钱选型","host":"本地 CLI","desc":"按显存、中文能力、推理成本对照主流 SLM，标出哪些任务根本不必调大模型，附实测数据。","ai":"DeepSeek","human":"业务数据与样例","lic":"free","ver":"v2.2","author":"Mia · 品牌出海","price":0,"stars":3910,"forks":586,"downloads":18760,"calls":18760,"rate":97.0,"actor":"user","color":"#8a6bb0","avatar":"#8a6bb0","credit":2064,"mode":"free","purchases":0,"recs":586,"osp":"ccby"},{"topics":["rag","llm","framework","vector-db"],"id":"KY-FW-012","name":"LangChain 中文 RAG 脚手架","stack":"framework","ext":"","ptype":"框架与库","domain":"通用","scene":"知识检索","host":"本地 CLI","desc":"开箱即用的中文 RAG 起步工程：分块、召回、重排、引用回溯都已接好，换数据即可跑。","ai":"ChatGPT","human":"结构化模板设计","lic":"free","ver":"v3.1","author":"开源共建小组","price":0,"stars":5230,"forks":934,"downloads":27640,"calls":27640,"rate":96.5,"actor":"vendor","color":"#4a7fb5","avatar":"#c47a5a","credit":3040,"mode":"free","purchases":0,"recs":784,"osp":"mit"},{"topics":["plugin","workflow","cost-saving"],"id":"KY-EXT-013","name":"跨境电商选品自动化扩展","stack":"ext","ext":"自动化扩展","ptype":"插件","domain":"零售电商","scene":"选品","host":"浏览器","desc":"抓取候选品数据后按竞争度、物流、客单价、复购四维打分，输出优先上架顺序，可定时跑。","ai":"ChatGPT","human":"业务数据与样例","lic":"flex","ver":"v2.0","author":"Mia · 品牌出海","price":3,"stars":1421,"forks":198,"downloads":11274,"calls":11274,"rate":94.9,"actor":"user","color":"#b45c54","avatar":"#5b8c6e","credit":1240,"mode":"flex","purchases":0,"recs":213,"osp":"mit"},{"topics":["prompt-engineering","cost-saving","llm"],"id":"KY-DEV-014","name":"初三物理错题诊断提示词集","stack":"dev","ext":"","ptype":"提示词集","domain":"教育","scene":"备课","host":"DeepSeek","desc":"按错因归类力学错题，生成诊断话术与同类变式题，批改完即可发给学生。","ai":"DeepSeek","human":"提示词与多轮调教","lic":"free","ver":"v4.0","author":"冬至老师 · 初中物理","price":0,"stars":2386,"forks":377,"downloads":21305,"calls":21305,"rate":97.5,"actor":"user","color":"#c99a3f","avatar":"#3f7c8c","credit":2344,"mode":"free","purchases":0,"recs":358,"osp":"ccby"},{"topics":["embodied-ai","vla","robot-skill","ros","sim2real"],"id":"KY-EMB-015","name":"VLA 抓取动作技能包","stack":"embodied","ext":"机器人 / 具身技能包","ptype":"机器人技能包","domain":"机器人与具身","scene":"机器人抓取","host":"ROS2 / 机器人","desc":"把示教轨迹与力控参数封成可被 Agent 调用的抓取 Skill，换物料只需改几项标定，附失败回退策略。","ai":"DeepSeek","human":"示教与安全兜底经验","lic":"paid","ver":"v2.1","author":"苏州二厂 · 机器人组","price":6,"stars":1462,"forks":204,"downloads":5340,"calls":5340,"rate":94.6,"actor":"company","color":"#4b8b9e","avatar":"#2f8f73","credit":587,"mode":"paid","purchases":0,"recs":219,"osp":"apache"},{"topics":["ros","embodied-ai","plugin","computer-use"],"id":"KY-EMB-016","name":"ROS2 导航与避障扩展","stack":"embodied","ext":"自动化扩展","ptype":"插件","domain":"制造与工业","scene":"巡检","host":"ROS2 / 机器人","desc":"给巡检机器人挂上动态避障与路径重规划，AGV / 机械臂通用，真机抖动时自动降级到保守速度。","ai":"DeepSeek","human":"失败案例与兜底规则","lic":"free","ver":"v3.4","author":"开源机器人小组","price":0,"stars":3187,"forks":498,"downloads":16720,"calls":16720,"rate":96.2,"actor":"vendor","color":"#4b8b9e","avatar":"#c99a3f","credit":1839,"mode":"free","purchases":0,"recs":478,"osp":"apache"},{"topics":["sim2real","embodied-ai","evaluation","world-model"],"id":"KY-EMB-017","name":"Sim2Real 迁移评测板","stack":"embodied","ext":"","ptype":"仿真环境","domain":"通用","scene":"仿真评测","host":"通用 / 跨平台","desc":"同一套动作在仿真与真机上分别打分，量化 sim2real 差距，输出哪些参数必须上真机重标。","ai":"Qwen","human":"业务数据与样例","lic":"free","ver":"v1.7","author":"N. · 具身算法","price":0,"stars":2041,"forks":311,"downloads":9820,"calls":9820,"rate":95.8,"actor":"user","color":"#4b8b9e","avatar":"#4a7fb5","credit":1080,"mode":"free","purchases":0,"recs":306,"osp":"bsd"},{"topics":["teleoperation","embodied-ai","vla","vector-db"],"id":"KY-EMB-018","name":"机械臂示教数据结构化工具","stack":"data","ext":"","ptype":"数据集","domain":"机器人与具身","scene":"示教数据","host":"边缘设备 / Jetson","desc":"把录下来的示教视频与关节日志转成标准训练片段，处理时间戳对齐与异常帧剔除，可直接灌进 VLA 训练。","ai":"DeepSeek","human":"行业流程与合规要求","lic":"flex","ver":"v2.0","author":"苏州二厂 · 机器人组","price":3,"stars":1128,"forks":167,"downloads":6120,"calls":6120,"rate":95.1,"actor":"company","color":"#3f7c8c","avatar":"#8a6bb0","credit":673,"mode":"flex","purchases":0,"recs":169,"osp":"apache"},{"topics":["embodied-ai","agent-skill","tool-use","evaluation"],"id":"KY-EMB-019","name":"具身 Agent 安全兜底规则包","stack":"embodied","ext":"","ptype":"能力包","domain":"机器人与具身","scene":"巡检","host":"ROS2 / 机器人","desc":"把急停、限位、人机协作距离与异常降级写成 Agent 可直接读的规则集，避免模型一句话就驱动真机冒险。","ai":"DeepSeek","human":"示教与安全兜底经验","lic":"free","ver":"v1.9","author":"N. · 具身算法","price":0,"stars":1683,"forks":242,"downloads":7840,"calls":7840,"rate":97.2,"actor":"user","color":"#4b8b9e","avatar":"#c47a5a","credit":862,"mode":"free","purchases":0,"recs":252,"osp":"bsd"},{"topics":["model-eval","qwen","deepseek","llm","evaluation"],"id":"KY-LLM-020","name":"DeepSeek / Qwen 中文能力评测集","stack":"model","ext":"","ptype":"模型评测集","domain":"通用","scene":"模型测评","host":"通用 / 跨平台","desc":"统一任务集对照中文长文、代码、指令遵循与幻觉率，附可复跑脚本；不看榜单看自己的活干得怎么样。","ai":"DeepSeek","human":"业务数据与样例","lic":"free","ver":"v4.2","author":"模型评测共建组","price":0,"stars":6240,"forks":1032,"downloads":28190,"calls":28190,"rate":97.8,"actor":"vendor","color":"#8a6bb0","avatar":"#5b8c6e","credit":3101,"mode":"free","purchases":0,"recs":936,"osp":"ccby"},{"topics":["quantization","local-llm","inference","cost-saving"],"id":"KY-LLM-021","name":"本地推理量化选型对照包","stack":"model","ext":"","ptype":"工具与应用","domain":"通用","scene":"量化选型","host":"本地 Ollama","desc":"Q4 / Q5 / Q8 在同一张消费级显卡上的显存、速度、中文退化对照，附按显存反推可用模型的查表。","ai":"本地小模型 (Ollama)","human":"成本与 token 优化经验","lic":"free","ver":"v3.0","author":"K. · 数据工程","price":0,"stars":4831,"forks":756,"downloads":32470,"calls":32470,"rate":97.6,"actor":"user","color":"#8a6bb0","avatar":"#3f7c8c","credit":3572,"mode":"free","purchases":0,"recs":725,"osp":"mit"},{"topics":["ollama","llama-cpp","local-llm","awesome-list","inference"],"id":"KY-LLM-022","name":"Ollama + llama.cpp 本地部署脚手架","stack":"framework","ext":"","ptype":"部署脚手架","domain":"通用","scene":"本地部署","host":"本地 Ollama","desc":"从驱动、CUDA、模型拉取到 API 服务一键起步，含常见报错速查表，笔记本也能跑起 7B。","ai":"本地小模型 (Ollama)","human":"失败案例与兜底规则","lic":"free","ver":"v5.1","author":"开源部署小组","price":0,"stars":7412,"forks":1341,"downloads":41860,"calls":41860,"rate":98.1,"actor":"vendor","color":"#4a7fb5","avatar":"#2f8f73","credit":4605,"mode":"free","purchases":0,"recs":1112,"osp":"mit"},{"topics":["inference","cost-saving","token-optimization","model-eval"],"id":"KY-LLM-023","name":"大模型路由省钱中间件","stack":"dev","ext":"","ptype":"推理中间件","domain":"通用","scene":"模型路由","host":"通用 / 跨平台","desc":"按任务难度自动在云端大模型与本地小模型之间分流，简单问答不下云；附月度成本归因报表。","ai":"DeepSeek","human":"业务数据与样例","lic":"flex","ver":"v2.3","author":"平台组 · 许工","price":2,"stars":2096,"forks":328,"downloads":10540,"calls":10540,"rate":95.4,"actor":"company","color":"#c99a3f","avatar":"#c99a3f","credit":1159,"mode":"flex","purchases":0,"recs":314,"osp":"gpl"},{"topics":["prompt-engineering","education","workflow","free"],"id":"KY-ME-025","name":"AI 备课提示词包","stack":"ext","ext":"提示词 / Prompt","ptype":"提示词集","domain":"教育","scene":"备课","host":"DeepSeek","desc":"把一课时的教学目标、学情、例题、作业拆成可复用提示词；开源免费，拿走即用，保留署名即可。","ai":"DeepSeek","human":"一线备课经验与学情判断","lic":"free","ver":"v1.0","author":"我 · 开元创作者","price":0,"stars":512,"forks":126,"downloads":2360,"calls":2360,"rate":95.1,"actor":"user","color":"#b45c54","avatar":"#4a7fb5","credit":260,"mode":"free","purchases":0,"recs":77,"osp":"mit"},{"topics":["education","agent-skill","consulting","paid"],"id":"KY-ME-026","name":"物理错题诊断 · 校本资源包","stack":"ext","ext":"Agent Skills / 能力包","ptype":"工具与应用","domain":"教育","scene":"备课","host":"DeepSeek","desc":"按学校学情定制的错题诊断流程、家长沟通话术与 6 套变式题；含 1 次远程校准，按份收费。","ai":"DeepSeek","human":"校本教研与家长沟通经验","lic":"paid","ver":"v1.1","author":"我 · 开元创作者","price":9.9,"stars":168,"forks":12,"downloads":420,"calls":420,"rate":97.4,"actor":"user","color":"#b45c54","avatar":"#8a6bb0","credit":46,"mode":"paid","purchases":0,"recs":25,"osp":"mit"}];
+
+
+/* ===== 移植 v5 简化版所需的最小符号适配（MVP 架构） ===== */
+const $=s=>document.querySelector(s);
+const AVATARS=['#2f8f73','#c99a3f','#4a7fb5','#8a6bb0','#c47a5a','#5b8c6e','#3f7c8c'];
+const resources=RESOURCES;                 /* 发布入库与首页索引共用同一数组 */
+/* 资源库数据字段补全（详情页 README / 版本 / Issue 所需） */
+resources.forEach((r,i)=>{
+  r.time=Date.now()-i*3600000;
+  r.versions=[{v:r.ver,note:'当前版本 · README 与结构化描述已对齐 Agent 解析标准'},{v:'v1.x',note:'初始收录 · 记录创作者、AI 来源、人注入的判断与复用历史'}];
+  r.issues=[{who:'阿岚 · 跨境财务',av:'#c99a3f',t:'2 天前',txt:'换到我们行业口径需要改哪几个字段？能不能加一档例外？',reply:false},
+    {who:r.author,av:r.avatar||AVATARS[i%AVATARS.length],t:'昨天',txt:'已补进 '+r.ver+'，附字段映射说明，欢迎继续提。',reply:true}];
+});
+function repoSlug(r){return String(r.id).toLowerCase()}
+function log(h){}                          /* v5 活动流在 MVP 版省略 */
+
+/* ================= 工具函数 ================= */
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function fmt(n){return Number(n||0).toLocaleString()}
+function stackOf(k){const s=STACKS.find(x=>x.k===k);return s?{t:s.t,c:s.c}:{t:"扩展与集成",c:"#b45c54"}}
+function getResource(id){return RESOURCES.find(r=>r.id===id)||RESOURCES[0]}
+var _toastTimer=null;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(_toastTimer);_toastTimer=setTimeout(()=>t.classList.remove("on"),2200)}
+function downloadText(name,text){const b=new Blob([text],{type:"text/plain;charset=utf-8"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),400)}
+function downloadBlob(name,content,mime){const b=new Blob([content],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),400)}
+
+/* ================= 导航切换 ================= */
+const VIEW_IDS=["launcher","home","publish","community","plugin","ask","me","repo"];
+const VIEW_META={launcher:"",home:"AI库",publish:"发布",community:"社区",plugin:"插件",ask:"问AI",me:"我",repo:"仓库详情"};
+function renderTabs(){document.getElementById("tabs").innerHTML=NAV.map(n=>{
+  const tag=n.tag?'<span class="tag '+n.tag+'">'+n.tag+'</span>':'';
+  return '<div class="tab'+(n.id===(state.view==='repo'?'home':state.view)?' on':'')+'" data-v="'+n.id+'">'+n.label+tag+'</div>';
+}).join("");
+  document.querySelectorAll("#tabs .tab").forEach(t=>t.onclick=()=>go(t.getAttribute("data-v")));
+}
+function go(v){state.view=v;VIEW_IDS.forEach(id=>{const el=document.getElementById("v-"+id);if(el)el.classList.toggle("on",id===v)});
+  const back=document.getElementById("appBack"),title=document.getElementById("appTitle");
+  if(back)back.classList.toggle("on",v!=="launcher");
+  if(title)title.textContent=VIEW_META[v]||"";
+  renderTabs();window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ================= 全局状态 ================= */
+const state={view:"home",calls:128409,revenue:386240,credit:9832,events:[]};
+
+/* ================= 版块1：AI Hub 资源索引 ================= */
+function resourceCard(r){
+  const st=stackOf(r.stack);
+  const lic=licBadge(r);
+  const topics=(r.topics||[]).slice(0,4).map(t=>'<span class="topic">#'+esc(t)+'</span>').join("");
+  return '<div class="card rc" onclick="openRepo(\''+r.id+'\')">'
+    +'<div class="rc-top"><div class="rc-id"><span class="rc-ic" style="background:'+esc(r.color||st.c)+'">'+esc((r.ptype||" resources").slice(0,1))+'</span>'
+    +'<div style="min-width:0"><div class="rc-nm">'+esc(r.name)+'</div><div class="rc-sub">'+esc(r.id)+' · '+esc(st.t)+' · '+esc(r.ptype)+'</div></div></div>'
+    +'<span class="lic '+lic.c+'">'+esc(lic.t)+'</span></div>'
+    +'<div class="rc-desc">'+esc(r.desc)+'</div><div>'+topics+'</div>'
+    +'<div class="rc-foot"><span>★ '+fmt(r.stars)+'</span><span>⑂ '+fmt(r.forks)+'</span><span>↓ '+fmt(r.downloads)+'</span>'
+    +'<span>成功 '+esc(r.rate)+'%</span><span style="margin-left:auto">'+esc(r.author)+'</span></div></div>';
+}
+function renderHome(){
+  const html=
+  '<div class="sec-head">'
+  +'<div class="eyebrow">REPOSITORIES / AI 库 · <span class="tag-git">Builder · 收获市场 · AIHUB 那一半 · 找得到</span></div>'
+  +'<h2>AI 库</h2>'
+  +'<p class="sub">像逛 GitHub 一样找 AI 能力：每个 Skill、插件、MCP Server、产品、具身技能包都是一个<b>可读、可跑、可版本化</b>的仓库。看 README、Issue、Star/Fork，也看真实调用与成功率。</p></div>'
+  +'<div class="card stack-bar"><div class="sb-head"><b>主分类 · 技术栈与工程层级</b><span>可多选 · 一个仓库可同时属于多层</span></div><div class="stack-chips" id="stackChips"></div></div>'
+  +'<div class="card searchbar"><div class="inp-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="searchInput" placeholder="搜索仓库，如：给 Agent 加个能读微信文件的 MCP Server">'+vmic('searchInput')+'</div>'
+  +'<select id="sortSel"><option value="stars">按 ★ Star 排序</option><option value="calls">按调用量排序</option><option value="new">按最新收录</option></select>'
+  +'<button class="btn btn-dark" id="searchBtn">搜索</button></div>'
+  +'<div class="asks" id="askChips"><span class="lbl">常见需求：</span></div>'
+  +'<div class="repo-toolbar"><div class="repo-tabs" id="repoTabs"></div><span class="sort-tip" id="sortTip">按 ★ 排序</span></div>'
+  +'<button class="filter-toggle" id="filterToggle"><span class="ft-ico">⚙</span> 筛选条件 <span class="ft-cnt" id="ftCnt"></span><span class="ft-arrow">▾</span></button>'
+  +'<div class="lib-layout"><aside class="card filters collapsed" id="filters"></aside>'
+  +'<div><div class="result-head"><div class="cnt">找到 <b id="resultCount">0</b> 个仓库</div><div class="sort-tip">Public · 开源免费为主 · 可下载 / 可调用 / 攒荣誉</div></div>'
+  +'<div class="repo-list" id="repoList"></div></div></div>';
+  document.getElementById("v-home").innerHTML=html;
+  buildStackBar();buildFilters();buildAsks();renderUnits();
+  $('#searchBtn').onclick=()=>{keywords=resolveKeywords($('#searchInput').value);renderUnits()};
+  $('#searchInput').onkeydown=e=>{if(e.key==='Enter')$('#searchBtn').click()};
+  $('#sortSel').onchange=()=>renderUnits();
+  $('#repoTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;repoTab=b.dataset.tab;renderUnits()};
+  $('#repoList').onclick=e=>{const row=e.target.closest('.repo-row');if(row)openRepo(row.dataset.id)};
+}
+function toggleSet(set,v){set.has(v)?set.delete(v):set.add(v)}
+function resolveKeywords(text){const t=(text||'').trim();if(!t)return[];
+  const ask=ASKS.find(a=>a.q===t);if(ask)return[ask.k];
+  const pool=new Set();resources.forEach(r=>{r.topics.forEach(x=>pool.add(x));[r.name,r.ptype,r.domain,r.scene,r.ext,r.host].forEach(x=>x&&pool.add(x))});
+  const found=[...pool].filter(w=>w.length>=2&&t.toLowerCase().includes(String(w).toLowerCase()));
+  return found.length?found:[t]}
+function matchResource(r){
+  if(filter.actors.size&&!filter.actors.has(r.actor))return false;
+  if(filter.stacks.size&&!filter.stacks.has(r.stack))return false;
+  if(filter.ptypes.size&&!filter.ptypes.has(r.ptype))return false;
+  if(filter.domains.size&&!filter.domains.has(r.domain))return false;
+  if(filter.exts.size&&!filter.exts.has(r.ext))return false;
+  if(filter.topics.size&&![...filter.topics].some(t=>r.topics.includes(t)))return false;
+  if(keywords.length){const hay=(r.name+r.desc+r.ptype+r.domain+r.scene+r.ext+r.host+r.author+r.topics.join('')+r.ai).toLowerCase();
+    if(!keywords.some(k=>hay.includes(String(k).toLowerCase())))return false}
+  return true}
+function buildStackBar(){
+  $('#stackChips').innerHTML=STACKS.map(sk=>'<button data-k="'+sk.k+'">'+esc(sk.t)+' <i>'+resources.filter(r=>r.stack===sk.k).length+'</i></button>').join('');
+  $('#stackChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;toggleSet(filter.stacks,b.dataset.k);b.classList.toggle('on',filter.stacks.has(b.dataset.k));renderUnits()};
+}
+function updateFtCnt(){
+  const el=$('#ftCnt');if(!el)return;
+  const n=Object.values(filter).reduce((s,x)=>s+x.size,0);
+  el.textContent=n;el.classList.toggle('show',n>0);
+}
+function buildFilters(){
+  const groups=[
+    ['actors','谁发布的',ACTORS.map(a=>'<button data-v="'+a.k+'">'+esc(a.t)+'</button>').join(''),'#a1708f'],
+    ['ptypes','资源类型',PTYPES.map(v=>'<button data-v="'+esc(v)+'">'+esc(v)+'</button>').join(''),'#4a7fb5'],
+    ['domains','应用领域',DOMAINS.map(v=>'<button data-v="'+esc(v)+'">'+esc(v)+'</button>').join(''),'#c99a3f'],
+    ['exts','扩展集成',EXT_SUBS.map(v=>'<button data-v="'+esc(v)+'">'+esc(v)+'</button>').join(''),'#a1708f'],
+    ['topics','交叉标签',TOPICS.map(v=>'<button data-v="'+esc(v)+'">'+esc(v)+'</button>').join(''),'#2f8f73']
+  ];
+  let h='<div class="f-body"><div class="f-head"><b>筛选条件</b><button class="f-clear" id="fClear">清空</button></div>';
+  groups.forEach(g=>{
+    h+='<div class="f-group" data-grp="'+g[0]+'"><button class="f-gh" type="button">'
+      +'<span class="f-gdot" style="background:'+g[3]+'"></span><span class="f-gt">'+g[1]+'</span>'
+      +'<span class="f-gc" data-cnt="'+g[0]+'"></span><span class="f-ga">▾</span></button>'
+      +'<div class="f-gb"><div class="f-opts'+(g[0]==='topics'?' topic-cloud':'')+'" data-key="'+g[0]+'">'+g[2]+'</div></div></div>';
+  });
+  h+='<div class="f-ip"><span class="f-ip-l">主体档案</span>'
+    +ACTORS.map(a=>'<button class="ip-open" data-k="'+a.k+'" style="color:'+a.c+'">'+esc(a.ipName)+'</button>').join('')
+    +'</div></div>';
+  $('#filters').innerHTML=h;
+  const sync=()=>{
+    groups.forEach(g=>{const n=filter[g[0]]?filter[g[0]].size:0;
+      const c=$('#filters .f-gc[data-cnt="'+g[0]+'"]');if(c){c.textContent=n;c.classList.toggle('show',n>0)}});
+    const tot=Object.values(filter).reduce((s,x)=>s+x.size,0);
+    $('#fClear').classList.toggle('show',tot>0);if(typeof updateFtCnt==='function')updateFtCnt();
+  };
+  $('#filters').addEventListener('click',e=>{
+    const gh=e.target.closest('.f-gh');
+    if(gh){const grp=gh.parentElement;const open=grp.classList.contains('open');
+      $('#filters').querySelectorAll('.f-group').forEach(x=>x.classList.remove('open'));
+      if(!open)grp.classList.add('open');return}
+    const b=e.target.closest('.f-opts button');if(!b)return;
+    const k=b.parentElement.dataset.key;toggleSet(filter[k],b.dataset.v);
+    b.classList.toggle('on',filter[k].has(b.dataset.v));sync();renderUnits()});
+  $('#fClear').onclick=()=>{Object.values(filter).forEach(x=>x.clear());keywords=[];$('#searchInput').value='';
+    document.querySelectorAll('.f-opts button,.stack-chips button,.chip').forEach(b=>b.classList.remove('on'));sync();renderUnits();toast('已清空全部标签')};
+  $('#filters').querySelectorAll('.ip-open').forEach(b=>b.onclick=e=>{e.stopPropagation();openIP(b.dataset.k)});
+  const ft=$('#filterToggle');
+  if(ft)ft.onclick=()=>{const collapsed=$('#filters').classList.toggle('collapsed');ft.classList.toggle('on',!collapsed)};
+  sync();
+}
+function buildAsks(){
+  $('#askChips').insertAdjacentHTML('beforeend',ASKS.map(a=>'<button class="chip" data-q="'+esc(a.q)+'" data-k="'+esc(a.k)+'">'+esc(a.q)+'</button>').join(''));
+  $('#askChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#askChips .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    keywords=[b.dataset.k];$('#searchInput').value=b.dataset.q;renderUnits()};
+}
+function priceLabel(r){return r.lic==='paid'?('低价 ¥'+r.price.toFixed(2)+' 获取'):'免费下载 · 开源'}
+function repoTabOf(r){
+  if(r.ptype==='MCP Server')return'mcp';
+  if(r.ptype==='Skill'||r.ptype==='能力包')return'skill';
+  if(r.stack==='embodied'||r.domain==='机器人与具身')return'embodied';
+  if(r.stack==='model'||r.ptype==='模型与权重'||r.ptype==='模型评测集'||['模型测评','本地部署','量化选型','模型路由'].includes(r.scene))return'model';
+  return'other';
+}
+function ago(ts){const m=Math.max(0,Math.floor((Date.now()-ts)/60000));if(m<60)return m+' 分钟前';const h=Math.floor(m/60);if(h<24)return h+' 小时前';return Math.floor(h/24)+' 天前'}
+function repoRowHTML(r){
+  return '<article class="repo-row" data-id="'+r.id+'">'
+    +'<div class="repo-main"><div class="repo-name"><span class="repo-vis">Public</span><b>开元 / '+esc(repoSlug(r))+'</b><span class="repo-lic '+licBadge(r).c+'">'+licBadge(r).t+'</span></div>'
+    +'<p class="repo-desc">'+esc(r.desc)+'</p>'
+    +'<div class="repo-meta"><span class="lang-dot" style="background:'+r.color+'"></span>'+esc(stackOf(r.stack).t)
+      +'<span>★ <b>'+fmt(r.stars)+'</b></span><span>⑂ <b>'+fmt(r.forks)+'</b></span><span>↓ <b>'+fmt(r.downloads+r.purchases)+'</b></span><span>Updated '+ago(r.time)+'</span></div>'
+    +'<div class="repo-topics">'+r.topics.slice(0,4).map(t=>'<span>'+esc(t)+'</span>').join('')+(r.topics.length>4?'<span>+'+(r.topics.length-4)+'</span>':'')+'</div></div>'
+    +'<div class="repo-side"><button class="btn btn-dark" data-code="1">Code</button><div class="repo-stars">★ '+fmt(r.stars)+'</div></div></article>';
+}
+function renderUnits(){
+  if(!$('#sortSel'))return;
+  updateFtCnt();
+  const sort=$('#sortSel').value;
+  let list=resources.filter(r=>matchResource(r)&&(repoTab==='all'||repoTabOf(r)===repoTab));
+  if(sort==='stars')list.sort((a,b)=>b.stars-a.stars);if(sort==='calls')list.sort((a,b)=>b.calls-a.calls);if(sort==='new')list.sort((a,b)=>b.time-a.time);
+  if($('#resultCount'))$('#resultCount').textContent=list.length;
+  if($('#sortTip'))$('#sortTip').textContent=sort==='stars'?'按 ★ Star 排序':(sort==='calls'?'按调用量排序':'按最新收录排序');
+  const counts={all:resources.length,skill:0,mcp:0,embodied:0,model:0,other:0};
+  resources.forEach(r=>counts[repoTabOf(r)]++);
+  const tabs=[['all','Repositories'],['skill','Skills'],['mcp','MCP Servers'],['embodied','Embodied'],['model','Models & Eval']];
+  if($('#repoTabs'))$('#repoTabs').innerHTML=tabs.map(t=>'<button data-tab="'+t[0]+'" class="'+(repoTab===t[0]?'on':'')+'">'+t[1]+' <b>'+counts[t[0]]+'</b></button>').join('');
+  $('#repoList').innerHTML=list.length?list.map(repoRowHTML).join(''):'<div class="empty">这个组合下没有仓库，换个标签试试。<br><br><button class="btn btn-line" id="resetBtn">清空筛选</button></div>';
+  if($('#resetBtn'))$('#resetBtn').onclick=()=>$('#fClear')&&$('#fClear').click();
+}
+function actorOf(r){return ACTORS.find(a=>a.k===r.actor)||ACTORS[3]}
+function acquire(r){
+  const fee=r.lic==='paid'?r.price:0;
+  const author=+(fee*.97).toFixed(2),plat=+(fee*.03).toFixed(2);
+  r.calls++;r.credit++;state.calls++;state.credit++;
+  if(fee>0){r.purchases++;state.revenue=+(state.revenue+author).toFixed(2)}else r.downloads++;
+  const o=OSP[r.osp||'mit']||OSP.mit;
+  const txt=resourceReadme(r)+'\n\n—— 本次获取：'+(fee>0?'低价获取 ¥'+fee.toFixed(2)+'（开源内核 '+o.t+'，仅覆盖定制人工；作者分账 ¥'+author.toFixed(2)+'，平台通道 ¥'+plat.toFixed(2)+'）':o.t+' 开源免费下载 · 真实调用与 token 消耗已计入开发者社区荣誉')+'\n获取时间：'+new Date().toLocaleString('zh-CN');
+  downloadText('开元_'+r.id+'_'+(fee>0?'资源包':'开源资源包')+'.txt',txt);
+  toast(fee>0?'低价获取成功，资源包已下载':'开源免费下载完成，社区荣誉 +1');
+  renderUnits();
+}
+function repoStats(r){
+  return '<span>★ <b id="repoStars">'+fmt(r.stars)+'</b></span><span>⑂ <b id="repoForks">'+fmt(r.forks)+'</b></span>'
+    +'<span>↓ <b id="repoDl">'+fmt(r.downloads+r.purchases)+'</b></span><span>✓ '+r.rate.toFixed(1)+'% 成功率</span>';
+}
+function resourceReadme(r){
+  return '# '+r.name+'\n\n'+r.desc+'\n\n## 分类矩阵\n- 主分类（技术栈）：'+stackOf(r.stack).t+'\n- 项目类型：'+r.ptype+'\n- 应用领域：'+r.domain
+    +'\n- 扩展子层：'+(r.ext||'—')+'\n- 宿主：'+(r.host||'通用')+'\n- AIHub Topics：'+r.topics.map(t=>'`'+t+'`').join(', ')
+    +'\n\n## 人机协同来源\n- AI 工具：'+r.ai+'\n- 人注入：'+r.human+'\n- 创作者：'+r.author
+    +'\n\n## 开源许可与获取\n'+licenseLine(r)
+    +'\n\n## 运行数据\n累计获取 '+(r.downloads+r.purchases)+' 次 · 成功率 '+r.rate.toFixed(1)+'% · ★ '+r.stars+' · fork '+r.forks+' · '+r.ver;
+}
+function showRepoPane(r,pane){
+  document.querySelectorAll('#repoTabs2 button').forEach(b=>b.classList.toggle('on',b.dataset.p===pane));
+  const four=buildFourDim(r);
+  let h='';
+  if(pane==='issues'){
+    h='<div class="card repo-pane"><div class="pane-head"><h3>Issues <span>'+r.issues.length+'</span></h3><span class="pane-sub">像 GitHub issue 一样，问题与改进都留痕</span></div>'
+      +r.issues.map(it=>'<div class="issue'+(it.reply?' reply':'')+'"><div class="ih"><span class="avatar" style="background:'+it.av+'">'+esc(it.who.slice(0,1))+'</span><b>'+esc(it.who)+'</b><span>'+esc(it.t)+'</span></div><p>'+esc(it.txt)+'</p></div>').join('')
+      +'<div class="issue-form"><input id="issueInput" placeholder="提个问题或改进建议……">'+vmic('issueInput',{small:true})+'<button class="btn btn-line" id="issueSend">提交 issue</button></div></div>';
+  }else if(pane==='releases'){
+    h='<div class="card repo-pane"><div class="pane-head"><h3>Releases <span>'+r.versions.length+'</span></h3><span class="pane-sub">版本留痕，复用并改进</span></div>'
+      +r.versions.map(v=>'<div class="ver"><b>'+esc(v.v)+'</b><span>'+esc(v.note)+'</span></div>').join('')
+      +'<div class="ver"><b>—</b><span>不做 GitHub 式纯协作托管，只做 AI + 真人价值/劳动资源沉淀所需的轻量托管</span></div></div>';
+  }else if(pane==='about'){
+    h='<div class="card repo-pane"><div class="pane-head"><h3>About</h3><span class="pane-sub">这个仓库挂在哪几层</span></div><dl class="kv2">'
+      +'<dt>发布主体</dt><dd><b>'+esc(actorOf(r).t)+'</b>　'+esc(actorOf(r).pos)+'</dd>'
+      +'<dt>主分类</dt><dd>'+esc(stackOf(r.stack).t)+'</dd><dt>项目类型</dt><dd>'+esc(r.ptype)+'</dd>'
+      +'<dt>扩展子层</dt><dd>'+esc(r.ext||'—')+'</dd><dt>行业</dt><dd>'+esc(r.domain)+'</dd><dt>任务</dt><dd>'+esc(r.scene)+'</dd>'
+      +'<dt>宿主</dt><dd>'+esc(r.host||'通用 / 跨平台')+'</dd><dt>来源</dt><dd>'+esc(r.ai)+' + 人的「'+esc(r.human)+'」</dd>'
+      +'<dt>开源协议</dt><dd>'+esc(licenseLine(r))+'</dd></dl>'
+      +'<div class="topic-list">'+r.topics.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
+      +'<div class="about-ip"><b style="color:var(--jade)">计入「'+esc(actorOf(r).ipName)+'」</b><span>获取、评价与信用都会回流这份 IP</span><button class="btn btn-line" id="repoIP2">查看 IP →</button></div></div>';
+  }else{
+    h='<div class="repo-files"><div class="file-tree">'
+      +'<div class="file-row"><span>▤</span><b>'+esc(repoSlug(r))+'</b><span class="fmsg">'+esc(r.ver)+'</span></div>'
+      +'<div class="file-row"><span>▤</span><b>README.md</b><span class="fmsg">说明、任务与用法</span></div>'
+      +'<div class="file-row"><span>▤</span><b>SKILL.md</b><span class="fmsg">Agent 可解析的能力描述</span></div>'
+      +'<div class="file-row"><span>▤</span><b>examples/</b><span class="fmsg">可直接跑的示例</span></div>'
+      +'<div class="file-row"><span>▤</span><b>LICENSE</b><span class="fmsg">'+esc(OSP[r.osp||'mit'].t)+'</span></div></div>'
+      +'<div class="readme"><div class="readme-bar"><b>README.md</b><span>'+esc(r.ver)+' · '+esc(r.author)+'</span></div>'
+      +'<h1>'+esc(r.name)+'</h1><p class="rm-desc">'+esc(r.desc)+'</p>'
+      +'<h3>它解决什么问题</h3><p>'+esc(four.effect)+'</p>'
+      +'<h3>适合什么任务</h3><p>'+esc(four.task)+'</p>'
+      +'<h3>怎么用</h3><p>'+esc(four.how)+'</p>'
+      +'<h3>来源与确权</h3><p>AI 工具 <b>'+esc(r.ai)+'</b>，人注入 <b>'+esc(r.human)+'</b>；发布主体 '+esc(actorOf(r).t)+'。</p>'
+      +'<div class="a-tags">'+r.topics.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div></div>'
+      +honorCard(r);
+  }
+  $('#repoPane').innerHTML=h;
+  if(pane==='issues'){
+    $('#issueSend').onclick=()=>{const v=$('#issueInput').value.trim();if(!v){toast('先写点什么');return}
+      r.issues.push({who:'你 · 开元体验者',av:'#2f8f73',t:'刚刚',txt:v,reply:false});state.credit++;
+      toast('issue 已提交');showRepoPane(r,'issues')};
+  }
+  if(pane==='about'&&$('#repoIP2'))$('#repoIP2').onclick=()=>openIP(r.actor);
+}
+function openRepo(id){
+  const r=resources.find(x=>x.id===id);if(!r)return;
+  go('repo');
+  $('#repoCrumb').innerHTML='<button id="repoBack">← 返回仓库列表</button><span>开元 / <b>'+esc(repoSlug(r))+'</b> · Public</span>';
+  $('#repoBack').onclick=()=>go('home');
+  $('#repoPage').innerHTML='<div class="repo-head"><div class="repo-head-top"><span class="repo-badge">Public</span><span class="repo-path">开元 / '+esc(repoSlug(r))+'</span></div>'
+    +'<h1>'+esc(r.name)+'</h1><p class="repo-head-desc">'+esc(r.desc)+'</p>'
+    +'<div class="repo-counts" id="repoStats">'+repoStats(r)+'</div>'
+    +'<div class="repo-actions">'
+    +'<button class="btn btn-line" id="repoStar">☆ Star</button>'
+    +'<button class="btn btn-line" id="repoFork">⑂ Fork</button>'
+    +'<button class="btn btn-gold" id="repoAcq">'+esc(priceLabel(r))+'</button>'
+    +'<button class="btn btn-line" id="repoCommunity">去 AI 社区 →</button></div></div>'
+    +'<div class="repo-tabs2" id="repoTabs2"><button data-p="code" class="on">Code</button><button data-p="issues">Issues <b>'+r.issues.length+'</b></button>'
+    +'<button data-p="releases">Releases <b>'+r.versions.length+'</b></button><button data-p="about">About</button></div>'
+    +'<div class="repo-layout"><div id="repoPane"></div><aside class="card about"><h3>About</h3><p>'+esc(r.desc)+'</p>'
+    +'<div class="about-row"><b>主分类</b><span>'+esc(stackOf(r.stack).t)+'</span></div>'
+    +'<div class="about-row"><b>项目类型</b><span>'+esc(r.ptype)+'</span></div>'
+    +'<div class="about-row"><b>行业 / 任务</b><span>'+esc(r.domain)+' · '+esc(r.scene)+'</span></div>'
+    +'<div class="about-row"><b>宿主</b><span>'+esc(r.host||'通用')+'</span></div>'
+    +'<div class="about-row"><b>开源协议</b><span>'+esc(licBadge(r).t)+'</span></div>'
+    +'<div class="topic-list">'+r.topics.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
+    +'<button class="btn btn-line" id="repoIP" style="width:100%;margin-top:10px">✦ '+esc(actorOf(r).ipName)+'</button>'
+    +'<button class="btn btn-line" id="repoCommunity2" style="width:100%;margin-top:7px">去社区看相关宣传 →</button></aside></div>';
+  showRepoPane(r,'code');
+  $('#repoTabs2').onclick=e=>{const b=e.target.closest('button');if(!b)return;showRepoPane(r,b.dataset.p)};
+  $('#repoStar').onclick=()=>{r._starred=!r._starred;r.stars+=r._starred?1:-1;$('#repoStar').textContent=r._starred?'★ Starred':'☆ Star';$('#repoStats').innerHTML=repoStats(r);toast(r._starred?'已 Star':'已取消 Star')};
+  $('#repoFork').onclick=()=>{r.forks++;$('#repoStats').innerHTML=repoStats(r);toast('已 Fork 到你的工作区（演示）')};
+  $('#repoAcq').onclick=()=>{acquire(r);$('#repoStats').innerHTML=repoStats(r);showRepoPane(r,'about')};
+  $('#repoCommunity').onclick=()=>goCommunityForResource(r.id);
+  $('#repoCommunity2').onclick=()=>goCommunityForResource(r.id);
+  $('#repoIP').onclick=()=>openIP(r.actor);
+}
+function goCommunityForResource(){go('community')}
+function openIP(k){const a=ACTORS.find(x=>x.k===k);toast((a?a.ipName:'数字资源 IP')+' · 详情见「我的资源 IP」');go('me')}
+function renderMetrics(){}
+function renderStream(){}
+
+/* ================= 版块2：发布资源 / 一键宣传（修复版） ================= */
+
+/* ---- 物料引擎（移植自 lib/promo.ts，含 MVP 修复） ---- */
+const PROMO_PAIN={"合同审查":"100 份合同堆在桌面","对账":"月底三个平台导出五张表","省 Token":"长对话把上下文塞爆","省钱选型":"账单月底又超了","代码补全":"注释写到一半就断了","文件接入":"文件散在五个聊天窗口","知识检索":"同一份资料翻第六遍","客服应答":"同一问题答到第八遍","点检":"老师傅一退休，经验跟着走了","选品":"几十个候选品拍脑袋排序","备课":"同一道题讲到第三遍","账单优化":"每月 API 账单看不懂","机器人抓取":"抓取姿态换了个场景就全废","巡检":"仿真里跑得顺，真机一上就抖","仿真评测":"sim2real 的差距没人说得清","示教数据":"示教录了一堆，没法复用","模型测评":"榜单分数漂亮，自己的活干不好","本地部署":"显卡就这点显存，模型下下来就爆","量化选型":"Q4 还是 Q8，压完会不会变傻","模型路由":"所有请求都往最贵的模型上走"};
+const DEFAULT_PAIN="同一件事每天重来一遍";
+function painOf(r){return PROMO_PAIN[r.scene]||DEFAULT_PAIN}
+function shortDesc(d){return d.length>56?d.slice(0,56)+"…":d}
+function buildFourDim(r,e){e=e||{};const pain=painOf(r);return{
+  func:"把「"+r.name+"」收录为可复用的"+r.ptype+"（"+stackOf(r.stack).t+"）："+shortDesc(r.desc),
+  effect:(e.effect&&e.effect.trim())||("省掉「"+pain+"」的重复劳动与试错成本，别人也不必从头再种一遍蘑菇。"),
+  task:(e.task&&e.task.trim())||("面向「"+r.scene+"」任务（"+r.domain+" · "+r.ptype+" · "+(r.host||"跨平台")+"）：检索即调用，输出直接嵌进工作流。"),
+  scene:(e.scene&&e.scene.trim())||("用「"+r.name+"」处理「"+r.scene+"」场景（"+r.domain+" · 宿主 "+(r.host||"通用 / 跨平台")+"），检索即复用。"),
+  how:(e.how&&e.how.trim())||"在 AI 资源仓库按主分类 / 项目类型 / 行业 / Topics 组合检索 → 开源免费下载 → 人或 Agent 解析 README 并调用 → 点赞、收藏与真实 token 消耗沉淀为社区荣誉。"
+}}
+function fillPromo(r){const f=buildFourDim(r);return{effect:painOf(r)+"。"+f.effect,task:f.task,scene:f.scene,how:f.how}}
+function svgLines(t,per){const o=[];for(let i=0;i<t.length;i+=per)o.push(t.slice(i,i+per));return o.slice(0,3)}
+function escS(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function sceneBrief(s,r){const v=(s||"").trim();if(!v)return r.domain+" · "+r.scene;return v.length>24?v.slice(0,24)+"…":v}
+function posterSVG(r,m){
+  const titles=svgLines(r.name,12).map(escS).map((s,i)=>'<text x="46" y="'+(292+i*46)+'" fill="#f7f5ef" font-size="33" font-weight="600">'+s+'</text>').join("");
+  const key=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="760" viewBox="0 0 540 760">'
+   +'<defs><linearGradient id="bg_'+key+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d2722"/><stop offset="100%" stop-color="#2b7a61"/></linearGradient>'
+   +'<radialGradient id="gl_'+key+'"><stop offset="0%" stop-color="#8fd8c8" stop-opacity=".38"/><stop offset="100%" stop-color="#8fd8c8" stop-opacity="0"/></radialGradient></defs>'
+   +'<rect width="540" height="760" fill="url(#bg_'+key+')"/><circle cx="430" cy="150" r="190" fill="url(#gl_'+key+')"/>'
+   +'<text x="46" y="62" fill="#8fd8c8" font-size="15" letter-spacing="4">开元 · AI 资源仓库</text><path d="M46 84 H494" stroke="#8fd8c8" stroke-width="1" opacity=".35"/>'
+   +'<text x="46" y="152" fill="#e8cf9a" font-size="14" letter-spacing="3">'+escS(stackOf(r.stack).t)+' / '+escS(r.ptype)+'</text>'
+   +'<g opacity=".9"><path d="M392 196 C392 168 432 168 432 196 Z" fill="#8fd8c8"/><path d="M405 196 h14 v26 a7 7 0 0 1 -14 0 Z" fill="#f7f5ef"/></g>'+titles
+   +'<text x="46" y="440" fill="#8fd8c8" font-size="15">'+escS(sceneBrief(m.four.scene,r))+'</text>'
+   +'<rect x="46" y="478" width="448" height="112" rx="14" fill="#0d2722" opacity=".55"/>'
+   +'<text x="70" y="520" fill="#8fd8c8" font-size="12" letter-spacing="2">客观信用 · 数据说话</text>'
+   +'<text x="70" y="562" fill="#f7f5ef" font-size="23">新发布 · 等待第一次调用验证</text>'
+   +'<text x="46" y="646" fill="#f7f5ef" font-size="16">'+escS(r.author)+'</text>'
+   +'<text x="46" y="678" fill="#8fd8c8" font-size="13">讲清功能 · 作用 · 任务 · 用法 → 检索即复用</text>'
+   +'<g transform="translate(436,632)">'+[0,1,2,3].map(i=>[0,1,2,3].map(j=>'<rect x="'+(j*13)+'" y="'+(i*13)+'" width="9" height="9" fill="'+(i+j>2?"#8fd8c8":"#f7f5ef")+'" opacity=".85"/>').join("")).join("")+'</g>'
+   +'<text x="46" y="726" fill="#e8cf9a" font-size="12" letter-spacing="2">问渠哪得清如许　为有源头活水来</text></svg>';
+}
+function videoFrames(r,m){return[
+  {no:"分镜 01 · 功能 · 0–7s",h:"这是什么："+r.name,p:"卡片浮现《"+r.name+"》与「"+stackOf(r.stack).t+" / "+r.ptype+"」。字幕："+m.four.func,dur:"7s"},
+  {no:"分镜 02 · 作用 · 7–15s",h:"为什么值得用",p:"左右对比：以前重复劳动 / 现在直接复用。字幕："+m.four.effect,dur:"8s"},
+  {no:"分镜 03 · 解决什么任务 · 15–23s",h:"「"+r.scene+"」这一关",p:"按主分类 / Topics 组合检索 → 结果落进工作流。字幕："+m.four.task+"　场景："+m.four.scene,dur:"8s"},
+  {no:"分镜 04 · 如何使用 · 23–30s",h:"检索即复用",p:"开源免费获取 → 调用 → 点赞 / 收藏 / token 消耗沉淀社区荣誉。定格："+m.tags.join(" ")+"　→ 开元试用。字幕："+m.four.how,dur:"7s"}
+]}
+function buildMaterial(r,form,e){
+  const pain=painOf(r),four=buildFourDim(r,e);
+  const prefix=form==="video"?"30 秒讲清：":form==="image"?"一张图看懂：":"";
+  const hook="任务视角 · 把「"+r.scene+"」这件事的前后效率差摆出来";
+  const prompt="平台提示词：从「"+pain+"」切入；讲清功能、作用、适合什么任务与场景、如何使用；结尾引导回开元试用；180 字以内，附 3 个话题标签。";
+  const m={form:form,unit:r,title:prefix+"「"+r.name+"」",pain:pain,hook:hook,prompt:prompt,four:four,
+    tags:["#"+r.scene,"#"+stackOf(r.stack).t,"#开元可复用"],body:"",svg:"",frames:[]};
+  m.body="以前做「"+r.scene+"」，最怕 "+pain+"：一遍遍重来，做完就丢，别人还得从头再种一遍蘑菇。\n\n"
+    +"【功能】"+four.func+"\n【① 解决什么问题 / 作用】"+four.effect+"\n【② 适合什么任务】"+four.task+"\n【③ 适合什么场景】"+four.scene+"\n【④ 怎么用】"+four.how+"\n\n"
+    +"标签　"+(r.topics||[]).map(t=>"#"+t).join(" ")+"\n验证数据　新发布 · 等待第一次调用验证\n\n"
+    +"别再从零种一遍蘑菇了 → 开元 AI 资源仓库，检索即复用。";
+  if(form==="image")m.svg=posterSVG(r,m);
+  if(form==="video")m.frames=videoFrames(r,m);
+  return m;
+}
+function plainTextMaterial(m){return"【"+m.title+"】\n"+m.hook+"\n\n"+m.body+"\n\n"+m.tags.join("　")+"\n\n— 由开元「一键宣传」生成 · "+m.prompt}
+function scriptMaterial(m){return"视频分镜脚本 · "+m.unit.name+"\n形式：竖屏 30 秒 / 4 段\n"+m.hook+"\n\n"+m.frames.map((f,i)=>(i+1)+". "+f.no+"\n   画面："+f.h+"\n   "+f.p+"\n   时长："+f.dur).join("\n\n")+"\n\n结尾引导："+m.tags.join(" ")+" → 开元试用\n\n"+m.prompt}
+function videoCommand(m){return"@DeepSeek 用 [提示词] 帮我 [按以下 4 段分镜生成一条 30 秒竖屏宣传视频，画风统一，每段字幕按「字幕：」后的文字走：\n"+m.frames.map(f=>f.no+"｜"+f.h+"｜"+f.p).join("\n")+"\n结尾引导："+m.tags.join(" ")+" → 开元试用]"}
+
+
+/* ---- 发布页状态：上传即建仓 → 宣传发布（两步，移植自 v5 简化版） ---- */
+let pubState={u:null,form:'text',m:null,files:[],fileObjs:[],post:null,step:1};
+
+/* 根据文件名 + 文本内容，自动推断仓库字段（Demo 规则引擎） */
+const AUTO_RULES=[
+  {re:/合同|contract|条款|legal/i, scene:'合同审查',domain:'法律',ptype:'Skill',stack:'ext',ext:'Agent Skills / 能力包',topics:['skill','agent-skill','prompt-engineering','tool-use'],ai:'元宝',host:'元宝 / Claude / WorkBuddy',human:'领域判断与校验标准'},
+  {re:/mcp|连接器|connector/i, scene:'文件接入',domain:'企业与运营',ptype:'MCP Server',stack:'dev',ext:'',topics:['mcp','tool-use','plugin','ai-agents'],ai:'WorkBuddy',host:'本地 CLI',human:'行业流程与合规要求'},
+  {re:/对账|财务|finance|invoice|账单/i, scene:'对账',domain:'金融',ptype:'智能体',stack:'agent',ext:'',topics:['ai-agents','workflow','cost-saving'],ai:'WorkBuddy',host:'WorkBuddy',human:'业务数据与样例'},
+  {re:/提示词|prompt|token/i, scene:'省 Token',domain:'通用',ptype:'提示词集',stack:'dev',ext:'',topics:['prompt-engineering','token-optimization','cost-saving'],ai:'ChatGPT',host:'通用 / 跨平台',human:'提示词与多轮调教'},
+  {re:/备课|教案|教学|教育|teacher|错题/i, scene:'备课',domain:'教育',ptype:'提示词集',stack:'ext',ext:'',topics:['prompt-engineering','ai-agents'],ai:'元宝',host:'元宝',human:'行业流程与合规要求'},
+  {re:/机器人|robot|vla|抓取|具身|巡检|示教/i, scene:'机器人抓取',domain:'机器人与具身',ptype:'机器人技能包',stack:'embodied',ext:'',topics:['embodied-ai','vla','robot-skill','ros'],ai:'混元 HY',host:'ROS2 / 机器人',human:'示教与安全兜底经验'},
+  {re:/评测|eval|benchmark|测评|横评/i, scene:'模型测评',domain:'通用',ptype:'模型评测集',stack:'eval',ext:'',topics:['model-eval','evaluation'],ai:'DeepSeek',host:'通用 / 跨平台',human:'结构化模板设计'},
+  {re:/部署|deploy|ollama|量化|quant|本地/i, scene:'本地部署',domain:'通用',ptype:'部署脚手架',stack:'model',ext:'',topics:['local-llm','quantization','ollama'],ai:'本地小模型 (Ollama)',host:'本地 Ollama',human:'失败案例与兜底规则'}
+];
+function inferRepo(files,text){
+  const corpus=(files.join(' ')+' '+(text||'')).slice(0,5000);
+  const rule=AUTO_RULES.find(r=>r.re.test(corpus))||{scene:'知识检索',domain:'通用',ptype:'工具与应用',stack:'dev',ext:'',topics:['ai-agents','tool-use','rag'],ai:'元宝',host:'通用 / 跨平台',human:'领域判断与校验标准'};
+  let name='';const h=(text||'').match(/^#\s+(.+)$/m);if(h)name=h[1].trim();
+  if(!name&&files.length){const f=files.find(x=>/readme/i.test(x))||files[0];name=f.replace(/^.*[\\/]/,'').replace(/\.[^.]+$/,'')}
+  name=(name||'我的 AI 资源').replace(/[-_]/g,' ').trim().slice(0,40);
+  const line=(text||'').split(/\n/).map(x=>x.trim()).find(x=>x&&!x.startsWith('#')&&x.length>6);
+  const desc=(line||('上传 '+files.length+' 个文件，由开元自动读取并结构化生成的可复用 AI 资源。')).slice(0,120);
+  return Object.assign({},rule,{name:name,desc:desc});
+}
+function makeRepo(files,text){
+  const inf=inferRepo(files,text);
+  const id='KY-NEW-'+String(resources.length+1).padStart(4,'0');
+  return {id:id,name:inf.name,stack:inf.stack,ext:inf.ext,ptype:inf.ptype,actor:'user',domain:inf.domain,scene:inf.scene,host:inf.host,
+    desc:inf.desc,topics:inf.topics,ai:inf.ai,human:inf.human,lic:'free',price:0,stars:0,forks:0,downloads:0,calls:0,rate:100,ver:'v1.0',
+    author:'我 · 开元创作者',color:stackOf(inf.stack).c,avatar:AVATARS[resources.length%AVATARS.length],time:Date.now(),credit:0,isNew:true,
+    mode:'free',purchases:0,files:files.slice(),
+    versions:[{v:'v1.0',note:'上传文件后由开元自动读取并生成 · 记录创作者、AI 工具与复用历史'}],
+    issues:[{who:'开元平台',av:'#2f8f73',t:'刚刚',txt:'已从 '+files.length+' 个文件自动结构化，挂进多维标签矩阵。',reply:true}]};
+}
+function renderAutoRepo(r){
+  $('#autoRepo').innerHTML='<div class="dr-box" style="border-color:rgba(47,143,115,.3)">'
+    +'<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">'
+    +'<span style="width:30px;height:30px;border-radius:9px;background:'+r.color+';color:#fff;display:grid;place-items:center;font-weight:700">'+esc(r.name.slice(0,1))+'</span>'
+    +'<div><b style="color:var(--jade);font-size:12px">✓ 已从 '+r.files.length+' 个文件自动生成仓库</b>'
+    +'<div style="font-size:10.5px;color:#52645c;margin-top:2px">'+esc(stackOf(r.stack).t)+' · '+esc(r.ptype)+' · '+esc(r.domain)+' · '+esc(r.scene)+'</div></div></div>'
+    +'<div style="font-size:10.5px;color:#52645c;line-height:1.7">'+esc(r.desc)+'</div>'
+    +'<div style="margin-top:6px;font-size:10px;color:var(--jade)">'+r.topics.map(x=>'#'+esc(x)).join(' ')+'</div></div>';
+  $('#uplRepoName').textContent='开元 / '+repoSlug(r);
+  $('#repoPreviewName').textContent=r.name;
+  $('#repoPreviewDesc').textContent=r.desc;
+  $('#repoPreviewFiles').innerHTML=r.files.map(f=>'<span>'+esc(f)+'</span>').join('');
+}
+function renderUpl(){
+  $('#uplList').innerHTML=pubState.files.map((f,i)=>'<div class="upl-item"><span>▤</span><b>'+esc(f)+'</b><em>已读取</em></div>').join('')
+    ||'<div class="upl-item empty"><span>—</span><b>还没有文件，拖入或选择</b></div>';
+}
+function setPubStep(n){
+  pubState.step=n;
+  document.querySelectorAll('#v-publish .pub-step').forEach(s=>{const k=+s.getAttribute('data-s');s.classList.toggle('on',k===n);s.classList.toggle('done',k<n)});
+  [1,2].forEach(i=>{const el=document.getElementById('pubStep'+i);if(el)el.style.display=i===n?'block':'none'});
+}
+function fillPromoForm(r){
+  const f=fillPromo(r);                        /* 复用物料引擎的四维预填 */
+  $('#promoPain').value='省掉「'+(PROMO_PAIN[r.scene]||DEFAULT_PAIN)+'」的重复劳动与试错成本，别人也不必从头再种一遍蘑菇。';
+  $('#promoTask').value=f.task;
+  $('#promoScene').value=r.domain+' · '+r.scene+' · 宿主 '+(r.host||'通用 / 跨平台');
+  $('#promoHow').value=f.how;
+}
+function doUpload(files,text){
+  if(!files||!files.length){toast('请先选择文件，或点「载入示例文件体验」');return}
+  pubState.files=[...files];
+  const r=makeRepo(files,text||'');
+  resources.unshift(r);pubState.u=r;pubState.post=null;pubState.m=null;
+  renderUpl();renderAutoRepo(r);renderHome();   /* 入库后刷新首页索引 */
+  $('#pubCanvas').innerHTML='';$('#pubCanvas').classList.remove('on');$('#pubPromoActions').style.display='none';
+  fillPromoForm(r);setPubStep(2);
+  toast('已自动读取文件并生成仓库，请选形式发布');
+}
+function readFilesThenUpload(fileObjs){
+  const names=[...fileObjs].map(f=>f.name||String(f));
+  let text='',left=names.length;
+  [...fileObjs].forEach(f=>{
+    if(f&&f.name&&/\.(md|txt|json|ya?ml|py|js|ts|csv)$/i.test(f.name)){
+      const rd=new FileReader();
+      rd.onload=()=>{text+='\n'+String(rd.result||'').slice(0,3000);if(--left===0)doUpload(names,text)};
+      rd.onerror=()=>{if(--left===0)doUpload(names,text)};
+      rd.readAsText(f);
+    }else{if(--left===0)doUpload(names,text)}
+  });
+}
+function renderInlineMaterial(m,sel){
+  const box=$(sel||'#inlineCanvas');
+  let h='';
+  if(m.form==='text'||!m.form)h='<div class="article"><h4>'+esc(m.title)+'</h4><div class="a-meta">'+esc(m.hook)+'　·　'+esc(m.unit.author)+'</div>'
+    +m.body.split('\n').map(p=>p?'<p style="margin:3px 0">'+esc(p)+'</p>':'<br>').join('')+'<div class="a-tags">'+m.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>';
+  else if(m.form==='image')h=m.svg.replace('<svg ','<svg class="poster" ');
+  else h='<div style="display:flex;flex-direction:column;gap:7px">'+m.frames.map((f,i)=>
+    '<div style="background:'+(i%2?'#17463a':'#0f2722')+';color:#eaf4ef;border-radius:10px;padding:10px 12px">'
+    +'<b style="color:#8fd8c8;font-size:10px;letter-spacing:1px">'+esc(f.no)+'</b><div style="font-size:12.5px;font-weight:600;margin:3px 0">'+esc(f.h)+'</div>'
+    +'<div style="font-size:10.5px;opacity:.85;line-height:1.75">'+esc(f.p)+'</div></div>').join('')+'</div>';
+  box.innerHTML=h;box.classList.add('on');
+}
+function publishPromo(){
+  if(!pubState.u){toast('请先上传文件');return}
+  const btn=$('#promoForms .on');
+  pubState.form=(btn&&btn.getAttribute('data-f'))||'text';
+  const m=buildMaterial(pubState.u,pubState.form);   /* 复用 MVP 物料引擎（含四维） */
+  /* 让四个编辑框真实生效 */
+  const pain=$('#promoPain').value.trim(),task=$('#promoTask').value.trim(),sceneNote=$('#promoScene').value.trim(),how=$('#promoHow').value.trim();
+  if(pain)m.four.effect=pain;
+  if(task)m.four.task=task;
+  if(sceneNote)m.four.sceneNote=sceneNote;
+  if(how)m.four.how=how;
+  m.body='【功能】'+m.four.func+'\n【① 解决什么问题 / 作用】'+m.four.effect+'\n【② 适合什么任务】'+m.four.task
+    +'\n【③ 适合什么场景】'+(sceneNote||m.four.scene)+'\n【④ 怎么用】'+m.four.how
+    +'\n\n标签　'+m.unit.topics.map(x=>'#'+x).join(' ')+'\n验证数据　新发布 · 等待第一次调用验证\n\n'
+    +'别再从零种一遍蘑菇了 → 开元 AI 资源仓库，检索即复用。';
+  pubState.m=m;
+  renderInlineMaterial(m,'#pubCanvas');
+  const post=addPost({u:pubState.u,form:pubState.form,m:m,kind:'promo',by:pubState.u.author});
+  pubState.post=post;
+  $('#pubPromoActions').style.display='flex';
+  toast('✓ 已生成物料并发布到 AI 社区');
+}
+function pubDownloadCurrent(){
+  if(!pubState.m)return;
+  const m=pubState.m,kind=m.form==='text'?'txt':(m.form==='image'?'svg':'script');
+  pmDownload(m,kind,msg=>toast(msg));
+}
+function pmDownload(m,kind,cb){
+  const base='开元_'+m.unit.id+'_'+(m.form==='text'?'文案':m.form==='image'?'海报':'分镜');
+  if(kind==='txt')downloadText(base+'.txt',plainTextMaterial(m));
+  else if(kind==='svg')downloadBlob(base+'.svg',m.svg,'image/svg+xml;charset=utf-8');
+  else if(kind==='script')downloadText(base+'_脚本.txt',scriptMaterial(m));
+  if(cb)cb('物料已下载 · '+base);
+}
+function resetPub(){
+  pubState={u:null,form:'text',m:null,files:[],fileObjs:[],post:null,step:1};
+  renderUpl();$('#pubCanvas').innerHTML='';$('#pubCanvas').classList.remove('on');$('#pubPromoActions').style.display='none';
+  $('#autoRepo').innerHTML='';$('#uplRepoName').textContent='—';
+  $('#repoPreviewName').textContent='your-repo-name';
+  $('#repoPreviewDesc').textContent='上传文件后，这里显示自动读取生成的仓库信息。';
+  $('#repoPreviewFiles').innerHTML='<span>等待上传…</span>';
+  setPubStep(1);toast('回到第 1 步，可再传一个仓库');
+}
+
+function renderPublish(){
+  const html=
+  '<div class="sec-head"><div class="eyebrow">PUBLISH / 上传即建仓 · 一键宣传</div>'
+  +'<h2>发布一个 AI 资源仓库</h2>'
+  +'<p class="sub">只要两步：<b>上传文件</b>，开元自动读取文件内容、生成仓库；再点<b>宣传发布</b>，按文件自动生成图文 / 视频物料并发出去。不用再填一长串表单——<b>每个输入框都能点麦克风，会说话就会编程、就会建仓</b>。</p></div>'
+  +'<div class="pub-steps" id="pubSteps">'
+  +'<div class="pub-step on" data-s="1"><i>1</i>上传</div><span class="pub-sep">›</span>'
+  +'<div class="pub-step" data-s="2"><i>2</i>宣传发布</div></div>'
+  +'<div class="pub-layout"><div>'
+  /* Step 1 */
+  +'<div class="card panel" id="pubStep1">'
+  +'<div class="nr-head"><h3>上传文件 · 自动生成仓库</h3><span class="nr-vis">Public</span></div>'
+  +'<p class="p-sub">拖入或选择文件（.md / .json / .yaml / .py / .txt / .zip）。开元读取文件名与文本内容，自动判断名称、描述、技术栈、任务场景与标签——你只需上传。</p>'
+  +'<div class="upload-zone" id="uplZone"><b>把文件拖到这里，或点击选择上传</b><span>上传后自动读取并生成仓库 · Demo 不写真实磁盘</span><input type="file" id="uplInput" multiple style="display:none"></div>'
+  +'<div class="upl-list" id="uplList"></div>'
+  +'<div class="nr-foot"><button class="btn btn-line" id="pubDemoFiles" style="font-size:11px">载入示例文件体验 →</button>'
+  +'<button class="btn btn-gold" id="pubUploadDone">上传完成，自动生成仓库 →</button></div>'
+  +'<div class="step-hint">没有文件也可点「载入示例文件体验」，直接看自动建仓 + 宣传发布效果。</div></div>'
+  /* Step 2 */
+  +'<div class="card panel" id="pubStep2" style="display:none">'
+  +'<div class="nr-head"><h3>宣传发布 · 根据文件自动生成</h3><span class="nr-vis" id="uplRepoName">—</span></div>'
+  +'<div id="autoRepo"></div>'
+  +'<p class="p-sub" style="margin-top:10px">以下问题已根据文件内容自动填好，可修改；选一种形式，点发布即生成物料并进入 AI 社区。</p>'
+  +'<div class="promo4">'
+  +'<div class="nr-row"><label class="vmic-lbl">① 解决什么问题'+vmic('promoPain',{small:true})+'</label><textarea class="nr-input" id="promoPain" rows="2"></textarea></div>'
+  +'<div class="nr-row"><label class="vmic-lbl">② 适合什么任务'+vmic('promoTask',{small:true})+'</label><textarea class="nr-input" id="promoTask" rows="2"></textarea></div>'
+  +'<div class="nr-row"><label class="vmic-lbl">③ 适合什么场景'+vmic('promoScene',{small:true})+'</label><textarea class="nr-input" id="promoScene" rows="2"></textarea></div>'
+  +'<div class="nr-row"><label class="vmic-lbl">④ 怎么用'+vmic('promoHow',{small:true})+'</label><textarea class="nr-input" id="promoHow" rows="2"></textarea></div>'
+  +'</div>'
+  +'<div class="inline-forms" id="promoForms" style="margin-top:10px"><button data-f="text" class="on">✎ 文字</button><button data-f="image">▣ 图片</button><button data-f="video">▶ 视频</button></div>'
+  +'<div class="nr-foot"><button class="btn btn-line" id="pubBack1">← 重新上传</button>'
+  +'<button class="btn btn-gold" id="pubPromote">生成并发布到社区 →</button></div>'
+  +'<div class="inline-canvas" id="pubCanvas"></div>'
+  +'<div class="nr-foot" id="pubPromoActions" style="display:none">'
+  +'<button class="btn btn-dark" id="pubToCommunity">在社区中查看 →</button>'
+  +'<button class="btn btn-line" id="pubDownload">下载物料</button>'
+  +'<button class="btn btn-line" id="pubAgain">＋ 再传一个</button></div></div></div>'
+  /* 预览侧栏 */
+  +'<aside class="card preview"><h3 class="sec-title">仓库预览 · 自动生成</h3>'
+  +'<div class="repo-preview-box"><div class="rp-owner">开元 /</div>'
+  +'<div class="rp-name" id="repoPreviewName">your-repo-name</div>'
+  +'<p class="rp-desc" id="repoPreviewDesc">上传文件后，这里显示自动读取生成的仓库信息。</p>'
+  +'<div class="rp-files" id="repoPreviewFiles"><span>等待上传…</span></div></div>'
+  +'<h3 class="sec-title" style="margin-top:14px">发布后会发生什么</h3>'
+  +'<div class="flow-line">'
+  +[['自动建仓','读取文件内容，自动生成名称 / 描述 / 标签，默认 MIT 开源协议'],['进入仓库列表','按技术栈 / 类型 / 行业 / Topics 被组合检索'],['开源免费下载 / 调用就位','README + 版本 + Issue，像 GitHub 一样可追踪'],['一键宣传进社区','按文件自动生成图文 / 视频，真实使用沉淀社区荣誉']]
+    .map((x,i)=>'<div class="fl"><i>'+(i+1)+'</i><div><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div></div>').join('')
+  +'</div>'
+  +'<div class="dr-box" style="font-size:11px;background:#f5f4ee"><b style="color:var(--jade)">开源为主</b>：默认 MIT 等主流开源协议，完全免费，鼓励共建<br><b style="color:var(--jade)">社区荣誉</b>：点赞、收藏、推荐、token 消耗沉淀为荣誉与认证<br><b style="color:var(--jade)">其他模式</b>：少量定制型可选低价，仅覆盖人工成本</div>'
+  +'</aside></div>';
+  document.getElementById("v-publish").innerHTML=html;
+  /* 事件绑定 */
+  $('#uplZone').onclick=e=>{if(e.target.tagName!=="INPUT")$('#uplInput').click()};
+  $('#uplInput').onchange=e=>readFilesThenUpload(e.target.files);
+  ['dragenter','dragover'].forEach(ev=>$('#uplZone').addEventListener(ev,e=>e.preventDefault()));
+  $('#uplZone').addEventListener('drop',e=>{e.preventDefault();readFilesThenUpload(e.dataTransfer.files)});
+  $('#pubDemoFiles').onclick=()=>doUpload(['README.md','SKILL.md','examples/contract.md'],
+      '# 合同风险条款提取 Skill\n上传上百份合同，自动抽取付款、违约、管辖条款并标注风险等级。\n面向律师的合同审查任务，输出可核对的结构化表格。');
+  $('#pubUploadDone').onclick=()=>doUpload(pubState.files,'');
+  $('#pubBack1').onclick=()=>setPubStep(1);
+  $('#promoForms').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    $('#promoForms').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+  $('#pubPromote').onclick=publishPromo;
+  $('#pubToCommunity').onclick=()=>{if(!pubState.post)return;go('community');selectPost(pubState.post.id);toast('已定位到社区中这条内容')};
+  $('#pubDownload').onclick=pubDownloadCurrent;
+  $('#pubAgain').onclick=resetPub;
+  renderUpl();
+}
+
+/* ================= 版块3：AI 社区 ================= */
+
+/* ===== 用户发布内容（发布版块产出的帖子，植入社区内容流） ===== */
+const USER_POSTS=[];
+function addPost(o){
+  const r=o.u,form=o.form,m=o.m;
+  const kd={text:{k:'token',t:'省 Token',c:'#4a7fb5'},image:{k:'pick',t:'模型选型',c:'#8a6bb0'},video:{k:'review',t:'模型实测',c:'#c47a5a'}}[form]||{k:'discuss',t:'技术讨论',c:'#b45c54'};
+  const p={id:'SQ-NEW-'+Date.now()+'-'+Math.floor(Math.random()*999),rid:r.id,form:form,
+    kind:kd.k,kindColor:kd.c,kindT:kd.t,
+    title:(form==='video'?'30 秒讲清：':form==='image'?'一张图看懂：':'发布即宣传｜')+r.name,
+    quote:m.hook||('把「'+r.name+'」讲清楚'),excerpt:(m.four&&m.four.func)||r.desc,
+    cat:r.scene,tags:(m.tags&&m.tags.length)?m.tags:['#'+r.scene,'#'+stackOf(r.stack).t],
+    by:o.by||r.author,avatar:(r.author||'我').slice(0,1),
+    likes:0,collects:0,commentCount:0,comments:[],resource:r,
+    body:(m.body||'').split('\n').filter(x=>x),mediaUrls:[],
+    frames:form==='video'?(m.frames||[]):undefined,hook:m.hook,isNew:true};
+  USER_POSTS.unshift(p);
+  renderCommunity();
+  return p;
+}
+function selectPost(id){
+  comState.form='all';comState.sort='all';comState.sel=id;renderCommunity();
+  const el=document.querySelector('#v-community .sq-card.on');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+const AI_WHO=["DeepSeek","WorkBuddy","元宝"];
+const CUSTOM_AGENTS=[];
+const AI_METHODS=[{id:"Skill",tasks:["给 Agent 装「合同风险条款提取」","把这条经验封装成能力包","装「省 Token 提示词优化」Skill"]},
+ {id:"插件",tasks:["给 Agent 装「省 Token 插件」","装「划词压缩提示词」插件"]},
+ {id:"提示词",tasks:["把这条方法写成可复用提示词","优化这条内容的提示词结构"]},
+ {id:"知识复用",tasks:["把这条经验沉淀成可复用知识","复用仓库里的相关知识再生成"]},
+ {id:"订阅",tasks:["订阅这条内容/相关行业后续的更新","订阅这个 IP 的新资源"]},
+ {id:"查询",tasks:["查 Q4 与 Q8 的显存差，给一个能跑的结论","查这个 Skill 的真实成功率"]},
+ {id:"日程提醒",tasks:["下周一 10:00 提醒我按分镜生成视频","月底提醒我核对 API 账单"]}];
+const AI_RESULT={Skill:"已安装，调用入口已挂到当前 agent",插件:"已安装，下次对话自动生效",提示词:"已写入提示词库，可随时复用",知识复用:"已沉淀进可复用知识，下次直接调",订阅:"已订阅，有更新会第一时间通知",查询:"结论已贴回评论区",日程提醒:"提醒已建好，到点自动触发"};
+const SEED_COMMENTS=[{who:"小北",role:"运维",text:"对照图最直观，照着改了两个字段就跑通了。",star:5,time:"1 小时前"},
+ {who:"阿岚",role:"跨境财务",text:"这个月账单真的降了，感谢分享。",star:4,time:"2 小时前"},
+ {who:"陈皮",role:"AI 短剧创作者",text:"风格参数这段太关键了，之前每集画风都在飘。",star:5,time:"3 小时前"},
+ {who:"青禾",role:"老师",text:"已按这个流程封装成 Skill，下次一句话就能调。",star:5,time:"昨天"}];
+function seedComments(i,n){return Array.from({length:n},(_,k)=>{const c=SEED_COMMENTS[(i+k)%SEED_COMMENTS.length];if(k===2)return{id:"c"+i+"-"+k,who:"DeepSeek 助手",role:"开元用户",time:(k+1)+" 小时前",text:"@DeepSeek 用 [Skill] 帮我 [把这条经验封装成能力包]",star:5,ai:{who:"DeepSeek",method:"Skill",task:"把这条经验封装成能力包"}};return{id:"c"+i+"-"+k,who:c.who,role:c.role,time:c.time,text:c.text,star:c.star}})}
+
+function buildPosts(){
+  const seeds=[
+    {id:"SQ-1001",rid:"KY-LLM-022",form:"text",kind:"local",title:"零基础｜在笔记本上用 Ollama 跑起 DeepSeek 7B",quote:"显卡就这点显存，模型下下来就爆",likes:893,collects:641,comments:6,tags:["#本地部署","#模型","#避坑"]},
+    {id:"SQ-1002",rid:"KY-EXT-001",form:"image",kind:"pitfall",title:"100 份合同堆在桌面，这个 Skill 帮我抽完了风险条款",quote:"同一份合同翻第六遍，不如先抽取再核对",likes:486,collects:301,comments:3,tags:["#合同审查","#扩展与集成","#Skill"]},
+    {id:"SQ-1003",rid:"KY-LLM-021",form:"video",kind:"review",title:"30 秒看 Q4 与 Q8 的显存差",quote:"本地部署选哪个量化",likes:356,collects:210,comments:4,tags:["#模型测评","#模型","#量化选型"]},
+    {id:"SQ-1004",rid:"KY-LLM-023",form:"discuss",kind:"cost",title:"月底 API 账单又超了，你们都怎么控成本的？",quote:"账单月底又超了",likes:128,collects:74,comments:9,tags:["#账单优化","#模型","#省钱攻略"]},
+    {id:"SQ-1005",rid:"KY-EXT-001",form:"text",kind:"local",title:"AI 短剧制作方法分享",quote:"从画面风格参数到剧本，到 ai 选择与提示词等等分享",likes:72,collects:45,comments:4,tags:["#AI短剧","#创作方法","#社区发布"],by:"小明",
+      bodyLines:["从画面风格参数到剧本，到 ai 选择与提示词等等分享。","【画面风格】先固定画风参数（写实 / 国风 / 动画），再定角色与场景，避免每集风格漂移。","【剧本】按「冲突—转折—钩子」写分镜，每集结尾留悬念。","【模型与提示词】用「省 Token 提示词压缩模板集」把长提示压到能跑的长度，角色描述只写一次。","【怎么用】把这套流程封装成可复用的 AI 短剧制作方法 Skill，下次一句话就能调。"]},
+    {id:"SQ-1006",rid:"KY-DEV-006",form:"video",kind:"local",title:"30 秒看懂 AI 短剧制作：风格参数 → 剧本 → 提示词",quote:"三步搭出一条能复用的短剧流水线",likes:158,collects:96,comments:5,tags:["#AI短剧","#视频教程","#提示词"],
+      frames:[{no:"分镜 01 · 风格 · 0–10s",h:"先定画面风格参数",p:"写实 / 国风 / 动画三选一，锁定角色与色调，防止每集漂移。",dur:"10s"},{no:"分镜 02 · 剧本 · 10–20s",h:"按冲突—转折—钩子写",p:"每集一个冲突点，结尾留钩子，分镜脚本直接喂给模型。",dur:"10s"},{no:"分镜 03 · 提示词 · 20–30s",h:"压缩提示词再生成",p:"用省 Token 模板把长描述压到能跑的长度，角色只描述一次。",dur:"10s"}]}
+  ];
+  const base=seeds.map((s,i)=>{
+    const r=getResource(s.rid),kd=KINDS.find(k=>k.k===s.kind)||KINDS[0],by=s.by||r.author;
+    const frames=s.frames||(s.form==="video"?[{no:"分镜 01 · 功能 · 0–7s",h:"这是什么："+r.name,p:"卡片浮现《"+r.name+"》与「模型 / "+r.ptype+"」。",dur:"7s"},{no:"分镜 02 · 作用 · 7–15s",h:"为什么值得用",p:"左右对比：以前重复劳动 / 现在直接复用。",dur:"8s"},{no:"分镜 03 · 任务 · 15–23s",h:"「"+r.scene+"」这一关",p:"按主分类 / Topics 组合检索 → 结果落进工作流。",dur:"8s"},{no:"分镜 04 · 用法 · 23–30s",h:"检索即复用",p:"下载 → 调用 → 评价与讨论回流。",dur:"7s"}]:undefined);
+    return{id:s.id,rid:s.rid,form:s.form,kind:s.kind,kindColor:kd.c,kindT:kd.t,title:s.title,quote:s.quote,excerpt:s.quote,cat:r.scene||"通用",tags:s.tags,by,avatar:by.slice(0,1),likes:s.likes,collects:s.collects,commentCount:s.comments,comments:seedComments(i,3),resource:r,
+      body:s.bodyLines||["以前做「"+r.scene+"」，最怕 "+s.quote+"：一遍遍重来，做完就丢。","【功能】把「"+r.name+"」收录为可复用的"+r.ptype+"。","【作用】省掉重复劳动与试错成本，别人也不必从头再种一遍蘑菇。","【解决什么任务】面向「"+r.scene+"」任务：检索即调用，输出直接嵌进工作流。","【如何使用】在资源仓库检索 → 开源免费下载 → 人或 Agent 解析 README 调用 → 点赞收藏沉淀社区荣誉。"],
+      mediaUrls:[],frames};
+  });
+  return USER_POSTS.concat(base);
+}
+function sqPoster(p){
+  const r=p.resource,lines=[];for(let i=0;i<r.name.length;i+=11)lines.push(r.name.slice(i,i+11));
+  const tt=lines.slice(0,3).map((s,i)=>'<text x="46" y="'+(292+i*46)+'" fill="#f7f5ef" font-size="33" font-weight="600">'+esc(s)+'</text>').join("");
+  const key=p.id;
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="760" viewBox="0 0 540 760"><defs><linearGradient id="sqbg_'+key+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d2722"/><stop offset="100%" stop-color="#2b7a61"/></linearGradient><radialGradient id="sqgl_'+key+'"><stop offset="0%" stop-color="#8fd8c8" stop-opacity=".38"/><stop offset="100%" stop-color="#8fd8c8" stop-opacity="0"/></radialGradient></defs>'
+   +'<rect width="540" height="760" fill="url(#sqbg_'+key+')"/><circle cx="430" cy="150" r="190" fill="url(#sqgl_'+key+')"/>'
+   +'<text x="46" y="62" fill="#8fd8c8" font-size="15" letter-spacing="4">开元 · AI 资源仓库</text><path d="M46 84 H494" stroke="#8fd8c8" stroke-width="1" opacity=".35"/>'
+   +'<text x="46" y="152" fill="#e8cf9a" font-size="14" letter-spacing="3">'+esc(r.domain)+' / '+esc(r.ptype)+'</text>'+tt
+   +'<text x="46" y="440" fill="#8fd8c8" font-size="15">'+esc(r.domain+" · "+r.scene)+'</text>'
+   +'<rect x="46" y="478" width="448" height="112" rx="14" fill="#0d2722" opacity=".55"/><text x="70" y="520" fill="#8fd8c8" font-size="12" letter-spacing="2">客观信用 · 数据说话</text>'
+   +'<text x="70" y="562" fill="#f7f5ef" font-size="23">'+fmt(r.downloads)+' 次获取　·　'+r.rate+'% 成功率</text>'
+   +'<text x="46" y="646" fill="#f7f5ef" font-size="16">'+esc(r.author)+'</text><text x="46" y="678" fill="#8fd8c8" font-size="13">讲清功能 · 作用 · 任务 · 用法 → 检索即复用</text>'
+   +'<text x="46" y="726" fill="#e8cf9a" font-size="12" letter-spacing="2">问渠哪得清如许　为有源头活水来</text></svg>';
+}
+const comState={form:"all",sort:"all",sel:null,q:""};
+
+const COMPOSE={items:[]};let composeOpen=false;
+function compThumbHTML(){return COMPOSE.items.map((m,i)=>'<div class="comp-thumb">'+(m.type==='video'?'<video src="'+m.url+'" muted playsinline></video>':'<img src="'+m.url+'" alt="">')+'<button class="x" data-rm="'+i+'">×</button></div>').join('')}
+function renderCompMedia(){const box=document.getElementById('compMedia');if(box)box.innerHTML=compThumbHTML()}
+function readComposeFiles(files,kind){
+  Array.prototype.forEach.call(files,f=>{
+    const ty=(f.type||'').split('/')[0];
+    if(ty!=='image'&&ty!=='video')return;
+    if(kind!=='all'&&ty!==kind)return;
+    const rd=new FileReader();
+    rd.onload=()=>{COMPOSE.items.push({url:rd.result,type:ty,name:f.name});renderCompMedia()};
+    rd.readAsDataURL(f);
+  });
+}
+function openComposer(show){
+  composeOpen=!!show;
+  const c=document.getElementById('composer');if(c)c.classList.toggle('on',composeOpen);
+  if(composeOpen)setTimeout(()=>{const t=document.getElementById('compText');if(t)t.focus()},0);
+}
+function publishUserNote(){
+  const t=document.getElementById('compText');
+  const text=((t&&t.value)||'').trim();
+  const items=COMPOSE.items.slice();
+  if(!text&&!items.length){toast('写点内容，或添加图片 / 视频再发布');return}
+  const form=items.some(m=>m.type==='video')?'video':(items.length?'image':'text');
+  const kd={text:{k:'discuss',t:'技术讨论',c:'#b45c54'},image:{k:'pick',t:'模型选型',c:'#8a6bb0'},video:{k:'review',t:'模型实测',c:'#c47a5a'}}[form];
+  const first=text.split('\n')[0]||'我的一条'+(FORM_LABEL_P[form]||'分享');
+  const corpus=text+' '+items.map(m=>m.name).join(' ');
+  const r=RESOURCES.find(x=>corpus.indexOf(x.name)>=0)||getResource('KY-EXT-001');
+  const p={id:'SQ-ME-'+Date.now()+'-'+Math.floor(Math.random()*999),rid:r.id,form:form,
+    kind:kd.k,kindColor:kd.c,kindT:kd.t,title:first.slice(0,28)+(first.length>28?'…':''),
+    quote:first.slice(0,20),excerpt:text.slice(0,60)||('分享一条'+(FORM_LABEL_P[form]||'内容')),
+    cat:r.scene,tags:['#我的分享','#'+(r.scene||'通用')],by:'我',avatar:'我',
+    likes:0,collects:0,commentCount:0,comments:[],resource:r,
+    body:text?text.split('\n'):['分享一条'+(FORM_LABEL_P[form]||'内容')],
+    mediaUrls:items.map(m=>({url:m.url,type:m.type})),isNew:true};
+  USER_POSTS.unshift(p);
+  COMPOSE.items=[];
+  comState.form='all';comState.sort='all';comState.sel=p.id;
+  renderCommunity();toast('已发布到 AI 社区');
+}
+function bindCompose(){
+  const co=document.getElementById('composeOpen');if(co)co.onclick=()=>openComposer(!composeOpen);
+  const cc=document.getElementById('compCancel');if(cc)cc.onclick=()=>openComposer(false);
+  const cp=document.getElementById('compPublish');if(cp)cp.onclick=publishUserNote;
+  document.querySelectorAll('#v-community [data-cmode]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#v-community [data-cmode]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const mode=b.getAttribute('data-cmode'),id=mode==='camera'?'compFileCam':mode==='album'?'compFileImg':'';
+    if(id){const f=document.getElementById(id);if(f)f.click()}
+    else{const t=document.getElementById('compText');if(t)t.focus()}
+  });
+  const link=(btn,file)=>{const b=document.getElementById(btn);if(b)b.onclick=()=>{const f=document.getElementById(file);if(f)f.click()}};
+  link('compPickImg','compFileImg');link('compPickVideo','compFileVideo');link('compCamera','compFileCam');
+  const clr=document.getElementById('compClear');if(clr)clr.onclick=()=>{COMPOSE.items=[];renderCompMedia()};
+  [['compFileImg','image'],['compFileVideo','video'],['compFileCam','all']].forEach(pair=>{
+    const f=document.getElementById(pair[0]);if(f)f.onchange=e=>{readComposeFiles(e.target.files,pair[1]);e.target.value=''};
+  });
+  document.querySelectorAll('#v-community [data-rm]').forEach(b=>b.onclick=()=>{COMPOSE.items.splice(+b.getAttribute('data-rm'),1);renderCompMedia()});
+  renderCompMedia();
+}
+
+function sqCover(p){
+  if(p.mediaUrls&&p.mediaUrls.length){const m=p.mediaUrls[0];return '<div class="cv-real">'+(m.type==='video'?'<video src="'+m.url+'" muted playsinline></video><span class="vbadge">▶ 视频 · '+p.mediaUrls.length+' 个附件</span>':'<img src="'+m.url+'" alt="">')+'</div>'}
+  if(p.form==="discuss")return '<div class="cv-discuss"><div class="bub"><b>提问</b>　'+esc(p.title.slice(0,16))+'…</div><div class="bub"><b>回复</b>　改了字段映射就能跑，已补进版本。</div><div class="bub">'+Math.max(p.commentCount,p.comments.length)+' 条讨论 · 点开看完整讨论串</div></div>';
+  if(p.form==="image")return '<div class="cv-image">'+sqPoster(p)+'</div>';
+  if(p.form==="video")return '<div class="cv-video"><div class="play">▶</div><h4>'+esc((p.frames&&p.frames[0]&&p.frames[0].h)||p.title)+'</h4><span class="dur">30 秒 · 4 段分镜 · 功能 / 作用 / 任务 / 用法</span></div>';
+  return '<div class="cv-text"><span class="q">“</span><h4>'+esc(p.quote)+'</h4><span class="cv-tag">'+esc(p.tags[0])+'　·　'+esc(p.cat)+'</span></div>';
+}
+function commentsHTML(p,idx){
+  const list=p.comments;
+  return '<div class="cm-wrap"><div class="cm-head"><h3>💬 共 '+list.length+' 条评论</h3><div class="cm-sort"><button class="on">最热</button><button>最新</button></div></div>'
+   +'<div class="cm-post"><span class="av" style="background:var(--jade)">你</span><div class="cp-main"><textarea id="cm-input-'+idx+'" placeholder="说说这条经验…或文字@ / 语音喊 AI 干活"></textarea>'
+   +'<div class="cp-foot"><div class="cm-stars">'+[1,2,3,4,5].map(i=>'<button class="'+(i<=5?"on":"")+'">★</button>').join("")+'</div><button class="btn btn-dark" id="cm-send-'+idx+'">发表评论</button></div>'
+   +'<div class="cm-ai-bar"><button class="cm-ai-trigger" id="cm-ai-'+idx+'"><span class="cm-ai-mic" id="cm-ai-mic-'+idx+'" title="语音喊AI"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>喊AI干活</button><span class="cm-ai-hint">文字@或点麦克风语音喊，指挥任意 Agent 干活（DeepSeek / WorkBuddy / 元宝 / 自定义）</span></div>'
+   +'<div id="cm-picker-'+idx+'" class="hidden"></div><div id="cm-flash-'+idx+'"></div></div></div>'
+   +'<div class="cm-list">'+list.map(c=>c.ai?
+      '<div class="cm"><span class="av" style="background:var(--jade)">'+esc(c.ai.who.slice(0,1))+'</span><div style="flex:1"><div class="c-top"><b>'+esc(c.who)+'</b><span>'+esc(c.role)+'</span><span>'+esc(c.time)+'</span></div><div class="ai-cmd"><div class="ai-cmd-top"><span class="ai-who">'+esc(c.ai.who)+'</span><span class="ai-method">'+esc(c.ai.method)+'</span><span class="ai-status">已完成</span></div><div class="ai-cmd-text">'+esc(c.text)+'</div></div></div></div>':
+      '<div class="cm"><span class="av" style="background:#5b8c6e">'+esc(c.who.slice(0,1))+'</span><div style="flex:1"><div class="c-top"><b>'+esc(c.who)+'</b><span>'+esc(c.role)+'</span><span>'+esc(c.time)+'</span><em style="font-style:normal;color:var(--gold);font-size:9px">'+("★".repeat(c.star))+'</em></div><div class="c-text">'+esc(c.text)+'</div></div></div>'
+     ).join("")+'</div></div>';
+}
+function bindComments(p,idx){
+  const wrap=document.querySelector("#v-community .sq-card.on .cm-wrap");
+  if(wrap)wrap.onclick=e=>e.stopPropagation();
+  const send=document.getElementById("cm-send-"+idx),input=document.getElementById("cm-input-"+idx),flash=document.getElementById("cm-flash-"+idx);
+  if(send)send.onclick=()=>{const t=(input.value||"").trim();if(!t){flash.textContent="先写点内容，或喊 AI 干活生成指令";return}
+    const m=t.match(/^@(.+?)\s+用 \[([^\]]+)\] 帮我 \[([^\]]+)\]$/);const aw=m?m[1].trim():"";
+    p.comments.unshift(m?{id:"c"+Date.now(),who:aw+" 助手",role:"开元用户",time:"刚刚",text:t,star:5,ai:{who:aw,method:m[2],task:m[3]}}:{id:"c"+Date.now(),who:"你",role:"开元用户",time:"刚刚",text:t,star:5});
+    renderCommunity();flash.textContent=m?"✓ AI 指令已发出 · 数据已回流 · 信用 +1":"评论已发表（本地演示）";toast("评论已发表")};
+  const trig=document.getElementById("cm-ai-"+idx),picker=document.getElementById("cm-picker-"+idx);
+  if(trig)trig.onclick=()=>{
+    if(!picker.classList.contains("hidden")){picker.classList.add("hidden");trig.classList.remove("on");return}
+    trig.classList.add("on");picker.classList.remove("hidden");
+    let method=AI_METHODS[0].id,taskIdx=0,who=AI_WHO[0];
+    function draw(){
+      const tasks=AI_METHODS.find(m=>m.id===method).tasks;
+      const preview="@"+who+" 用 ["+method+"] 帮我 ["+(tasks[taskIdx]||tasks[0])+"]";
+      const whoList=AI_WHO.concat(CUSTOM_AGENTS);
+      const whoChips=whoList.map((w,i)=>'<button class="ai-chip'+(who===w?" on":"")+'" data-w="'+i+'">'+esc(w)+'</button>').join("");
+      picker.innerHTML='<div class="cm-ai-picker"><div class="ai-h">远程指挥：选对象 → 选能力 → 选任务，生成指令后可继续改字再发</div>'
+        +'<div class="ai-row"><i>① @谁</i>'+whoChips+'<button class="ai-chip ai-who-custom" id="ai-cusbtn-'+idx+'">＋ 输入你的Agent</button><span class="note">可选任意 Agent</span></div>'
+        +'<div class="ai-custom-box" id="ai-cusbox-'+idx+'" style="display:none"><input type="text" id="ai-cusname-'+idx+'" placeholder="输入 Agent 名称，如 文心一言 / 我的助手">'+vmic('ai-cusname-'+idx,{small:true})+'<button id="ai-cusok-'+idx+'">确定</button></div>'
+        +'<div class="ai-row"><i>② 用什么</i>'+AI_METHODS.map(m=>'<button class="ai-chip'+(method===m.id?" on":"")+'" data-m="'+m.id+'">'+m.id+'</button>').join("")+'</div>'
+        +'<div class="ai-row"><i>③ 做什么</i>'+tasks.map((t,i)=>'<button class="ai-chip'+(taskIdx===i?" on":"")+'" data-t="'+i+'">'+esc(t)+'</button>').join("")+'</div>'
+        +'<div class="ai-preview">生成指令：<b>'+esc(preview)+'</b><button id="ai-fill-'+idx+'">填入输入框</button></div></div>';
+      picker.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{who=whoList[+b.getAttribute("data-w")];draw()});
+      const cb=document.getElementById("ai-cusbtn-"+idx),bx=document.getElementById("ai-cusbox-"+idx),nm=document.getElementById("ai-cusname-"+idx),ok=document.getElementById("ai-cusok-"+idx);
+      if(cb)cb.onclick=()=>{const show=bx.style.display==="none";bx.style.display=show?"flex":"none";if(show)nm.focus()};
+      if(ok)ok.onclick=()=>{const v=(nm.value||"").trim();if(!v){nm.focus();return}if(!CUSTOM_AGENTS.includes(v))CUSTOM_AGENTS.push(v);who=v;draw()};
+      if(nm)nm.onkeydown=ev=>{if(ev.key==="Enter")ok.click()};
+      picker.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{method=b.getAttribute("data-m");taskIdx=0;draw()});
+      picker.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{taskIdx=+b.getAttribute("data-t");draw()});
+      document.getElementById("ai-fill-"+idx).onclick=()=>{input.value=preview;picker.classList.add("hidden");trig.classList.remove("on");flash.textContent="指令已填入输入框，可继续改字再发表";input.focus()};
+    }
+    draw();
+  };
+  /* 语音喊 AI：识别后填入输入框，可改再发（不触发外层文字 picker） */
+  const mic=document.getElementById("cm-ai-mic-"+idx);
+  if(mic){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){mic.title="当前浏览器不支持语音识别";mic.style.opacity=".45"}
+    else{
+      const rec=new SR();rec.lang="zh-CN";rec.interimResults=false;rec.maxAlternatives=1;
+      rec.onresult=e=>{const t=e.results[0][0].transcript;input.value=(input.value?input.value.replace(/\s+$/,"")+" ":"")+t;mic.classList.remove("rec");flash.textContent="✓ 已识别语音：" + t + "（可修改后再发表）";input.focus()};
+      rec.onerror=()=>{mic.classList.remove("rec");toast("语音识别失败，请改用文字@")};
+      rec.onend=()=>mic.classList.remove("rec");
+      mic.onclick=e=>{e.stopPropagation();mic.classList.add("rec");toast("正在听，请说…");try{rec.start()}catch(err){mic.classList.remove("rec");toast("语音识别已在运行")}};
+    }
+  }
+}
+function postDetail(p,idx){
+  let body;
+  if(p.form==="text"||p.form==="discuss"){
+    body='<div class="pd-article"><h4>'+esc(p.title)+'</h4><div class="meta">'+esc(p.hook||p.quote)+'　·　'+esc(p.by)+'</div>'+p.body.map(x=>'<p>'+esc(x)+'</p>').join("")+'<div class="tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join("")+'</div></div>';
+  }else if(p.form==="image"){
+    body=(p.mediaUrls&&p.mediaUrls.length)?'<div class="pd-real">'+p.mediaUrls.map(m=>m.type==='video'?'<video src="'+m.url+'" controls></video>':'<img src="'+m.url+'" alt="">').join('')+'</div>':'<div style="display:flex;justify-content:center;background:#0d2722;border-radius:10px;padding:10px">'+sqPoster(p).replace("<svg ",'<svg style="max-width:360px;width:100%">')+'</div>';
+  }else{
+    body=(p.mediaUrls&&p.mediaUrls.length)?'<div class="pd-real">'+p.mediaUrls.map(m=>m.type==='video'?'<video src="'+m.url+'" controls></video>':'<img src="'+m.url+'" alt="">').join('')+'</div>':'<div class="frames" id="frames-'+idx+'">'+(p.frames||[]).map((f,i)=>'<div class="frame'+(i===0?" on":"")+'"><div class="fno">'+esc(f.no)+'</div><h4>'+esc(f.h)+'</h4><p>'+esc(f.p)+'</p></div>').join('')+'</div>';
+  }
+  const r=p.resource;
+  const cat=r.domain||r.scene||r.ptype||'通用';
+  const acts='<div class="pd-acts">'
+    +'<span class="pd-act dark" data-pd="dl">↓ 下载全文.txt</span>'
+    +'<span class="pd-act" data-pd="copy">复制内容</span>'
+    +'<span class="pd-act" data-pd="pub">发布到展示页</span>'
+    +'<span class="pd-act" data-pd="repo">去仓库看关联资源 →</span></div>';
+  return '<div class="pd"><div class="pd-sec"><div class="pd-lbl">正文 · '+FORM_LABEL_P[p.form]+'</div>'+body+acts+'</div>'
+   +'<div class="pd-sec"><div class="pd-lbl">📦 这条内容挂载的 AI 资源包 · 点「资源详情」可复用</div>'
+   +'<div class="rp-wrap"><div class="rp-card"><div class="rp-top"><span class="rp-ic" style="background:'+esc(r.color)+'">'+esc(r.name.slice(0,1))+'</span><div class="rp-info"><b>📦 '+esc(r.name)+'</b><small>'+esc(r.desc)+'</small></div></div>'
+   +'<div class="rp-meta"><span class="rp-cat"><i class="rp-dot" style="background:'+esc(r.color)+'"></i>'+esc(cat)+'</span><span>★ '+fmt(r.stars)+'</span><span>↓ '+fmt(r.downloads)+'</span><span>'+esc(r.ptype)+'</span></div>'
+   +'<div class="rp-btns"><span class="rp-btn detail" data-pd="rdetail">资源详情</span><span class="rp-btn reuse" data-pd="reuse">复用</span></div>'
+   +'</div></div></div>'
+   +'<div class="pd-sec">'+commentsHTML(p,idx)+'</div></div>';
+}
+const FORM_LABEL_P={text:"文字",image:"图片",video:"视频",discuss:"讨论"};
+function renderCommunity(){
+  const all=buildPosts();
+  const q=(comState.q||"").trim().toLowerCase();
+  const list=all.filter(p=>{
+    if(!(comState.form==="all"||p.form===comState.form))return false;
+    if(!(comState.sort==="all"||p.kind===comState.sort))return false;
+    if(q){
+      const hay=[p.title,p.quote,p.cat,p.by,p.kindT,(p.tags||[]).join(" "),(p.body||[]).join(" ")].join(" ").toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+  const chipsF=["all","text","image","video"].map(f=>'<button class="'+(comState.form===f?"on":"")+'" data-form="'+f+'">'+(f==="all"?"全部":({text:"✎ 文字",image:"▣ 图片",video:"▶ 视频"})[f])+'</button>').join("");
+  const chipsK=["all","cost","token","pick","pitfall","discuss"].map(k=>'<button class="'+(comState.sort===k?"on":"")+'" data-kind="'+k+'">'+(k==="all"?"全部":(KINDS.find(x=>x.k===k)||{t:k}).t)+'</button>').join("");
+  const html=
+  '<div class="sq-head"><div class="sq-head-wrap"><div><div class="eyebrow">COMMUNITY / AI 社区 · 学得会 · 用得上：用图文、视频加快 AI 资源传播与复用</div><h2>AI 社区</h2>'
+  +'<p class="sub">省钱、测评、本地部署、AI 短剧制作与具身踩坑经验，按任务 / 场景分发文字 / 图片 / 视频，可下载、复用、评论、喊 AI 干活指挥 Agent 执行。（种子为演示数据）</p></div><button class="btn-post" id="composeOpen">＋ 我要发一条</button></div></div>'
+  +'<div class="composer" id="composer">'
+  +'<div class="comp-tabs"><button class="comp-tab on" data-cmode="text">✎ 写文字</button><button class="comp-tab" data-cmode="camera">📷 相机</button><button class="comp-tab" data-cmode="album">▣ 从相册选择</button><span class="note" style="margin-left:auto">像发朋友圈一样，发图文 / 视频到 AI 社区</span></div>'
+  +'<div class="comp-body"><div class="comp-main"><div class="vmic-lbl" style="margin-bottom:6px"><span style="font-size:10px;color:var(--appmuted)">打字，或点麦克风直接说</span>'+vmic('compText',{small:true})+'</div><textarea id="compText" placeholder="说说你的 AI 经验、踩坑或新发现…"></textarea><div class="comp-media" id="compMedia"></div></div>'
+  +'<div class="comp-side"><button id="compPickImg">▣ 选图片</button><button id="compPickVideo">▶ 选视频</button><button id="compCamera">📷 拍照 / 录视频</button><button id="compClear">清空附件</button></div></div>'
+  +'<div class="comp-foot"><button class="btn btn-ghost" id="compCancel">取消</button><button class="btn btn-gold" id="compPublish">发布到社区 →</button></div>'
+  +'<input type="file" id="compFileImg" accept="image/*" multiple style="display:none"><input type="file" id="compFileVideo" accept="video/*" multiple style="display:none"><input type="file" id="compFileCam" accept="image/*,video/*" capture="environment" style="display:none">'
+  +'<div class="comp-tip">Demo 版：图片 / 视频只在浏览器本地预览并生成帖子，不上传服务器、不写磁盘；刷新页面后本地帖子会重置。</div></div>'
+  +'<div class="card sq-bar"><span class="b-lbl">内容形式</span><div class="form-chips">'+chipsF+'</div><span class="b-lbl" style="margin-left:6px">内容类型</span><div class="form-chips">'+chipsK
+    +'<span class="sq-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="sqSearch" placeholder="搜索社区内容" value="'+esc(comState.q||"")+'">'+vmic('sqSearch',{small:true})+'</span>'
+    +'</div></div>'
+  +'<div class="card sq-bar" style="padding:10px 15px"><span class="b-lbl">内容流</span><span class="note">点开任意卡片，就地展开正文 → 挂载资源包 → 评论，一体化查看。</span></div>'
+  +'<div class="sq-feed">'+(list.length?list.map((p,idx)=>{
+     const cp=COM_PALETTE[idx%COM_PALETTE.length],isVid=p.form==='video';
+     return '<article class="sq-card sq-media'+(comState.sel===p.id?" on":"")+'" data-id="'+p.id+'" style="--bgc:'+cp[0]+';--bdc:'+cp[1]+';--accent:'+cp[2]+'">'
+       +'<span class="media-top"><span class="badge">'+(isVid?'<span class="dot"></span>':'')+(isVid?'视频':'图文')+'</span><span class="media-icon'+(isVid?' play':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(isVid?ICO_VID:ICO_IMG)+'</svg></span></span>'
+       +'<span class="media-deco" aria-hidden="true"><svg viewBox="0 0 24 24">'+(isVid?DECO_VID:DECO_IMG)+'</svg></span>'
+       +'<span class="media-body"><span class="media-title">'+esc(p.title)+'</span><span class="media-meta">'+(isVid?'视频':'图文')+' · 阅读 '+fmt(p.likes)+'</span></span>'
+       +(comState.sel===p.id?postDetail(p,idx):'')+'</article>';
+   }).join(""):'<div class="card" style="grid-column:1/-1;padding:40px;text-align:center" class="muted">这个组合下还没有内容，换个筛选试试。</div>')+'</div>';
+  document.getElementById("v-community").innerHTML=html;
+  document.querySelectorAll("#v-community [data-form]").forEach(b=>b.onclick=()=>{comState.form=b.getAttribute("data-form");comState.sel=null;renderCommunity()});
+  document.querySelectorAll("#v-community [data-kind]").forEach(b=>b.onclick=()=>{comState.sort=b.getAttribute("data-kind");comState.sel=null;renderCommunity()});
+  const sqEl=document.getElementById("sqSearch");
+  if(sqEl)sqEl.addEventListener("input",()=>{
+    comState.q=sqEl.value;comState.sel=null;
+    const pos=sqEl.selectionStart;
+    renderCommunity();
+    const nsq=document.getElementById("sqSearch");
+    if(nsq){nsq.focus();try{nsq.setSelectionRange(pos,pos)}catch(e){}}
+  });
+  document.querySelectorAll("#v-community .sq-card").forEach(card=>card.onclick=e=>{
+    if(e.target.closest(".cm-wrap"))return; // 评论/AI干活区内的交互不触发卡片折叠
+    const id=card.getAttribute("data-id");comState.sel=comState.sel===id?null:id;renderCommunity();
+  });
+  // 分镜轮播
+  const fr=document.getElementById("frames-0");
+  if(fr){let i=0;const nodes=fr.querySelectorAll(".frame");setInterval(()=>{if(nodes.length){nodes[i].classList.remove("on");i=(i+1)%nodes.length;nodes[i].classList.add("on")}},2200)}
+  document.querySelectorAll("#v-community .pd [data-pd]").forEach(el=>el.onclick=e=>{
+    e.stopPropagation();
+    const card=el.closest(".sq-card"),pid=card&&card.getAttribute("data-id");
+    const post=all.find(x=>x.id===pid);if(!post)return;
+    const r=post.resource,a=el.getAttribute("data-pd");
+    if(a==='dl'){downloadText((post.title||r.name)+'.txt',(post.title||'')+'\n\n'+(post.body||[]).join('\n')+'\n\n挂载资源包：'+r.name+' — '+r.desc);toast('✓ 已下载全文.txt')}
+    else if(a==='copy'){const t=(post.body||[]).join('\n');try{navigator.clipboard.writeText(t)}catch(err){}toast('✓ 已复制正文内容')}
+    else if(a==='pub'){go('publish');toast('已前往「发布」版块')}
+    else if(a==='repo'||a==='rdetail'){if(resources.find(x=>x.id===r.id)){openRepo(r.id);toast('已打开关联资源：'+r.name)}else toast('资源详情：'+r.name+'（单文件演示版）')}
+    else if(a==='reuse'){toast('✓ 已复用「'+r.name+'」· 资源包入口已加入工作流（演示）')}
+  });
+  all.forEach((p,idx)=>bindComments(p,idx));
+  bindCompose();
+}
+
+/* ================= 版块5：我的资源 IP ================= */
+let meOpen={app:false,res:false,cert:false,path:false};
+function renderMe(){
+  const mine=RESOURCES.filter(r=>String(r.id).startsWith("KY-ME-"));
+  const totalCredit=RESOURCES.reduce((s,r)=>s+(r.credit||0),0);
+  const certs=[["抖音","AI 视频创作者认证"],["B站","AI 短剧创作者认证"],["知乎","AI 图文教程创作者认证"]];
+  const myAppList=BUILTIN_APPS.map((a,i)=>
+    '<div class="myapp-row" data-mini="'+a.key+'"><span class="mar-idx">'+(i+1)+'</span>'
+    +'<span class="mar-ic" style="background:'+a.c+'">'+esc(a.e)+'</span>'
+    +'<span class="mar-tx"><b>'+esc(a.n)+'</b><small>'+esc(a.d)+' · '+esc(a.sub)+'</small></span>'
+    +'<span class="mar-go">›</span></div>').join('');
+  const customRows=myPlugins.length?myPlugins.map((p,i)=>{
+    const ptag=p.type==='url'?'资源包':p.type==='app'?'App':'任务';
+    let h='<div class="myapp-row'+(plugManage?' managing':'')+'" data-mp="'+i+'"><span class="mar-idx">'+(BUILTIN_APPS.length+i+1)+'</span>'
+      +'<span class="mar-ic" style="background:'+esc(p.c||'#6366f1')+'">'+esc(p.e||(p.n||'#').slice(0,1))+'</span>'
+      +'<span class="mar-tx"><b>'+esc(p.n)+'</b><small>'+esc(ptag)+(p.badge?' · '+esc(p.badge):'')+'</small></span>';
+    if(plugManage)h+='<span class="map-mgr"><span class="mgr-btn del" data-mpd="'+i+'">×</span><span class="mgr-btn'+(i===0?' dis':'')+'" data-mpu="'+i+'">↑</span><span class="mgr-btn'+(i===myPlugins.length-1?' dis':'')+'" data-mpdn="'+i+'">↓</span></span>';
+    else h+='<span class="mar-go">›</span>';
+    return h+'</div>';
+  }).join(''):'';
+  const addRow='<div class="myapp-row myapp-add" data-act="openPicker"><span class="mar-idx">＋</span><span class="mar-ic" style="background:linear-gradient(150deg,#4b5563,#6b7280)">+</span><span class="mar-tx"><b>添加 APP</b><small>上传资源包</small></span><span class="mar-go">›</span></div>';
+  const appManage=myPlugins.length?('<span class="mine-manage'+(plugManage?' on':'')+'" data-act="'+(plugManage?'doneManage':'doManage')+'" style="font-size:10px;padding:3px 9px">'+(plugManage?'完成':'管理')+'</span>'+(plugManage?'<span class="mine-manage" data-act="restore" style="font-size:10px;padding:3px 9px">恢复默认</span>':'')):'';
+  const foldHead=(key,ic,bg,title,sub)=>'<div class="me-fold-hd" data-fold="'+key+'"><span class="me-fold-ic" style="background:'+bg+'">'+ic+'</span><span class="me-fold-tx"><b>'+title+'</b><small>'+sub+'</small></span><span class="me-fold-arrow">›</span></div>';
+  const html=
+  '<div class="card hero"><p class="eyebrow">PERSONAL AI RESOURCE IP</p>'
+  +'<div style="display:flex;gap:12px;align-items:center;margin-top:8px"><span style="width:46px;height:46px;border-radius:50%;background:var(--water);color:var(--jade-d);display:grid;place-items:center;font-size:17px;font-weight:700">我</span><div><h1 style="font-size:20px;margin:0">我 · 开元创作者</h1><p style="color:#cfe3da;font-size:11.5px;margin:3px 0 0">开元用户 · 个人经验合集 IP · 上游活水</p></div></div>'
+  +'<p style="margin-top:14px">把一线经验做成可复用的 AI 资源：以 MIT 等主流开源协议完全免费共享，鼓励共建开源生态；点赞、收藏、推荐与 token 消耗沉淀为社区荣誉、行业认可与认证，少数定制型可选低价。</p>'
+  +'<div class="meta"><span>资源 '+mine.length+'</span><span>累计信用 '+fmt(totalCredit)+'</span><span>认证 3</span></div></div>'
+  +'<div class="spacer"></div>'
+  +'<div class="me-publish" data-go="publish"><span class="mp-ic">＋</span><span class="mp-tx"><b>发布资源</b><small>把经验封装成可复用 AI 资源，署自己的名字</small></span><span class="mp-go">›</span></div>'
+  +'<div class="me-fold'+(meOpen.app?' on':'')+'" data-card="app">'
+  +foldHead('app','APP','linear-gradient(135deg,#6366f1,#8b5cf6)','我的APP · 本地私人助理',(BUILTIN_APPS.length+myPlugins.length)+' 个应用 · 点开查看')
+  +'<div class="me-fold-bd">'
+  +'<p style="font-size:10.5px;color:var(--appmuted);margin:0 0 11px;line-height:1.6">前 6 项为虚构示例（一位普通上班族的起居、学习、阅读、工作、生活、人际），点开查看并增删内容；后面可加自己的 APP。</p>'
+  +'<div class="mine-head" style="margin:0 0 9px"><div class="mine-tools">'+appManage+'</div></div>'
+  +'<div class="myapp-list">'+myAppList+customRows+addRow+'</div>'
+  +(plugManage?'<div class="plugin-note" style="padding:8px 10px;font-size:10px;margin-top:10px">管理模式：点 × 删除，↑↓ 调顺序，「恢复默认」清空自定义 APP。</div>':'')
+  +'</div></div>'
+  +'<div class="me-fold'+(meOpen.res?' on':'')+'" data-card="res">'
+  +foldHead('res','资','linear-gradient(135deg,#2f80ed,#56a3f0)','我的资源',mine.length+' 份 · 点开查看')
+  +'<div class="me-fold-bd"><div class="rc-grid">'+(mine.length?mine.map(resourceCard).join(""):'<div class="card" style="padding:20px;color:var(--appmuted);font-size:11px">本演示数据集中暂无以 KY-ME- 开头的个人资源。</div>')+'</div></div></div>'
+  +'<div class="me-fold'+(meOpen.cert?' on':'')+'" data-card="cert">'
+  +foldHead('cert','认','linear-gradient(135deg,#10a36f,#34c48f)','外部资源认证',certs.length+' 个平台 · 点开查看')
+  +'<div class="me-fold-bd"><p style="font-size:10.5px;color:var(--appmuted);margin:0 0 10px;line-height:1.6">只登记名称与链接，不迁移作品本体。</p><div class="certs">'+certs.map(c=>'<div class="cert"><b style="color:var(--jade)">'+c[0]+'</b><p>'+c[1]+'</p></div>').join("")+'</div></div></div>'
+  +'<div class="me-fold'+(meOpen.path?' on':'')+'" data-card="path">'
+  +foldHead('path','IP','linear-gradient(135deg,#e0982e,#f0b455)','IP 成长路径','6 步沉淀 · 点开查看')
+  +'<div class="me-fold-bd"><div class="path" style="margin-top:2px">'+["收集散落经验","结构化封装","署名认证","宣传分发","复用回流","沉淀 IP"].map((s,i)=>'<span class="p">'+s+'</span>'+(i<5?'<span style="color:var(--water)">→</span>':'')).join("")+'</div></div></div>';
+  document.getElementById("v-me").innerHTML=html;
+  document.querySelectorAll("#v-me [data-fold]").forEach(el=>el.onclick=()=>{
+    const k=el.getAttribute('data-fold');
+    meOpen[k]=!meOpen[k];
+    const card=el.closest('.me-fold');
+    if(card)card.classList.toggle('on',meOpen[k]);
+  });
+  document.querySelectorAll("#v-me [data-go]").forEach(el=>el.onclick=()=>go(el.dataset.go));
+  document.querySelectorAll("#v-me [data-mini]").forEach(el=>el.onclick=()=>openMiniApp(el.getAttribute('data-mini')));
+  document.querySelectorAll("#v-me [data-mp]").forEach(el=>el.onclick=()=>{
+    if(plugManage)return;
+    const p=myPlugins[+el.getAttribute('data-mp')];if(!p)return;
+    if(p.type==='url'){if(p.u)window.open(p.u,'_blank','noopener');else toast('该 APP 未设置网址')}
+    else if(p.type==='app')toast('已在真机打开 '+p.n);
+    else toast(p.n+' · 任务插件即将上线');
+  });
+  document.querySelectorAll("#v-me [data-mpd]").forEach(el=>el.onclick=()=>{myPlugins.splice(+el.getAttribute('data-mpd'),1);saveMyPlugins();renderMe();toast('已移除')});
+  document.querySelectorAll("#v-me [data-mpu]").forEach(el=>el.onclick=()=>{const i=+el.getAttribute('data-mpu');if(i>0){[myPlugins[i-1],myPlugins[i]]=[myPlugins[i],myPlugins[i-1]];saveMyPlugins();renderMe()}});
+  document.querySelectorAll("#v-me [data-mpdn]").forEach(el=>el.onclick=()=>{const i=+el.getAttribute('data-mpdn');if(i<myPlugins.length-1){[myPlugins[i+1],myPlugins[i]]=[myPlugins[i],myPlugins[i+1]];saveMyPlugins();renderMe()}});
+  document.querySelectorAll("#v-me [data-act]").forEach(el=>el.onclick=()=>{
+    const a=el.getAttribute('data-act');
+    if(a==='openPicker'){pickerTarget="mine";openPicker()}
+    else if(a==='doManage'){plugManage=true;renderMe()}
+    else if(a==='doneManage'){plugManage=false;renderMe()}
+    else if(a==='restore'){if(confirm('确定清空自定义 APP、恢复默认吗？')){myPlugins=[];saveMyPlugins();plugManage=false;renderMe();toast('已恢复默认')}}
+  });
+}
+
+
+/* ==================== 手机 App：launcher 首页（淡色风格） ==================== */
+const ICO_IMG='<rect x="4" y="4.5" width="16" height="15" rx="3"/><circle cx="9" cy="10" r="1.4"/><path d="M5 17l4.5-4.5 3 3L16 12l3.5 3.5"/>';
+const ICO_VID='<path d="M8 5.5v13l11-6.5-11-6.5Z"/>';
+const DECO_IMG='<rect x="3" y="4" width="18" height="16" rx="4"/><path d="M5 17l5-5 3.5 3.5L16 12l3 3"/>';
+const DECO_VID='<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5v-7Z"/>';
+const COM_PALETTE=[['#f5f3ff','#e9e4ff','#7c6cf6'],['#f0f7ff','#dcebff','#3b82f6'],['#fff7ed','#fde9cf','#e8842c'],['#f0fdf7','#d9f5e6','#10a36f'],['#fdf2f8','#fce7f3','#db2777'],['#f0fdfa','#ccfbf1','#0891b2']];
+const MEDIA=[
+ {t:'零基础｜在笔记本上用 Ollama 跑起 DeepSeek 7B',m:'图文 · 阅读 893',badge:'图文',video:false,go:'community',pid:'SQ-1001',bgc:'#f5f3ff',bdc:'#e9e4ff',accent:'#7c6cf6',ico:ICO_IMG,deco:DECO_IMG},
+ {t:'100 份合同堆在桌面，这个 Skill 帮我抽完了风险条款',m:'图文 · 阅读 486',badge:'图文',video:false,go:'community',pid:'SQ-1002',bgc:'#f0f7ff',bdc:'#dcebff',accent:'#3b82f6',ico:ICO_IMG,deco:DECO_IMG},
+ {t:'30 秒看 Q4 与 Q8 的显存差',m:'视频 · 阅读 356',badge:'视频',video:true,go:'community',pid:'SQ-1003',bgc:'#fff7ed',bdc:'#fde9cf',accent:'#e8842c',ico:ICO_VID,deco:DECO_VID},
+ {t:'月底 API 账单又超了，你们都怎么控成本的？',m:'图文 · 阅读 128',badge:'图文',video:false,go:'community',pid:'SQ-1004',bgc:'#f0fdf7',bdc:'#d9f5e6',accent:'#10a36f',ico:ICO_IMG,deco:DECO_IMG},
+ {t:'AI 短剧制作方法分享',m:'图文 · 阅读 72',badge:'图文',video:false,go:'community',pid:'SQ-1005',bgc:'#fdf2f8',bdc:'#fce7f3',accent:'#db2777',ico:ICO_IMG,deco:DECO_IMG},
+ {t:'30 秒看懂 AI 短剧制作：风格参数 → 剧本 → 提示词',m:'视频 · 阅读 158',badge:'视频',video:true,go:'community',pid:'SQ-1006',bgc:'#f0fdfa',bdc:'#ccfbf1',accent:'#0891b2',ico:ICO_VID,deco:DECO_VID}
+];
+function renderLauncher(){
+  const tile=(title,sub,go,cls,style,icon)=>
+    '<div class="tile '+(cls||'')+'" data-go="'+go+'" '+style+'>'
+    +'<span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg></span>'
+    +'<span class="tile-text"><span class="tile-title">'+title+'</span><span class="tile-sub">'+sub+'</span></span></div>';
+  const ICO={
+    lib:'<path d="M12 4 4 8l8 4 8-4-8-4Z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>',
+    com:'<path d="M10.5 4.3 12 8.5l4.2 1.5L12 11.5l-1.5 4.2L9 11.5 4.8 10 9 8.5l1.5-4.2Z"/><path d="M17.6 14.2 18.4 16.3l2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1Z"/>',
+    pub:'<path d="M12 5v14M5 12h14"/>',
+    plug:'<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><path d="M16.75 13.8v6M13.75 16.8h6"/>',
+    ai:'<path d="M6 5.5h12A3.5 3.5 0 0 1 21.5 9v6A3.5 3.5 0 0 1 18 18.5h-6.8L8.2 21.3v-2.8H6A3.5 3.5 0 0 1 2.5 15V9A3.5 3.5 0 0 1 6 5.5Z"/>',
+    me:'<circle cx="12" cy="8.5" r="3.4"/><path d="M5.2 19.8a6.8 6.8 0 0 1 13.6 0"/>'
+  };
+  const media=MEDIA.map(m=>'<div class="media" data-go="'+m.go+'"'+(m.pid?' data-pid="'+m.pid+'"':'')+' style="--bgc:'+m.bgc+';--bdc:'+m.bdc+';--accent:'+m.accent+'">'
+    +'<span class="media-top"><span class="badge">'+(m.video?'<span class="dot"></span>':'')+m.badge+'</span>'
+    +'<span class="media-icon'+(m.video?' play':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+m.ico+'</svg></span></span>'
+    +'<span class="media-deco" aria-hidden="true"><svg viewBox="0 0 24 24">'+m.deco+'</svg></span>'
+    +'<span class="media-body"><span class="media-title">'+m.t+'</span><span class="media-meta">'+m.m+'</span></span></div>').join('');
+  document.getElementById("v-launcher").innerHTML=
+    '<div class="topbar"><div class="brand"><h>开元</h><p>会说话，就会编程</p><p>发现 · 创作 · 提问 · Builder·Executor·Seller</p></div></div>'
+    +'<div class="entry-row">'
+    +tile('AI库','索引 · 发现工具','home','','style="--tint:#f1f5ff;--ink:#4f6ef7"',ICO.lib)
+    +tile('社区','学 · 看大家聊','community','','style="--tint:#f2f4ff;--ink:#5b6cf9"',ICO.com)
+    +tile('发布','分享内容','publish','','style="--tint:#f3f5f8;--ink:#475569"',ICO.pub)
+    +'</div>'
+    +'<div class="content-grid">'+media+'</div>'
+    +'<div class="entry-row">'
+    +tile('插件','扩展能力','plugin','','style="--tint:#f0fdf7;--ink:#10a36f"',ICO.plug)
+    +tile('问AI','提问 · 编程','ask','ask-ai','style="--tint:#fdf1e4;--ink:#e66317"',ICO.ai)
+    +tile('我','我的内容','me','','style="--tint:#f5f3ff;--ink:#7c6cf6"',ICO.me)
+    +'</div>';
+  document.querySelectorAll("#v-launcher [data-go]").forEach(el=>el.onclick=()=>{const pid=el.getAttribute('data-pid');if(pid){go('community');selectPost(pid)}else go(el.dataset.go)});
+}
+
+/* ==================== 手机 App：插件页 ==================== */
+const PLUGIN_APPS=[
+ {g:'国产主流 AI',items:[
+   {n:'豆包',d:'字节 · 助手',c:'#6d5efc',u:'https://www.doubao.com/'},
+   {n:'DeepSeek',d:'深度求索',c:'#4d6bfe',u:'https://chat.deepseek.com/'},
+   {n:'Kimi',d:'月之暗面',c:'#1f2a44',u:'https://kimi.moonshot.cn/'},
+   {n:'通义千问',d:'阿里 · 助手',c:'#6b57f5',u:'https://tongyi.aliyun.com/qianwen/'},
+   {n:'讯飞星火',d:'科大讯飞',c:'#ef6b3f',u:'https://xinghuo.xfyun.cn/'},
+   {n:'智谱清言',d:'GLM 助手',c:'#3a6ea5',u:'https://chatglm.cn/'}]},
+ {g:'腾讯系',items:[
+   {n:'元宝',d:'腾讯 · 助手',c:'#5a6cf0',u:'https://yuanbao.tencent.com/'},
+   {n:'腾讯文档',d:'在线协作',c:'#2b7de9',u:'https://docs.qq.com/'},
+   {n:'腾讯会议',d:'视频会议',c:'#2f80ed',u:'https://meeting.tencent.com/'},
+   {n:'混元',d:'腾讯大模型',c:'#1f6f5c',u:'https://hunyuan.tencent.com/'}]},
+ {g:'生产力工具',items:[
+   {n:'Notion AI',d:'知识管理',c:'#2f2f2f',u:'https://www.notion.com/product/ai'},
+   {n:'Cursor',d:'AI 编程',c:'#1f2430',u:'https://www.cursor.com/'},
+   {n:'Perplexity',d:'AI 搜索',c:'#20808d',u:'https://www.perplexity.ai/'},
+   {n:'WPS AI',d:'智能办公',c:'#e6453d',u:'https://www.wps.cn/ai/'}]}
+];
+/* ===== 我的插件：用户自定义，localStorage 持久化 ===== */
+const MY_PLUGINS_KEY="kaiyuan_my_plugins_v1";
+let myPlugins=(()=>{try{const a=JSON.parse(localStorage.getItem(MY_PLUGINS_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}})();
+const CN_PLUGINS_KEY="kaiyuan_cn_plugins_v1";
+let cnPlugins=(()=>{try{const a=JSON.parse(localStorage.getItem(CN_PLUGINS_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}})();
+let plugManage=false, plugPicked=new Set(), plugTab="url", pickerTarget="mine";
+function saveMyPlugins(){try{localStorage.setItem(MY_PLUGINS_KEY,JSON.stringify(myPlugins))}catch(e){}}
+function saveCnPlugins(){try{localStorage.setItem(CN_PLUGINS_KEY,JSON.stringify(cnPlugins))}catch(e){}}
+/* ===== 自建 APP：预置生活类小程序（点开有真实内容，可增删条目） ===== */
+/* 以下为虚构示例人物「一位普通上班族」的完整生活工作体系，仅作演示，不含任何真实个人信息 */
+const BUILTIN_APPS=[
+  {key:'schedule',n:'日程提醒',d:'起居 · 待办',c:'#e0453d',e:'日',
+   sub:'今日 4 项安排 · 2 项已完成',
+   rows:[['🌅','07:00 起床 · 晨间拉伸 15 分钟','起居 · 每天'],['🚇','08:30 通勤 · 听一段英语播客','通勤 · 每天'],['📋','10:00 列今日三件要事','工作 · 重点'],['🌙','22:30 阅读 30 分钟 · 睡前放松','生活 · 每天']],
+   hint:'一份可编辑的日常日程小程序：点下方输入框添加提醒，内容只存在本机。'},
+  {key:'english',n:'英语学习',d:'单词 · 听力',c:'#4d6bfe',e:'A',
+   sub:'连续打卡 12 天 · 今日 20 词',
+   rows:[['📚','今日单词 20 个 · 日常词汇 Unit 3','已完成 12 / 20'],['🎧','英语播客 · 通勤 10 分钟精听','10 分钟 · 未听'],['💬','情景对话跟读 5 句','昨日完成']],
+   hint:'自定义英语学习小程序：单词、听力、口语打卡都能记，AI 可帮你出题。'},
+  {key:'news',n:'新闻阅读',d:'资讯 · 订阅',c:'#2f80ed',e:'闻',
+   sub:'3 个订阅源 · 今日 8 条',
+   rows:[['📰','科技早报 · 行业动态速览','科技 · 已读 3'],['💹','财经简讯 · 市场要点','财经 · 未读 2'],['🏠','生活资讯 · 城市服务与天气','生活 · 已读']],
+   hint:'自己的资讯阅读器：按你关心的领域订阅，点开即是私人早报。'},
+  {key:'work',n:'工作安排',d:'任务 · 项目',c:'#7c5cf0',e:'工',
+   sub:'本周 5 项任务 · 2 项进行中',
+   rows:[['✅','整理本周项目周报','进行中 · 今天'],['📅','准备季度方案评审材料','待办 · 高优'],['🤝','跨部门协作会议 · 对齐需求','待办 · 本周']],
+   hint:'把工作拆成可追踪的小任务，喊 AI 帮你拆解步骤与起草材料。'},
+  {key:'life',n:'生活记录',d:'日记 · 账本',c:'#e0982e',e:'生',
+   sub:'本月 18 条记录',
+   rows:[['🏃','慢跑 5 公里 · 完成','习惯 · 连续 7 天'],['🍳','周末下厨 · 新学一道家常菜','日记 · 昨天'],['💰','本月支出 ¥ 2,480','账本 · 待复核']],
+   hint:'生活小事与账目随手记，逐渐沉淀成你的个人数据。'},
+  {key:'remind',n:'人际提醒',d:'人情 · 纪念日',c:'#10a36f',e:'人',
+   sub:'2 条即将到期',
+   rows:[['🎂','家人聚餐 · 周末家庭日','还有 3 天'],['📞','给老朋友打个电话 · 许久未联系','本周内'],['🤝','同事项目纪念 · 团队小聚','每月一次']],
+   hint:'重要的人与日子不再忘，喊 AI 帮你起草问候与跟进消息。'}
+];
+function openMiniApp(key){
+  const app=BUILTIN_APPS.find(a=>a.key===key);if(!app)return;
+  const mask=document.getElementById("miniMask");
+  const rowsHtml=()=>app.rows.map(r=>'<div class="ms-item"><span class="msi-ic">'+r[0]+'</span><span class="msi-tx"><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></span></div>').join('');
+  function draw(){
+    mask.innerHTML='<div class="mini-sheet"><div class="ms-head"><span class="ms-logo" style="background:'+app.c+'">'+esc(app.e)+'</span>'
+      +'<span class="ms-title"><b>'+esc(app.n)+'</b><small>'+esc(app.d)+' · '+esc(app.sub)+'</small></span>'
+      +'<button class="ms-close" data-ms="close">×</button></div>'
+      +'<div class="ms-body">'+rowsHtml()
+      +'<div class="ms-add"><input id="msNew" placeholder="添加一条' + esc(app.n) +'…">'+vmic('msNew',{small:true})+'<button data-ms="add">添加</button></div>'
+      +'<div class="ms-hint">'+esc(app.hint)+'</div></div></div>';
+    mask.querySelector('[data-ms=close]').onclick=closeMini;
+    mask.querySelector('[data-ms=add]').onclick=()=>{
+      const inp=document.getElementById("msNew"),v=(inp.value||"").trim();
+      if(!v){toast('先写点内容');return}
+      app.rows.push(['📌',v,'刚刚添加 · 本机']);draw();toast('已添加');
+    };
+    document.getElementById("msNew").onkeydown=e=>{if(e.key==='Enter')mask.querySelector('[data-ms=add]').click()};
+  }
+  function closeMini(){mask.classList.remove('on');mask.innerHTML=''}
+  mask.onclick=e=>{if(e.target.id==='miniMask')closeMini()};
+  mask.classList.add('on');draw();
+}
+/* 模拟"手机里已安装的 App"——浏览器读不到真实列表，用预置清单勾选 */
+const PHONE_APPS=[
+  {n:'DeepSeek',c:'#4d6bfe',e:'D'},{n:'元宝',c:'#5a6cf0',e:'元'},{n:'欧路词典',c:'#e08a2e',e:'欧',badge:'1'},{n:'浏览器',c:'#2f80ed',e:'浏'},
+  {n:'相机',c:'#3f4b5b',e:'相'},{n:'日历',c:'#e0453d',e:'日'},{n:'时钟',c:'#222831',e:'时'},{n:'计算器',c:'#e0942e',e:'算'},
+  {n:'录音机',c:'#7c5cf0',e:'录'},{n:'百度网盘',c:'#2b7de9',e:'盘',badge:'5'},{n:'天府通',c:'#1f6f5c',e:'天'},{n:'淘宝',c:'#ff6a00',e:'淘'},
+  {n:'图库',c:'#e0457b',e:'图'},{n:'备忘录',c:'#e0b02e',e:'备'},{n:'WPS Office',c:'#e6453d',e:'W'},{n:'铁路12306',c:'#1f5fbf',e:'铁',badge:'1'},
+  {n:'微信',c:'#22a06b',e:'微'},{n:'支付宝',c:'#2b7de9',e:'支'},{n:'抖音',c:'#1f2430',e:'抖'},{n:'小红书',c:'#ff3b5c',e:'红'},
+  {n:'高德地图',c:'#2b9de9',e:'高'},{n:'QQ音乐',c:'#31c27c',e:'Q'},{n:'知乎',c:'#2b7de9',e:'知'},{n:'哔哩哔哩',c:'#fb7299',e:'B'}
+];
+/* 第三类：任务插件（占位，即将上线） */
+const TASK_PLUGINS=[
+  {n:'合同审查',d:'上传合同，抽取风险条款',c:'#b45c54',ico:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4"/><path d="M10 13h6M10 17h6"/>'},
+  {n:'省 Token',d:'长对话自动压缩提示词',c:'#4a7fb5',ico:'<path d="M4 7h16M4 12h10M4 17h7"/><path d="M16 15l3 3-3 3"/>'}
+];
+/* 已安装插件：对齐「已安装插件」设置列表样式；开关可点、行可高亮 */
+const INSTALLED_PLUGINS=[
+ {n:'billion-context',d:'A context-compression plugin \u2014 small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions...',on:true,ico:'x'},
+ {n:'Our Free Model',d:'在 DeepSeek Harness 内直连免密免费模型：清单跟随上游更新、地区可用性自动探测、思考强度档位真实生效，并附 Token 用量看...',on:true,ico:'x'},
+ {n:'Our Free Model',d:'在 DeepSeek Harness 内直连免密免费模型：清单跟随上游更新、地区可用性自动探测、思考强度档位真实生效，并附 Token 用量看...',on:false,ico:'x'},
+ {n:'会话概览',d:'在对话中添加一个会话详情视图。',on:true,ico:'list'},
+ {n:'侧边栏面板管理',d:'在「设置 → 通用」集中控制左侧全局面板的显示与排序。',on:true,ico:'panel',hl:true},
+ {n:'@cocofhu/skillhub',d:'DeepSeek Harness 插件：在对话中搜索、安装和管理 SkillHub 技能',on:true,ico:'x'}
+];
+function instIcon(kind,i){
+  const G='#10a36f';
+  if(kind==='list')return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="4.5" y="5" width="15" height="2.4" rx="1.2" fill="'+G+'"/><rect x="4.5" y="10.8" width="12" height="2.4" rx="1.2" fill="'+G+'" opacity=".85"/><rect x="4.5" y="16.6" width="9" height="2.4" rx="1.2" fill="'+G+'" opacity=".7"/></svg>';
+  if(kind==='panel')return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="4.2" y="4.4" width="5" height="15.2" rx="1.6" fill="'+G+'"/><rect x="11.4" y="6" width="8.4" height="2.2" rx="1.1" fill="'+G+'" opacity=".85"/><rect x="11.4" y="10.9" width="8.4" height="2.2" rx="1.1" fill="'+G+'" opacity=".85"/><rect x="11.4" y="15.8" width="5.8" height="2.2" rx="1.1" fill="'+G+'" opacity=".7"/></svg>';
+  return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">'
+    +'<rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2.4" fill="'+G+'"/>'
+    +'<rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2.4" fill="'+G+'"/>'
+    +'<rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2.4" fill="'+G+'"/>'
+    +'<path d="M16.8 13.6v6.8M13.4 17h6.8" stroke="'+G+'" stroke-width="2.1" stroke-linecap="round"/></svg>';
+}
+function renderPlugin(){
+  const rows=INSTALLED_PLUGINS.map((p,i)=>'<div class="inst-row'+(p.hl?' hl':'')+'" data-inst="'+i+'">'
+    +'<span class="inst-ic">'+instIcon(p.ico,i)+'</span>'
+    +'<span class="inst-tx"><b>'+esc(p.n)+'</b><small>'+esc(p.d)+'</small></span>'
+    +'</div>').join('');
+  document.getElementById("v-plugin").innerHTML=
+    '<div class="sub-head"><h2>已安装插件</h2></div>'
+    +'<div class="sub-view"><div class="installed-list">'+rows+'</div></div>';
+
+  document.querySelectorAll("#v-plugin [data-inst]").forEach(el=>el.onclick=()=>{
+    document.querySelectorAll("#v-plugin .inst-row").forEach(r=>r.classList.remove('hl'));
+    el.classList.add('hl');
+  });
+}
+/* ---- 添加面板 ---- */
+function openPicker(){plugTab="url";plugPicked=new Set();document.getElementById("plugMask").classList.add("on");renderPicker()}
+function closePicker(){document.getElementById("plugMask").classList.remove("on")}
+function renderPicker(){
+  const isMine=pickerTarget!=='cn';
+  const tabs=isMine?[['url','资源包']]:[['url','网址'],['app','手机App'],['task','任务插件']];
+  let body='',okTxt='确定';
+  if(plugTab==='url'){
+    body='<div class="url-form"><label class="vmic-lbl">名称'+vmic('plugUrlName',{small:true})+'</label><input id="plugUrlName" placeholder="'+(isMine?'例如：我的资源包':'例如：我的 AI 导航')+'" maxlength="12">'
+      +'<label class="vmic-lbl">'+(isMine?'上传':'网址')+vmic('plugUrlAddr',{small:true})+'</label><input id="plugUrlAddr" placeholder="'+(isMine?'资源包地址或上传链接':'https://example.com')+'">'
+      +'<div class="url-hint">添加后会在'+(isMine?'「我的APP」':'「国产主流 AI」')+'生成入口，点击直接打开这个'+(isMine?'资源包':'网址')+'。</div></div>';
+  }else if(plugTab==='app'){
+    body='<div class="pick-grid">'+PHONE_APPS.map(a=>'<div class="pick-item'+(plugPicked.has(a.n)?' on':'')+'" data-pick="'+esc(a.n)+'">'
+      +(a.badge?'<span class="pick-badge">'+a.badge+'</span>':'')
+      +'<span class="pick-check">'+(plugPicked.has(a.n)?'✓':'')+'</span>'
+      +'<span class="pick-logo" style="background:'+a.c+'">'+esc(a.e)+'</span>'
+      +'<span class="pick-name">'+esc(a.n)+'</span></div>').join('')+'</div>';
+  }else{
+    body='<div class="task-list">'+TASK_PLUGINS.map(t=>'<div class="task-item">'
+      +'<span class="ti-ic" style="background:'+t.c+'"><svg viewBox="0 0 24 24">'+t.ico+'</svg></span>'
+      +'<span class="ti-tx"><b>'+t.n+'</b><small>'+t.d+'</small></span><span class="ti-soon">即将上线</span></div>').join('')+'</div>'
+      +'<div class="url-hint">第三类插件：不是入口，而是能在开元里替你完成一件具体任务的插件，敬请期待。</div>';
+    okTxt='知道了';
+  }
+  const count=plugTab==='app'?('已选 '+plugPicked.size+' / '+PHONE_APPS.length):'';
+  document.getElementById("plugMask").innerHTML='<div class="plug-sheet">'
+    +'<div class="ps-head"><h3>添加到'+(pickerTarget==='cn'?'国产主流 AI':'我的APP')+'</h3><span class="ps-count">'+count+'</span></div>'
+    +'<div class="ps-tabs">'+tabs.map(t=>'<div class="ps-tab'+(plugTab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</div>').join('')+'</div>'
+    +'<div class="ps-body">'+body+'</div>'
+    +'<div class="ps-foot"><span class="ps-btn" data-pk="cancel">取消</span><span class="ps-btn primary" data-pk="ok">'+okTxt+'</span></div>'
+    +'</div>';
+  document.querySelectorAll("#plugMask .ps-tab").forEach(el=>el.onclick=()=>{plugTab=el.getAttribute('data-tab');renderPicker()});
+  document.querySelectorAll("#plugMask [data-pick]").forEach(el=>el.onclick=()=>{
+    const n=el.getAttribute('data-pick');if(plugPicked.has(n))plugPicked.delete(n);else plugPicked.add(n);renderPicker();
+  });
+  document.querySelectorAll("#plugMask [data-pk]").forEach(el=>el.onclick=()=>{
+    const a=el.getAttribute('data-pk');if(a==='cancel')closePicker();else if(a==='ok')pickerConfirm();
+  });
+  document.getElementById("plugMask").onclick=e=>{if(e.target.id==="plugMask")closePicker()};
+}
+function pickerConfirm(){
+  const isCn=pickerTarget==='cn';
+  const list=isCn?cnPlugins:myPlugins;
+  const save=isCn?saveCnPlugins:saveMyPlugins;
+  const where=isCn?'国产主流 AI':'我的APP';
+  if(plugTab==='url'){
+    const n=document.getElementById("plugUrlName").value.trim();
+    let u=document.getElementById("plugUrlAddr").value.trim();
+    if(!n){toast('请填写名称');return}
+    if(!u){toast(isCn?'请填写网址':'请填写上传地址');return}
+    if(!/^https?:\/\//i.test(u))u='https://'+u;
+    list.push({n:n,u:u,c:'#6366f1',type:'url',badge:''});
+    save();closePicker();isCn?renderPlugin():renderMe();toast('已添加到'+where+'：'+n);return;
+  }
+  if(plugTab==='app'){
+    if(!plugPicked.size){toast('请先勾选 App');return}
+    PHONE_APPS.forEach(a=>{if(plugPicked.has(a.n)&&!list.some(p=>p.n===a.n))list.push({n:a.n,c:a.c,e:a.e,type:'app',badge:a.badge||''})});
+    save();closePicker();isCn?renderPlugin():renderMe();toast('已添加 '+plugPicked.size+' 个 App 到'+where);return;
+  }
+  closePicker();
+}
+
+/* ==================== 手机 App：问AI ==================== */
+const ASK_CFG_KEY="kaiyuan_ask_cfg";
+let askCfg=(()=>{try{return JSON.parse(localStorage.getItem(ASK_CFG_KEY)||"{}")}catch(e){return{}}})();
+const ASK_RULES=[
+ {re:/省.?token|省钱|降本|账单|便宜|成本/,answer:'AI库里有几款省 token / 省钱的资源，我为你挑出来了：',acts:[{t:'AI库找「省 Token」',go:'home',q:'省 Token'},{t:'AI库找「省钱选型」',go:'home',q:'省钱'}]},
+ {re:/skill|技能|能力包|插件|扩展/,answer:'插件页汇集了常用 AI 应用展示位；AI库里也有 Skill / 插件 / MCP 类资源可下载复用。想找哪一类？',acts:[{t:'打开插件页',go:'plugin'},{t:'AI库找「插件」',go:'home',q:'插件'}]},
+ {re:/mcp|连接器|接入文件|读文件/,answer:'AI库里有「聊天文件 MCP Server」等连接器资源，点开可看 README、版本和调用成功率。',acts:[{t:'AI库找「MCP」',go:'home',q:'MCP'}]},
+ {re:/法|合同|审查|风险/,answer:'AI库有「合同风险条款提取 Skill」，上传合同可抽取付款、违约、管辖条款并标注风险；我帮你调出来。',acts:[{t:'AI库找「合同审查」',go:'home',q:'合同审查'}]},
+ {re:/社区|发帖|分享|大家|经验/,answer:'去社区看看大家怎么用的，图文和视频都有，也能自己发一条。',acts:[{t:'打开社区',go:'community'},{t:'去发布',go:'publish'}]},
+ {re:/发布|上传|建仓|宣传|仓库/,answer:'发布版块支持"上传即建仓 → 一键宣传"：填名称说明、上传文件，AI 自动生成图文/视频物料。',acts:[{t:'去发布',go:'publish'}]},
+ {re:/我|我的资源|个人|主页/,answer:'你的资源与数字 IP 都在「我」里，可以查看自己发布的内容。',acts:[{t:'打开「我」',go:'me'}]},
+ {re:/找|方法|怎么办|如何|帮.*做|任务|资源|工具/,answer:'我可以在 AI库 里按任务/场景帮你检索方法、Skill、插件和 MCP。先告诉我你要完成什么任务？也可以直接点下面的快捷入口。',acts:[{t:'去 AI库找方法',go:'home'},{t:'打开问AI快捷',go:'ask'}]}
+];
+function askRespond(text){
+  for(const r of ASK_RULES){if(r.re.test(text))return{answer:r.answer,acts:r.acts}}
+  return{answer:'收到。我可以调动开元平台的能力帮你做事：找资源/方法/Skill/插件、看社区经验、发布内容。你可以说"帮我找个省 token 的插件"或"我要写个人日程提示软件"。',acts:[{t:'去 AI库',go:'home'},{t:'打开插件',go:'plugin'}]};
+}
+function askBubble(who,text,acts){
+  const av=who==='me'?'我':'元';
+  let h='<div class="ask-msg '+(who==='me'?'me':'')+'"><span class="ask-av">'+av+'</span><div>'
+        +'<div class="ask-bub">'+esc(text)+'</div>';
+  if(acts&&acts.length){h+='<div class="ask-actions">'+acts.map((a,i)=>'<span class="ask-action" data-i="'+i+'" data-go="'+a.go+'"'+(a.q?' data-q="'+esc(a.q)+'"':'')+'>'+esc(a.t)+'</span>').join('')+'</div>'}
+  return h+'</div></div>';
+}
+function askPush(who,text,acts){
+  const log=document.getElementById("askLog");if(!log)return;
+  log.insertAdjacentHTML('beforeend',askBubble(who,text,acts));
+  log.scrollTop=log.scrollHeight;
+  log.querySelectorAll('.ask-action').forEach(b=>b.onclick=()=>{
+    const g=b.dataset.go;if(!g)return;
+    if(g==='home'&&b.dataset.q){keywords=resolveKeywords(b.dataset.q);go('home');setTimeout(renderUnits,0)}
+    else go(g);
+  });
+}
+async function askSend(){
+  const inp=document.getElementById("askInput");if(!inp)return;
+  const text=(inp.value||'').trim();if(!text)return;
+  inp.value='';askPush('me',text);
+  if(askCfg.endpoint&&askCfg.key){
+    askPush('ai','正在请求 AI…');
+    try{
+      const res=await fetch(askCfg.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+askCfg.key},body:JSON.stringify({model:askCfg.model||'deepseek-chat',messages:[{role:'system',content:'你是开元平台的 AI 助理，能调动平台能力：AI库(找资源/方法/Skill/插件/MCP)、插件、社区、发布、我。用中文简洁回答，并说明可以帮用户做什么。'},...askHistory,{role:'user',content:text}]})});
+      const j=await res.json();const reply=(j.choices&&j.choices[0].message.content)||'（AI 未返回内容）';
+      const log=document.getElementById("askLog");if(log&&log.lastElementChild)log.lastElementChild.querySelector('.ask-bub').textContent=reply;
+      askHistory.push({role:'user',content:text},{role:'assistant',content:reply});
+    }catch(e){
+      const log=document.getElementById("askLog");if(log&&log.lastElementChild)log.lastElementChild.querySelector('.ask-bub').textContent='（联网调用失败，已切回本地模式）';
+      const r=askRespond(text);askPush('ai',r.answer,r.acts);
+    }
+  }else{
+    setTimeout(()=>{const r=askRespond(text);askPush('ai',r.answer,r.acts)},260);
+  }
+}
+let askHistory=[];
+function renderAsk(){
+  const quick=['找个省 token 的插件','帮我写个人日程提示软件','帮我找个合同审查 Skill','怎么发布资源'];
+  document.getElementById("v-ask").innerHTML=
+    '<div class="sub-head"><h2>问AI</h2><p>打字或按住语音说需求，AI 会回答你，可轻量AI编程（手机编程），并直接调动开元平台的能力帮你完成。</p></div>'
+    +'<div class="ask-wrap">'
+    +'<div class="ask-log" id="askLog">'+askBubble('ai','你好，我是开元 AI 助理。说一句你要完成的任务，我能帮你在平台里简单编程，能找方法、Skill、插件，或看社区经验、发布内容。',[{t:'帮我编写个人日程提醒软件',go:'home',q:'省 Token'},{t:'找个省 token 的插件',go:'plugin'}])+'</div>'
+    +'<div class="ask-quick">'+quick.map(q=>'<button>'+esc(q)+'</button>').join('')+'</div>'
+    +'<div class="ask-input">'
+    +'<button class="ask-mic" id="askMic" title="语音输入"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>'
+    +'<input id="askInput" placeholder="说或写，你要完成什么？" />'
+    +'<button class="ask-send" id="askSend"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6"/></svg></button>'
+    +'</div></div>'
+    +'<div class="ask-tip">会说话就会用开元：点左侧麦克风说出需求，我直接调动平台能力帮你完成，可AI编程（手机控制→云端做好 → 发给手机 → 安装运行）</div>'
+    +'<details class="ask-cfg"><summary>⚙ 进阶：接入真实大模型 API（可选）</summary>'
+    +'<div class="cfg-row"><input id="cfgEndpoint" placeholder="OpenAI 兼容接口地址" value="'+esc(askCfg.endpoint||'')+'"></div>'
+    +'<div class="cfg-row"><input id="cfgKey" placeholder="API Key" value="'+esc(askCfg.key||'')+'"></div>'
+    +'<div class="cfg-row"><input id="cfgModel" placeholder="模型名(如 deepseek-chat)" value="'+esc(askCfg.model||'')+'"><button id="cfgSave">保存</button></div>'
+    +'<div class="cfg-row">未填写时自动用本地意图识别模式，离线也能演示。</div></details>';
+  document.getElementById("askSend").onclick=askSend;
+  document.getElementById("askInput").onkeydown=e=>{if(e.key==='Enter')askSend()};
+  document.querySelectorAll(".ask-quick button").forEach(b=>b.onclick=()=>{document.getElementById("askInput").value=b.textContent;askSend()});
+  document.getElementById("cfgSave").onclick=()=>{
+    askCfg={endpoint:document.getElementById("cfgEndpoint").value.trim(),key:document.getElementById("cfgKey").value.trim(),model:document.getElementById("cfgModel").value.trim()};
+    localStorage.setItem(ASK_CFG_KEY,JSON.stringify(askCfg));toast('已保存 AI 接口设置');
+  };
+  bindAskMic();
+}
+function bindAskMic(){
+  const mic=document.getElementById("askMic");if(!mic)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){mic.style.display='none';return}
+  const rec=new SR();rec.lang='zh-CN';rec.interimResults=false;
+  rec.onresult=e=>{const t=e.results[0][0].transcript;document.getElementById("askInput").value=t;mic.classList.remove('rec');askSend()};
+  rec.onerror=()=>mic.classList.remove('rec');
+  rec.onend=()=>mic.classList.remove('rec');
+  mic.onclick=()=>{mic.classList.add('rec');try{rec.start()}catch(e){mic.classList.remove('rec');toast('语音已在运行')}};
+}
+
+/* ============ 统一语音小组件：会说话就会用开元、会说话就会编程 ============ */
+const MIC_SVG='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+/* 生成一个麦克风小按钮：target=目标输入框 id，small=小号，append=追加而非覆盖 */
+function vmic(target,opt){
+  opt=opt||{};
+  return '<button type="button" class="vmic'+(opt.small?' sm':'')+'" data-vtarget="'+target+'"'
+    +(opt.append?' data-vappend="1"':'')+' title="点麦克风说话（会说话就会用）">'+MIC_SVG+'</button>';
+}
+/* 事件委托（捕获阶段，不受评论区 stopPropagation 影响）：所有输入框一次绑定，识别后填入对应框、可改再提交 */
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('[data-vtarget]');
+  if(!btn)return;
+  e.preventDefault();e.stopPropagation();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('当前浏览器不支持语音识别，请改用文字输入');return}
+  const inp=document.getElementById(btn.getAttribute('data-vtarget'));
+  if(!inp){toast('输入框尚未就绪');return}
+  if(btn.classList.contains('rec'))return;
+  const rec=new SR();rec.lang='zh-CN';rec.interimResults=false;
+  btn.classList.add('rec');toast('正在听，请说…');
+  rec.onresult=function(ev){
+    const t=ev.results[0][0].transcript;
+    const append=btn.getAttribute('data-vappend')==='1';
+    inp.value=append?(inp.value?inp.value.replace(/\s+$/,'')+' ':'')+t:t;
+    btn.classList.remove('rec');
+    inp.dispatchEvent(new Event('input',{bubbles:true}));
+    inp.focus();
+    toast('✓ 已识别："'+t+'"（可修改后再提交）');
+  };
+  rec.onerror=function(){btn.classList.remove('rec');toast('语音识别失败，请改用文字')};
+  rec.onend=function(){btn.classList.remove('rec')};
+  try{rec.start()}catch(err){btn.classList.remove('rec');toast('语音已在运行')}
+},true);
+/* ================= 启动 ================= */
+renderLauncher();
+renderHome();
+renderPublish();
+renderCommunity();
+renderPlugin();
+renderAsk();
+renderMe();
+document.getElementById("appBack").onclick=()=>go('launcher');
+go('launcher');
+
+</script>
+</body>
+</html>
